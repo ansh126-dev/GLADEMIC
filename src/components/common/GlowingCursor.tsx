@@ -90,19 +90,19 @@ export function GlowingCursor() {
 
     const tick = () => {
       if (visible) {
-        haloX += (targetX - haloX) * 0.12;
-        haloY += (targetY - haloY) * 0.12;
-        coreX += (targetX - coreX) * 0.28;
-        coreY += (targetY - coreY) * 0.28;
+        haloX += (targetX - haloX) * 0.14;
+        haloY += (targetY - haloY) * 0.14;
+        coreX += (targetX - coreX) * 0.30;
+        coreY += (targetY - coreY) * 0.30;
 
-        const targetScale = pressing ? 0.9 : hoveringInteractive ? 1.28 : 1;
-        currentScale += (targetScale - currentScale) * 0.18;
+        const targetScale = pressing ? 0.94 : hoveringInteractive ? 1.38 : 1.05;
+        currentScale += (targetScale - currentScale) * 0.2;
 
         if (haloRef.current) {
           haloRef.current.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
         }
         if (coreRef.current) {
-          const coreScale = pressing ? 0.85 : hoveringInteractive ? 1.35 : 1;
+          const coreScale = pressing ? 0.88 : hoveringInteractive ? 1.45 : 1.08;
           coreRef.current.style.transform = `translate3d(${coreX}px, ${coreY}px, 0) translate(-50%, -50%) scale(${coreScale.toFixed(2)})`;
         }
       }
@@ -135,17 +135,17 @@ export function GlowingCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-50 overflow-hidden select-none"
     >
-      {/* Soft emerald & sage outer ambient halo */}
+      {/* Enhanced luminous soft-blue & icy-blue outer halo */}
       <div
         ref={haloRef}
         style={{ opacity: 0, willChange: 'transform, opacity' }}
-        className="glademic-cursor-halo fixed top-0 left-0 w-52 h-52 rounded-full blur-xl pointer-events-none"
+        className="glademic-cursor-halo fixed top-0 left-0 w-64 h-64 rounded-full blur-2xl pointer-events-none"
       />
-      {/* Gentle trailing spotlight core */}
+      {/* Bright trailing blue spotlight core */}
       <div
         ref={coreRef}
         style={{ opacity: 0, willChange: 'transform, opacity' }}
-        className="glademic-cursor-core fixed top-0 left-0 w-14 h-14 rounded-full blur-sm pointer-events-none"
+        className="glademic-cursor-core fixed top-0 left-0 w-20 h-20 rounded-full blur-md pointer-events-none"
       />
     </div>
   );

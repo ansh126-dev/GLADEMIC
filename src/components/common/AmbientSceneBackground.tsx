@@ -74,17 +74,17 @@ export function AmbientSceneBackground({ variant }: AmbientSceneBackgroundProps)
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
       >
         <div
-          className="animate-glademic-float-slow absolute -top-40 right-8 w-[460px] h-[460px] rounded-full blur-3xl opacity-45 dark:opacity-18"
+          className="animate-glademic-float-slow absolute -top-40 right-8 w-[480px] h-[480px] rounded-full blur-3xl opacity-45 dark:opacity-28"
           style={{
             background:
-              'radial-gradient(circle, rgba(36,122,100,0.12) 0%, rgba(233,241,236,0.35) 50%, rgba(250,249,246,0) 75%)',
+              'radial-gradient(circle, rgba(124,169,219,0.22) 0%, rgba(169,198,229,0.16) 50%, rgba(241,235,221,0) 76%)',
           }}
         />
         <div
-          className="animate-glademic-float-reverse absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full blur-3xl opacity-35 dark:opacity-15"
+          className="animate-glademic-float-reverse absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full blur-3xl opacity-38 dark:opacity-24"
           style={{
             background:
-              'radial-gradient(circle, rgba(134,205,178,0.14) 0%, rgba(233,241,236,0.22) 55%, rgba(250,249,246,0) 78%)',
+              'radial-gradient(circle, rgba(54,95,139,0.16) 0%, rgba(124,169,219,0.12) 55%, rgba(241,235,221,0) 78%)',
           }}
         />
       </div>
@@ -100,30 +100,30 @@ export function AmbientSceneBackground({ variant }: AmbientSceneBackgroundProps)
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Primary soft emerald / forest top atmospheric gradient wash */}
+      {/* Primary soft steel-blue / icy-blue top atmospheric gradient wash */}
       <div
-        className="animate-glademic-pulse-soft absolute -top-52 left-1/2 -translate-x-1/2 w-[880px] h-[480px] rounded-full blur-3xl opacity-65 dark:opacity-26"
+        className="animate-glademic-pulse-soft absolute -top-52 left-1/2 -translate-x-1/2 w-[880px] h-[480px] rounded-full blur-3xl opacity-70 dark:opacity-38"
         style={{
           background: isMentor
-            ? 'radial-gradient(ellipse at center, rgba(21,59,53,0.16) 0%, rgba(36,122,100,0.12) 45%, rgba(250,249,246,0) 76%)'
-            : 'radial-gradient(ellipse at center, rgba(36,122,100,0.18) 0%, rgba(233,241,236,0.42) 48%, rgba(250,249,246,0) 76%)',
+            ? 'radial-gradient(ellipse at center, rgba(23,45,80,0.20) 0%, rgba(124,169,219,0.18) 45%, transparent 76%)'
+            : 'radial-gradient(ellipse at center, rgba(54,95,139,0.20) 0%, rgba(169,198,229,0.26) 48%, transparent 76%)',
         }}
       />
 
-      {/* Secondary drifting emerald & sage orbs */}
+      {/* Secondary drifting steel-blue & icy-blue orbs */}
       <div
-        className="animate-glademic-float-slow absolute top-1/4 -left-24 w-80 h-80 rounded-full blur-3xl opacity-55 dark:opacity-22"
+        className="animate-glademic-float-slow absolute top-1/4 -left-24 w-80 h-80 rounded-full blur-3xl opacity-60 dark:opacity-30"
         style={{
           background:
-            'radial-gradient(circle, rgba(36,122,100,0.18) 0%, rgba(134,205,178,0.10) 55%, transparent 78%)',
+            'radial-gradient(circle, rgba(124,169,219,0.24) 0%, rgba(169,198,229,0.14) 55%, transparent 78%)',
         }}
       />
       <div
-        className="animate-glademic-float-reverse absolute -bottom-24 -right-20 w-96 h-96 rounded-full blur-3xl opacity-55 dark:opacity-20"
+        className="animate-glademic-float-reverse absolute -bottom-24 -right-20 w-96 h-96 rounded-full blur-3xl opacity-55 dark:opacity-28"
         style={{
           background: isMentor
-            ? 'radial-gradient(circle, rgba(21,59,53,0.18) 0%, rgba(85,184,154,0.12) 52%, transparent 78%)'
-            : 'radial-gradient(circle, rgba(134,205,178,0.24) 0%, rgba(36,122,100,0.10) 55%, transparent 78%)',
+            ? 'radial-gradient(circle, rgba(36,70,111,0.22) 0%, rgba(118,169,224,0.16) 52%, transparent 78%)'
+            : 'radial-gradient(circle, rgba(169,198,229,0.28) 0%, rgba(54,95,139,0.14) 55%, transparent 78%)',
         }}
       />
 
@@ -135,62 +135,62 @@ export function AmbientSceneBackground({ variant }: AmbientSceneBackgroundProps)
       >
         {/* Top-left floating glass facet */}
         <div
-          className="animate-glademic-float-slow absolute top-[14%] left-[7%] w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border border-[#247A64]/15 dark:border-[#55B89A]/20 bg-[#E9F1EC]/35 dark:bg-[#1A2924]/45 backdrop-blur-[2px] rotate-12"
+          className="animate-glademic-float-slow absolute top-[14%] left-[7%] w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border border-[#365F8B]/20 dark:border-[#76A9E0]/24 bg-[#A9C6E5]/28 dark:bg-[#1A3152]/55 backdrop-blur-[2px] rotate-12"
           style={{ animationDuration: '17s' }}
         />
 
         {/* Top-right concentric translucent rings */}
         <div
-          className="animate-glademic-float-reverse absolute top-[16%] right-[8%] w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#247A64]/15 dark:border-[#86CDB2]/18 flex items-center justify-center"
+          className="animate-glademic-float-reverse absolute top-[16%] right-[8%] w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#365F8B]/20 dark:border-[#A6C8EF]/20 flex items-center justify-center"
           style={{ animationDuration: '21s' }}
         >
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#247A64]/20 dark:border-[#55B89A]/25" />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#24466F]/22 dark:border-[#76A9E0]/28" />
         </div>
 
         {/* Bottom-left rounded geometric diamond */}
         <div
-          className="animate-glademic-orbit absolute bottom-[14%] left-[10%] w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-[#153B35]/12 dark:border-[#86CDB2]/18 bg-[#247A64]/[0.06] dark:bg-[#55B89A]/[0.07] rotate-45"
+          className="animate-glademic-orbit absolute bottom-[14%] left-[10%] w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-[#24466F]/18 dark:border-[#A6C8EF]/22 bg-[#7CA9DB]/14 dark:bg-[#76A9E0]/10 rotate-45"
           style={{ animationDuration: '28s' }}
         />
 
         {/* Bottom-right translucent orb + ring */}
         <div
-          className="animate-glademic-float-slow absolute bottom-[12%] right-[10%] w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#247A64]/14 dark:border-[#55B89A]/18 bg-[#E9F1EC]/30 dark:bg-[#213B33]/35 backdrop-blur-[2px]"
+          className="animate-glademic-float-slow absolute bottom-[12%] right-[10%] w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#365F8B]/18 dark:border-[#76A9E0]/22 bg-[#A9C6E5]/24 dark:bg-[#25466D]/40 backdrop-blur-[2px]"
           style={{ animationDuration: '19s', animationDelay: '-4s' }}
         />
 
-        {/* Subtle geometric hexagon outline (landing & welcome emphasis) */}
+        {/* Subtle geometric hexagon outline */}
         <svg
           viewBox="0 0 120 120"
           fill="none"
           className={`animate-glademic-orbit absolute ${
             isLanding
-              ? 'top-[52%] left-[4%] w-20 h-20 opacity-45 dark:opacity-35'
-              : 'top-[42%] right-[4%] w-16 h-16 opacity-35 dark:opacity-28'
+              ? 'top-[52%] left-[4%] w-20 h-20 opacity-50 dark:opacity-40'
+              : 'top-[42%] right-[4%] w-16 h-16 opacity-40 dark:opacity-34'
           }`}
           style={{ animationDuration: '36s' }}
         >
           <polygon
             points="60,8 106,34 106,86 60,112 14,86 14,34"
-            className="stroke-[#247A64]/25 dark:stroke-[#55B89A]/30"
+            className="stroke-[#365F8B]/30 dark:stroke-[#76A9E0]/35"
             strokeWidth="1.5"
           />
           <polygon
             points="60,24 90,41 90,79 60,96 30,79 30,41"
-            className="stroke-[#153B35]/15 dark:stroke-[#86CDB2]/22"
+            className="stroke-[#172D50]/20 dark:stroke-[#A6C8EF]/26"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
         </svg>
 
-        {/* Slowly drifting subtle abstract emerald/sage particles */}
+        {/* Slowly drifting subtle abstract blue/icy-blue particles */}
         {particles.map((p, idx) => (
           <span
             key={idx}
             className={`glademic-scene-particle animate-glademic-particle absolute rounded-full ${p.size} ${
               idx % 2 === 0
-                ? 'bg-[#247A64]/30 dark:bg-[#55B89A]/45'
-                : 'bg-[#153B35]/20 dark:bg-[#86CDB2]/40'
+                ? 'bg-[#365F8B]/35 dark:bg-[#76A9E0]/50'
+                : 'bg-[#24466F]/25 dark:bg-[#A6C8EF]/45'
             }`}
             style={{
               top: p.top,

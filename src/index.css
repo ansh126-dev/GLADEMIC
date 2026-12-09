@@ -2,38 +2,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #153B35;
+  --color-primary: #172D50;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #E9F1EC;
-  --color-on-primary-container: #153B35;
-  --color-secondary: #247A64;
-  --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #E9F1EC;
-  --color-on-secondary-container: #153B35;
-  --color-accent: #247A64;
-  --color-on-accent: #FFFFFF;
-  --color-accent-container: #E9F1EC;
-  --color-on-accent-container: #153B35;
-  --color-surface: #FAF9F6;
-  --color-on-surface: #343B39;
-  --color-on-surface-variant: #737D78;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F3F5F2;
-  --color-surface-container: #E9F1EC;
-  --color-outline: #D2DBD5;
-  --color-outline-variant: #E4E9E5;
+  --color-primary-container: #365F8B;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #7CA9DB;
+  --color-on-secondary: #172D50;
+  --color-secondary-container: #365F8B;
+  --color-on-secondary-container: #FFFFFF;
+  --color-accent: #7CA9DB;
+  --color-on-accent: #172D50;
+  --color-accent-container: #365F8B;
+  --color-on-accent-container: #FFFFFF;
+  --color-surface: #F1EBDD;
+  --color-on-surface: #29364A;
+  --color-on-surface-variant: #667386;
+  --color-surface-container-lowest: #24466F;
+  --color-surface-container-low: #365F8B;
+  --color-surface-container: #1D3A5E;
+  --color-outline: #A9C6E5;
+  --color-outline-variant: #DCD5C8;
   --color-warning: #D69A38;
   --color-on-warning: #2A1E08;
-  --color-warning-container: #FBF1DF;
-  --color-on-warning-container: #7C5310;
+  --color-warning-container: #5B451B;
+  --color-on-warning-container: #F7D794;
   --color-error: #C65353;
   --color-on-error: #FFFFFF;
-  --color-error-container: #FBEAEA;
-  --color-on-error-container: #8A2C2C;
-  --color-success: #23865B;
-  --color-on-success: #FFFFFF;
-  --color-success-container: #E9F1EC;
-  --color-on-success-container: #153B35;
+  --color-error-container: #5B242A;
+  --color-on-error-container: #FFD6D6;
+  --color-success: #7CA9DB;
+  --color-on-success: #172D50;
+  --color-success-container: #1F4770;
+  --color-on-success-container: #DCE5F2;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -104,37 +104,43 @@ html {
 
 html.dark {
   color-scheme: dark;
-  --color-primary-container: #20362F;
-  --color-on-primary-container: #F1F5F2;
-  --color-secondary-container: #213B33;
-  --color-on-secondary-container: #86CDB2;
-  --color-accent-container: #213B33;
-  --color-on-accent-container: #86CDB2;
-  --color-surface: #101B18;
-  --color-on-surface: #F1F5F2;
-  --color-on-surface-variant: #A6B4AC;
-  --color-surface-container-lowest: #1A2924;
-  --color-surface-container-low: #14221D;
-  --color-surface-container: #22352E;
-  --color-outline: #3C5248;
-  --color-outline-variant: #30443B;
-  --color-warning-container: #382A14;
-  --color-on-warning-container: #F2C97D;
-  --color-error-container: #3B1D1D;
-  --color-on-error-container: #F2A5A5;
-  --color-success-container: #1B3B2E;
-  --color-on-success-container: #86CDB2;
+  --color-primary: #101F38;
+  --color-on-primary: #F2F5FA;
+  --color-primary-container: #25466D;
+  --color-on-primary-container: #F2F5FA;
+  --color-secondary: #76A9E0;
+  --color-on-secondary: #0B1426;
+  --color-secondary-container: #25466D;
+  --color-on-secondary-container: #F2F5FA;
+  --color-accent: #76A9E0;
+  --color-on-accent: #0B1426;
+  --color-accent-container: #25466D;
+  --color-on-accent-container: #F2F5FA;
+  --color-surface: #0B1426;
+  --color-on-surface: #F2F5FA;
+  --color-on-surface-variant: #BAC8D9;
+  --color-surface-container-lowest: #1A3152;
+  --color-surface-container-low: #25466D;
+  --color-surface-container: #132542;
+  --color-outline: #4B6B94;
+  --color-outline-variant: #304563;
+  --color-warning-container: #4B3917;
+  --color-on-warning-container: #F6CF86;
+  --color-error-container: #4E222A;
+  --color-on-error-container: #F9BABA;
+  --color-success-container: #1F406B;
+  --color-on-success-container: #A6C8EF;
 }
 
 body {
-  background-color: #FAF9F6;
-  color: #343B39;
+  background-color: #F1EBDD;
+  color: #29364A;
   transition: background-color 200ms ease, color 200ms ease;
 }
 
 html.dark body {
-  background-color: #101B18;
-  color: #F1F5F2;
+  background-color: #0B1426;
+  color: #F2F5FA;
 }
 
 .material-symbols-outlined {
@@ -150,7 +156,7 @@ html.dark body {
 }
 
 /* ============================================================================
-   GLADEMIC Ambient Motion, Floating Card Backdrops & Cursor Spotlight
+   GLADEMIC Blue Design System: Card Surfaces, Ambient Motion & Cursor Glow
    ============================================================================ */
 
 @keyframes glademicFloatSlow {
@@ -195,21 +201,21 @@ html.dark body {
 @keyframes glademicParticleDrift {
   0%, 100% {
     transform: translate3d(0px, 0px, 0) scale(0.92);
-    opacity: 0.28;
+    opacity: 0.3;
   }
   50% {
-    transform: translate3d(12px, -22px, 0) scale(1.12);
-    opacity: 0.72;
+    transform: translate3d(12px, -22px, 0) scale(1.14);
+    opacity: 0.78;
   }
 }
 
 @keyframes glademicPulseSoft {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.5;
     transform: scale(1);
   }
   50% {
-    opacity: 0.78;
+    opacity: 0.82;
     transform: scale(1.06);
   }
 }
@@ -239,6 +245,88 @@ html.dark body {
   will-change: transform, opacity;
 }
 
+/* Filled Blue Information Card Tiers */
+.glademic-card-primary {
+  background-color: #24466F;
+  border-color: rgba(169, 198, 229, 0.28);
+  color: #FFFFFF;
+}
+
+html.dark .glademic-card-primary {
+  background-color: #1A3152;
+  border-color: #304563;
+  color: #F2F5FA;
+}
+
+.glademic-card-secondary {
+  background-color: #365F8B;
+  border-color: rgba(169, 198, 229, 0.34);
+  color: #FFFFFF;
+}
+
+html.dark .glademic-card-secondary {
+  background-color: #25466D;
+  border-color: #395980;
+  color: #F2F5FA;
+}
+
+.glademic-card-midnight {
+  background-color: #172D50;
+  border-color: rgba(124, 169, 219, 0.32);
+  color: #FFFFFF;
+}
+
+html.dark .glademic-card-midnight {
+  background-color: #1A3152;
+  border-color: #304563;
+  color: #F2F5FA;
+}
+
+/* Nested sub-surfaces inside blue information cards */
+.glademic-card-nested {
+  background-color: rgba(23, 45, 80, 0.42);
+  border-color: rgba(169, 198, 229, 0.22);
+  color: #FFFFFF;
+}
+
+html.dark .glademic-card-nested {
+  background-color: rgba(11, 20, 38, 0.48);
+  border-color: #304563;
+  color: #F2F5FA;
+}
+
+.glademic-card-input {
+  background-color: #193558;
+  border-color: rgba(169, 198, 229, 0.34);
+  color: #FFFFFF;
+}
+
+.glademic-card-input::placeholder {
+  color: #B6CAE3;
+}
+
+.glademic-card-input:focus {
+  border-color: #A9C6E5;
+  box-shadow: 0 0 0 2px rgba(124, 169, 219, 0.28);
+  outline: none;
+}
+
+html.dark .glademic-card-input {
+  background-color: #102038;
+  border-color: #304563;
+  color: #F2F5FA;
+}
+
+html.dark .glademic-card-input::placeholder {
+  color: #93A7C2;
+}
+
+html.dark .glademic-card-input:focus {
+  border-color: #76A9E0;
+  box-shadow: 0 0 0 2px rgba(118, 169, 224, 0.26);
+  outline: none;
+}
+
 /* Card shell: isolates ambient backdrop behind card content cleanly */
 .glademic-card {
   position: relative;
@@ -266,27 +354,28 @@ html.dark body {
   .glademic-card:hover {
     transform: translate3d(0, -2px, 0);
     box-shadow:
-      0 12px 28px -12px rgba(21, 59, 53, 0.14),
-      0 2px 8px -2px rgba(36, 122, 100, 0.08);
+      0 14px 30px -12px rgba(23, 45, 80, 0.28),
+      0 0 18px -6px rgba(124, 169, 219, 0.24);
   }
 
   html.dark .glademic-card:hover {
     box-shadow:
-      0 16px 32px -14px rgba(0, 0, 0, 0.55),
-      0 0 22px -8px rgba(85, 184, 154, 0.18);
+      0 18px 34px -14px rgba(3, 8, 20, 0.65),
+      0 0 22px -8px rgba(118, 169, 224, 0.24);
   }
 }
 
-/* Interactive Cursor Spotlight & Trailing Halo */
+/* Luminous Interactive Blue Cursor Spotlight & Trailing Halo */
 .glademic-cursor-halo {
   background: radial-gradient(
     circle at center,
-    rgba(36, 122, 100, 0.14) 0%,
-    rgba(134, 205, 178, 0.08) 42%,
-    rgba(36, 122, 100, 0) 72%
+    rgba(124, 169, 219, 0.34) 0%,
+    rgba(169, 198, 229, 0.20) 38%,
+    rgba(54, 95, 139, 0.08) 60%,
+    rgba(124, 169, 219, 0) 76%
   );
   transition:
-    opacity 220ms ease,
+    opacity 200ms ease,
     width 220ms cubic-bezier(0.16, 1, 0.3, 1),
     height 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -294,35 +383,40 @@ html.dark body {
 html.dark .glademic-cursor-halo {
   background: radial-gradient(
     circle at center,
-    rgba(85, 184, 154, 0.19) 0%,
-    rgba(134, 205, 178, 0.09) 44%,
-    rgba(85, 184, 154, 0) 72%
+    rgba(118, 169, 224, 0.40) 0%,
+    rgba(166, 200, 239, 0.22) 40%,
+    rgba(37, 70, 109, 0.10) 62%,
+    rgba(118, 169, 224, 0) 76%
   );
 }
 
 .glademic-cursor-core {
   background: radial-gradient(
     circle at center,
-    rgba(36, 122, 100, 0.24) 0%,
-    rgba(36, 122, 100, 0.09) 50%,
-    rgba(36, 122, 100, 0) 75%
+    rgba(169, 198, 229, 0.62) 0%,
+    rgba(124, 169, 219, 0.34) 44%,
+    rgba(124, 169, 219, 0.10) 68%,
+    rgba(124, 169, 219, 0) 78%
   );
-  transition: opacity 180ms ease;
+  box-shadow: 0 0 24px 4px rgba(124, 169, 219, 0.24);
+  transition: opacity 160ms ease;
 }
 
 html.dark .glademic-cursor-core {
   background: radial-gradient(
     circle at center,
-    rgba(134, 205, 178, 0.32) 0%,
-    rgba(85, 184, 154, 0.13) 50%,
-    rgba(85, 184, 154, 0) 75%
+    rgba(166, 200, 239, 0.68) 0%,
+    rgba(118, 169, 224, 0.38) 46%,
+    rgba(118, 169, 224, 0.12) 70%,
+    rgba(118, 169, 224, 0) 80%
   );
+  box-shadow: 0 0 28px 6px rgba(118, 169, 224, 0.28);
 }
 
 /* Lighter intensity on small viewports */
 @media (max-width: 767px) {
   .glademic-backdrop {
-    opacity: 0.7;
+    opacity: 0.72;
   }
 
   .glademic-scene-particle {
@@ -346,4 +440,3 @@ html.dark .glademic-cursor-core {
     transition: none !important;
   }
 }
-

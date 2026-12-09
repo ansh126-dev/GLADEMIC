@@ -75,41 +75,41 @@ export function ProgressView() {
   return (
     <>
       <section>
-        <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+        <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
           Academic Progress
         </h1>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
           Attendance vs. {attendanceTarget}% target, assessment marks comparison, and semester trends across all 8 official subjects
         </p>
       </section>
 
       {/* Summary KPI Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article className="glademic-card glademic-card-primary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <CardAmbientBackdrop variant={0} />
-          <span className="font-label text-label-lg text-on-surface-variant">
+          <span className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
             Overall Attendance
           </span>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.avgAtt !== null ? `${stats.avgAtt}%` : '—'}
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm tabular-nums whitespace-nowrap">
               {stats.avgAtt !== null ? `Target ${attendanceTarget}%` : 'No data'}
             </span>
           </div>
         </article>
 
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article className="glademic-card glademic-card-secondary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <CardAmbientBackdrop variant={1} />
-          <span className="font-label text-label-lg text-on-surface-variant">
+          <span className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
             Average Marks
           </span>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.avgMarks !== null ? `${stats.avgMarks}%` : '—'}
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm whitespace-nowrap">
               {stats.avgMarks !== null
                 ? `${activeSubjectViews.length} Subjects`
                 : 'No marks'}
@@ -117,20 +117,20 @@ export function ProgressView() {
           </div>
         </article>
 
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article className="glademic-card glademic-card-primary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <CardAmbientBackdrop variant={2} />
-          <span className="font-label text-label-lg text-on-surface-variant">
+          <span className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
             Below Target
           </span>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.belowCount}
             </p>
             <span
               className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ${
                 stats.belowCount > 0
-                  ? 'bg-error-container text-on-error-container'
-                  : 'bg-success-container text-on-success-container'
+                  ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
+                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
               }`}
             >
               {stats.belowCount > 0 ? 'Needs Focus' : 'All Clear'}
@@ -138,16 +138,16 @@ export function ProgressView() {
           </div>
         </article>
 
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article className="glademic-card glademic-card-secondary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <CardAmbientBackdrop variant={3} />
-          <span className="font-label text-label-lg text-on-surface-variant">
+          <span className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
             Weekly Study Logged
           </span>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.weeklyHoursTotal}h
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm whitespace-nowrap">
               7-Day Window
             </span>
           </div>
@@ -157,14 +157,14 @@ export function ProgressView() {
       {/* Comparison Charts (8 Subjects) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* Subject-wise Attendance Comparison */}
-        <section className="glademic-card lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-primary lg:col-span-6 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={4} />
           <header className="flex items-center justify-between gap-gutter-sm">
             <div>
-              <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+              <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                 Subject-wise Attendance
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Calculated dynamically from Firestore attendance logs
               </p>
             </div>
@@ -184,8 +184,8 @@ export function ProgressView() {
                   className="text-left group"
                 >
                   <div className="flex justify-between gap-gutter-sm mb-gutter-xs">
-                    <span className="font-label text-label-sm text-on-surface group-hover:text-[#247A64] dark:group-hover:text-[#86CDB2] truncate">
-                      <span className="font-mono text-xs text-[#247A64] dark:text-[#55B89A] mr-1.5">
+                    <span className="font-label text-label-sm text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#A6C8EF] truncate">
+                      <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0] mr-1.5">
                         {v.subject.course_code}
                       </span>
                       {v.subject.name}
@@ -193,10 +193,10 @@ export function ProgressView() {
                     <span
                       className={`font-label text-label-sm tabular-nums shrink-0 ${
                         !hasAtt
-                          ? 'text-on-surface-variant'
+                          ? 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                           : isBelow
-                          ? 'text-on-error-container'
-                          : 'text-on-success-container'
+                          ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
+                          : 'text-[#A9C6E5] dark:text-[#A6C8EF]'
                       }`}
                     >
                       {hasAtt
@@ -204,14 +204,14 @@ export function ProgressView() {
                         : 'No attendance data'}
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         !hasAtt
-                          ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                          ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                           : isBelow
                           ? 'bg-[#C65353]'
-                          : 'bg-[#247A64] dark:bg-[#55B89A]'
+                          : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -223,14 +223,14 @@ export function ProgressView() {
         </section>
 
         {/* Subject-wise Marks Comparison */}
-        <section className="glademic-card lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-secondary lg:col-span-6 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={5} />
           <header className="flex items-center justify-between gap-gutter-sm">
             <div>
-              <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+              <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                 Marks Comparison
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Assessment percentages across all 8 subjects
               </p>
             </div>
@@ -248,26 +248,26 @@ export function ProgressView() {
                   className="text-left group"
                 >
                   <div className="flex justify-between gap-gutter-sm mb-gutter-xs">
-                    <span className="font-label text-label-sm text-on-surface group-hover:text-[#247A64] dark:group-hover:text-[#86CDB2] truncate">
-                      <span className="font-mono text-xs text-[#247A64] dark:text-[#55B89A] mr-1.5">
+                    <span className="font-label text-label-sm text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#A6C8EF] truncate">
+                      <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0] mr-1.5">
                         {v.subject.course_code}
                       </span>
                       {v.subject.name}
                     </span>
-                    <span className="font-label text-label-sm tabular-nums text-on-surface shrink-0">
+                    <span className="font-label text-label-sm tabular-nums text-white dark:text-[#F2F5FA] shrink-0">
                       {hasMarks
                         ? `${marksPct}% (${v.totalObtainedMarks}/${v.totalMaximumMarks})`
                         : 'No marks available'}
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         !hasMarks
-                          ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                          ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                           : marksPct >= 88
-                          ? 'bg-[#247A64] dark:bg-[#55B89A]'
-                          : 'bg-[#153B35] dark:bg-[#86CDB2]'
+                          ? 'bg-[#F2C97D]'
+                          : 'bg-[#A9C6E5] dark:bg-[#A6C8EF]'
                       }`}
                       style={{ width: `${marksPct}%` }}
                     />
@@ -280,66 +280,66 @@ export function ProgressView() {
       </div>
 
       {/* Live Academic Record Summary */}
-      <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
         <CardAmbientBackdrop variant={1} />
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Live Semester Summary
             </h2>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Computed directly from your persisted Firestore academic records
             </p>
           </div>
         </header>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
-          <div className="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
-            <p className="font-label text-label-sm text-on-surface-variant">
+          <div className="p-gutter-md rounded glademic-card-nested border">
+            <p className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Classes Attended
             </p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.totalPresent} / {stats.totalClasses}
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+            <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
               {stats.avgAtt !== null ? `${stats.avgAtt}% Avg Attendance` : 'No attendance data'}
             </p>
           </div>
 
-          <div className="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
-            <p className="font-label text-label-sm text-on-surface-variant">
+          <div className="p-gutter-md rounded glademic-card-nested border">
+            <p className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Assessment Score
             </p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.avgMarks !== null ? `${stats.avgMarks}%` : '—'}
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+            <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
               {stats.avgMarks !== null
                 ? `Across ${activeSubjectViews.length} Subjects`
                 : 'No marks available'}
             </p>
           </div>
 
-          <div className="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
-            <p className="font-label text-label-sm text-on-surface-variant">
+          <div className="p-gutter-md rounded glademic-card-nested border">
+            <p className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Assignments Completed
             </p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.completedAssignments} / {stats.totalAssignments}
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+            <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
               Coursework Progress
             </p>
           </div>
 
-          <div className="p-gutter-md rounded bg-[#E9F1EC] dark:bg-[#1B3B2E] border border-[#247A64]/45 dark:border-[#55B89A]/50">
-            <p className="font-label text-label-sm text-[#153B35] dark:text-[#86CDB2]">
+          <div className="p-gutter-md rounded bg-[#365F8B]/85 dark:bg-[#25466D] border border-[#F2C97D]/45">
+            <p className="font-label text-label-sm text-[#F2C97D]">
               Study Focus Logged
             </p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.weeklyHoursTotal} hrs
             </p>
-            <p className="font-body text-body-sm text-[#23865B] dark:text-[#55B89A] tabular-nums">
+            <p className="font-body text-body-sm text-[#F7D794] tabular-nums">
               This Week
             </p>
           </div>

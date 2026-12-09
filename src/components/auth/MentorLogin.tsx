@@ -204,7 +204,7 @@ export function MentorLogin() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#343B39] dark:bg-[#101B18] dark:text-[#F1F5F2] transition-colors duration-200 relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F1EBDD] text-[#29364A] dark:bg-[#0B1426] dark:text-[#F2F5FA] transition-colors duration-200 relative overflow-hidden">
       <AmbientSceneBackground variant="mentor-login" />
 
       {/* Top Navigation Bar */}
@@ -212,12 +212,12 @@ export function MentorLogin() {
         <button
           type="button"
           onClick={() => setRoute('landing')}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#153B35] dark:focus-visible:ring-[#55B89A] rounded-lg pr-1"
+          className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172D50] dark:focus-visible:ring-[#76A9E0] rounded-lg pr-1"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shadow-xs shrink-0 transition-colors duration-200">
+          <div className="w-9 h-9 rounded-lg bg-[#172D50] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#7CA9DB]/30 flex items-center justify-center shadow-xs shrink-0 transition-colors duration-200">
             <GraduationCap className="w-5 h-5" aria-hidden="true" />
           </div>
-          <span className="font-headline text-title-lg font-bold tracking-tight text-[#153B35] dark:text-[#F1F5F2] transition-colors duration-200">
+          <span className="font-headline text-title-lg font-bold tracking-tight text-[#172D50] dark:text-[#F2F5FA] transition-colors duration-200">
             GLADEMIC
           </span>
         </button>
@@ -227,7 +227,7 @@ export function MentorLogin() {
           <button
             type="button"
             onClick={() => setRoute('landing')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#737D78] dark:text-[#A6B4AC] hover:text-[#153B35] dark:hover:text-[#F1F5F2] hover:bg-[#E9F1EC]/70 dark:hover:bg-[#1A2924] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#667386] dark:text-[#BAC8D9] hover:text-[#172D50] dark:hover:text-[#F2F5FA] hover:bg-[#E5DEC9] dark:hover:bg-[#1A3152] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24466F] dark:focus-visible:ring-[#76A9E0]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Homepage</span>
@@ -238,13 +238,13 @@ export function MentorLogin() {
             onClick={toggleTheme}
             aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             aria-pressed={darkMode}
-            className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#1A2924] border border-[#E4E9E5] dark:border-[#30443B] shadow-xs hover:border-[#247A64]/40 dark:hover:border-[#55B89A]/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101B18] shrink-0"
+            className="inline-flex items-center gap-1 p-1 rounded-full bg-[#E8E0CF] dark:bg-[#1A3152] border border-[#DCD5C8] dark:border-[#304563] shadow-xs hover:border-[#7CA9DB]/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24466F] dark:focus-visible:ring-[#76A9E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1426] shrink-0"
           >
             <span
               className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
                 !darkMode
-                  ? 'bg-[#153B35] text-white shadow-xs'
-                  : 'text-[#A6B4AC] hover:text-[#F1F5F2]'
+                  ? 'bg-[#172D50] text-white shadow-xs'
+                  : 'text-[#BAC8D9] hover:text-[#F2F5FA]'
               }`}
             >
               <Sun className="w-4 h-4" aria-hidden="true" />
@@ -252,8 +252,8 @@ export function MentorLogin() {
             <span
               className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
                 darkMode
-                  ? 'bg-[#55B89A] text-[#0C1714] shadow-xs'
-                  : 'text-[#737D78] hover:text-[#153B35]'
+                  ? 'bg-[#76A9E0] text-[#0B1426] shadow-xs'
+                  : 'text-[#667386] hover:text-[#172D50]'
               }`}
             >
               <Moon className="w-4 h-4" aria-hidden="true" />
@@ -271,20 +271,20 @@ export function MentorLogin() {
             className="hidden lg:flex lg:col-span-5 flex-col gap-6"
           >
             <div className="flex flex-col gap-3">
-              <p className="font-label text-label-md font-medium text-[#247A64] dark:text-[#86CDB2] tracking-wide">
+              <p className="font-label text-label-md font-medium text-[#24466F] dark:text-[#A6C8EF] tracking-wide">
                 Class Mentor Portal · GLA University
               </p>
-              <h2 className="font-display font-bold text-3xl leading-tight tracking-tight text-[#153B35] dark:text-[#F1F5F2] text-balance">
+              <h2 className="font-display font-bold text-3xl leading-tight tracking-tight text-[#172D50] dark:text-[#F2F5FA] text-balance">
                 Academic oversight with clarity.
               </h2>
-              <p className="font-body text-body-md text-[#737D78] dark:text-[#A6B4AC] text-pretty max-w-md">
+              <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9] text-pretty max-w-md">
                 Monitor B.Tech cohort attendance thresholds, review subject-level performance, and guide students early.
               </p>
             </div>
 
             {/* Clean Geometric Mentor Oversight SVG Illustration */}
-            <div className="glademic-card rounded-2xl bg-[#153B35] dark:bg-[#1A2924] border border-[#247A64]/35 dark:border-[#30443B] p-6 shadow-sm">
-              <CardAmbientBackdrop variant={2} tone="forest" />
+            <div className="glademic-card glademic-card-midnight rounded-2xl p-6">
+              <CardAmbientBackdrop variant={2} tone="navy" />
               <svg
                 viewBox="0 0 360 190"
                 fill="none"
@@ -299,7 +299,7 @@ export function MentorLogin() {
                   width="344"
                   height="170"
                   rx="14"
-                  className="fill-[#0C1714]/75 dark:fill-[#101B18] stroke-[#86CDB2]/15 dark:stroke-[#30443B]"
+                  className="fill-[#102442] dark:fill-[#0B1426] stroke-[#7CA9DB]/25 dark:stroke-[#304563]"
                   strokeWidth="1.2"
                 />
                 <rect
@@ -308,45 +308,45 @@ export function MentorLogin() {
                   width="308"
                   height="38"
                   rx="9"
-                  className="fill-white/5 dark:fill-[#1A2924] stroke-white/10 dark:stroke-[#30443B]"
+                  className="fill-[#24466F] dark:fill-[#1A3152] stroke-[#A9C6E5]/20 dark:stroke-[#304563]"
                   strokeWidth="1"
                 />
-                <circle cx="48" cy="45" r="11" fill="#55B89A" fillOpacity="0.2" />
+                <circle cx="48" cy="45" r="11" fill="#7CA9DB" fillOpacity="0.22" />
                 <path
                   d="M48 39L43 41.2V45.4C43 48.6 45.1 51.5 48 52.3C50.9 51.5 53 48.6 53 45.4V41.2L48 39Z"
-                  stroke="#55B89A"
+                  stroke="#A9C6E5"
                   strokeWidth="1.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <rect x="68" y="40" width="96" height="6" rx="3" fill="#F1F5F2" fillOpacity="0.88" />
-                <rect x="68" y="50" width="60" height="4" rx="2" fill="#A6B4AC" fillOpacity="0.65" />
-                <rect x="274" y="39" width="46" height="12" rx="6" fill="#55B89A" fillOpacity="0.25" />
+                <rect x="68" y="40" width="96" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.9" />
+                <rect x="68" y="50" width="60" height="4" rx="2" fill="#A9C6E5" fillOpacity="0.7" />
+                <rect x="274" y="39" width="46" height="12" rx="6" fill="#7CA9DB" fillOpacity="0.3" />
                 <rect
                   x="26"
                   y="74"
                   width="186"
                   height="90"
                   rx="10"
-                  className="fill-white/5 dark:fill-[#1A2924] stroke-white/10 dark:stroke-[#30443B]"
+                  className="fill-[#24466F] dark:fill-[#1A3152] stroke-[#A9C6E5]/20 dark:stroke-[#304563]"
                   strokeWidth="1"
                 />
-                <circle cx="44" cy="95" r="7" fill="#55B89A" fillOpacity="0.4" />
-                <rect x="59" y="92" width="76" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.85" />
-                <rect x="166" y="92" width="32" height="6" rx="3" fill="#55B89A" />
-                <circle cx="44" cy="119" r="7" fill="#86CDB2" fillOpacity="0.35" />
-                <rect x="59" y="116" width="64" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.7" />
-                <rect x="166" y="116" width="32" height="6" rx="3" fill="#86CDB2" />
-                <circle cx="44" cy="143" r="7" fill="#D69A38" fillOpacity="0.35" />
-                <rect x="59" y="140" width="84" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.7" />
-                <rect x="166" y="140" width="32" height="6" rx="3" fill="#D69A38" />
+                <circle cx="44" cy="95" r="7" fill="#7CA9DB" fillOpacity="0.45" />
+                <rect x="59" y="92" width="76" height="6" rx="3" fill="#DCE5F2" fillOpacity="0.9" />
+                <rect x="166" y="92" width="32" height="6" rx="3" fill="#7CA9DB" />
+                <circle cx="44" cy="119" r="7" fill="#A9C6E5" fillOpacity="0.4" />
+                <rect x="59" y="116" width="64" height="6" rx="3" fill="#DCE5F2" fillOpacity="0.75" />
+                <rect x="166" y="116" width="32" height="6" rx="3" fill="#A9C6E5" />
+                <circle cx="44" cy="143" r="7" fill="#D69A38" fillOpacity="0.4" />
+                <rect x="59" y="140" width="84" height="6" rx="3" fill="#DCE5F2" fillOpacity="0.75" />
+                <rect x="166" y="140" width="32" height="6" rx="3" fill="#F2C97D" />
                 <rect
                   x="224"
                   y="74"
                   width="110"
                   height="90"
                   rx="10"
-                  className="fill-white/5 dark:fill-[#1A2924] stroke-white/10 dark:stroke-[#30443B]"
+                  className="fill-[#365F8B] dark:fill-[#25466D] stroke-[#A9C6E5]/25 dark:stroke-[#304563]"
                   strokeWidth="1"
                 />
                 <line
@@ -354,39 +354,39 @@ export function MentorLogin() {
                   y1="115"
                   x2="322"
                   y2="115"
-                  stroke="#55B89A"
+                  stroke="#7CA9DB"
                   strokeWidth="1.2"
                   strokeDasharray="3 3"
-                  strokeOpacity="0.6"
+                  strokeOpacity="0.7"
                 />
                 <path
                   d="M236 138L254 126L272 131L292 106L318 96"
-                  stroke="#86CDB2"
+                  stroke="#A9C6E5"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="292" cy="106" r="3.5" fill="#55B89A" />
-                <circle cx="318" cy="96" r="3.5" fill="#86CDB2" />
-                <rect x="236" y="148" width="52" height="5" rx="2.5" fill="#A6B4AC" fillOpacity="0.55" />
+                <circle cx="292" cy="106" r="3.5" fill="#F2C97D" />
+                <circle cx="318" cy="96" r="3.5" fill="#A9C6E5" />
+                <rect x="236" y="148" width="52" height="5" rx="2.5" fill="#DCE5F2" fillOpacity="0.6" />
               </svg>
             </div>
 
             {/* Quiet Unboxed Key Context */}
-            <div className="pt-4 border-t border-[#E4E9E5] dark:border-[#30443B] grid grid-cols-2 gap-6">
+            <div className="pt-4 border-t border-[#DCD5C8] dark:border-[#304563] grid grid-cols-2 gap-6">
               <div>
-                <p className="font-headline text-title-lg font-semibold text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+                <p className="font-headline text-title-lg font-semibold text-[#172D50] dark:text-[#F2F5FA] tabular-nums">
                   B.Tech Sem I
                 </p>
-                <p className="font-body text-body-sm text-[#737D78] dark:text-[#A6B4AC]">
+                <p className="font-body text-body-sm text-[#667386] dark:text-[#BAC8D9]">
                   Assigned student cohort
                 </p>
               </div>
               <div>
-                <p className="font-headline text-title-lg font-semibold text-[#247A64] dark:text-[#86CDB2] tabular-nums">
+                <p className="font-headline text-title-lg font-semibold text-[#24466F] dark:text-[#A6C8EF] tabular-nums">
                   75% Threshold
                 </p>
-                <p className="font-body text-body-sm text-[#737D78] dark:text-[#A6B4AC]">
+                <p className="font-body text-body-sm text-[#667386] dark:text-[#BAC8D9]">
                   Early warning tracking
                 </p>
               </div>
@@ -404,32 +404,32 @@ export function MentorLogin() {
                 <button
                   type="button"
                   onClick={() => setRoute('landing')}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#737D78] dark:text-[#A6B4AC] hover:text-[#153B35] dark:hover:text-[#F1F5F2] transition-colors duration-200"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#667386] dark:text-[#BAC8D9] hover:text-[#172D50] dark:hover:text-[#F2F5FA] transition-colors duration-200"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Back to Homepage</span>
                 </button>
               </div>
 
-              <div className="glademic-card bg-white/95 dark:bg-[#1A2924]/95 border border-[#E4E9E5] dark:border-[#30443B] rounded-2xl p-6 sm:p-8 shadow-[0_14px_40px_-14px_rgba(21,59,53,0.10)] dark:shadow-[0_18px_42px_-14px_rgba(0,0,0,0.6)] flex flex-col gap-5">
+              <div className="glademic-card glademic-card-secondary rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
                 <CardAmbientBackdrop variant={4} />
                 {/* Authoritative Header */}
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#153B35] dark:bg-[#213B33] text-white dark:text-[#86CDB2] border border-[#153B35] dark:border-[#30443B] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#172D50]/85 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#A9C6E5]/35 flex items-center justify-center shrink-0">
                       <UserCheck className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#737D78] dark:text-[#A6B4AC]">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#247A64] dark:text-[#86CDB2]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DCE5F2] dark:text-[#BAC8D9]">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#A9C6E5] dark:text-[#A6C8EF]" aria-hidden="true" />
                       <span>Class Mentor Portal</span>
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <h1 className="font-display font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-[#153B35] dark:text-[#F1F5F2]">
+                    <h1 className="font-display font-bold text-2xl sm:text-[26px] leading-tight tracking-tight text-white dark:text-[#F2F5FA]">
                       {mode === 'login' ? 'Welcome Back, Mentor!' : 'Mentor Registration'}
                     </h1>
-                    <p className="font-body text-body-md text-[#737D78] dark:text-[#A6B4AC]">
+                    <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
                       {mode === 'login'
                         ? 'Sign in to manage your students and academic activities.'
                         : 'Create your Class Mentor faculty account with your GLA University email and Faculty ID.'}
@@ -438,14 +438,14 @@ export function MentorLogin() {
                 </div>
 
                 {/* Sign In / Create Account Switcher */}
-                <div className="grid grid-cols-2 p-1 rounded-xl bg-[#E9F1EC]/75 dark:bg-[#101B18] border border-[#E4E9E5] dark:border-[#30443B]">
+                <div className="grid grid-cols-2 p-1 rounded-xl glademic-card-nested">
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
                     className={`py-2 rounded-lg font-label text-xs font-semibold transition-colors ${
                       mode === 'login'
-                        ? 'bg-white dark:bg-[#1A2924] text-[#153B35] dark:text-[#F1F5F2] shadow-xs'
-                        : 'text-[#737D78] dark:text-[#A6B4AC] hover:text-[#153B35] dark:hover:text-[#F1F5F2]'
+                        ? 'bg-[#24466F] dark:bg-[#1A3152] text-white shadow-xs'
+                        : 'text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
                     }`}
                   >
                     Sign In
@@ -455,8 +455,8 @@ export function MentorLogin() {
                     onClick={() => switchMode('register')}
                     className={`py-2 rounded-lg font-label text-xs font-semibold transition-colors ${
                       mode === 'register'
-                        ? 'bg-white dark:bg-[#1A2924] text-[#153B35] dark:text-[#F1F5F2] shadow-xs'
-                        : 'text-[#737D78] dark:text-[#A6B4AC] hover:text-[#153B35] dark:hover:text-[#F1F5F2]'
+                        ? 'bg-[#24466F] dark:bg-[#1A3152] text-white shadow-xs'
+                        : 'text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
                     }`}
                   >
                     Create Account
@@ -468,7 +468,7 @@ export function MentorLogin() {
                   {bannerError && (
                     <div
                       role="alert"
-                      className="p-3 rounded-xl bg-[#FBEAEA] dark:bg-[#3B1D1D] border border-[#C65353]/35 dark:border-[#C65353]/50 text-[#8A2C2C] dark:text-[#F2A5A5] flex items-start gap-2.5"
+                      className="p-3 rounded-xl bg-[#5C1F26]/90 border border-[#FCA5A5]/45 text-[#FFDADA] flex items-start gap-2.5"
                     >
                       <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                       <p className="font-body text-body-sm">{bannerError}</p>
@@ -478,9 +478,9 @@ export function MentorLogin() {
                   {resetSuccessMsg && (
                     <div
                       role="status"
-                      className="p-3 rounded-xl bg-[#E9F1EC] dark:bg-[#1B3B2E] border border-[#23865B]/30 dark:border-[#55B89A]/40 text-[#153B35] dark:text-[#86CDB2] flex items-start gap-2.5"
+                      className="p-3 rounded-xl bg-[#172D50]/85 border border-[#7CA9DB]/45 text-[#DCE5F2] flex items-start gap-2.5"
                     >
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#A9C6E5]" aria-hidden="true" />
                       <p className="font-body text-body-sm">{resetSuccessMsg}</p>
                     </div>
                   )}
@@ -490,13 +490,13 @@ export function MentorLogin() {
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="mentor-full-name"
-                          className="font-label text-label-lg font-medium text-[#343B39] dark:text-[#F1F5F2]"
+                          className="font-label text-label-lg font-medium text-white dark:text-[#F2F5FA]"
                         >
                           Full Name
                         </label>
                         <div className="relative flex items-center">
                           <User
-                            className="w-4 h-4 text-[#737D78] dark:text-[#A6B4AC] absolute left-3.5 pointer-events-none"
+                            className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0] absolute left-3.5 pointer-events-none"
                             aria-hidden="true"
                           />
                           <input
@@ -508,7 +508,7 @@ export function MentorLogin() {
                             onChange={(e) => setFullName(e.target.value)}
                             placeholder="Enter your full name"
                             required
-                            className="w-full rounded-xl border border-[#E4E9E5] dark:border-[#30443B] pl-10 pr-4 py-2.5 font-body text-body-md bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] placeholder:text-[#737D78]/70 dark:placeholder:text-[#A6B4AC]/60 focus:outline-none focus:ring-2 focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20"
+                            className="w-full rounded-xl glademic-card-input pl-10 pr-4 py-2.5 font-body text-body-md"
                           />
                         </div>
                       </div>
@@ -517,13 +517,13 @@ export function MentorLogin() {
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="mentor-faculty-id"
-                            className="font-label text-label-lg font-medium text-[#343B39] dark:text-[#F1F5F2]"
+                            className="font-label text-label-lg font-medium text-white dark:text-[#F2F5FA]"
                           >
                             Faculty ID
                           </label>
                           <div className="relative flex items-center">
                             <Hash
-                              className="w-4 h-4 text-[#737D78] dark:text-[#A6B4AC] absolute left-3.5 pointer-events-none"
+                              className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0] absolute left-3.5 pointer-events-none"
                               aria-hidden="true"
                             />
                             <input
@@ -534,7 +534,7 @@ export function MentorLogin() {
                               onChange={(e) => setFacultyId(e.target.value)}
                               placeholder="e.g. FAC-GLA-108"
                               required
-                              className="w-full rounded-xl border border-[#E4E9E5] dark:border-[#30443B] pl-10 pr-3 py-2.5 font-body text-body-md bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] placeholder:text-[#737D78]/70 dark:placeholder:text-[#A6B4AC]/60 focus:outline-none focus:ring-2 focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20"
+                              className="w-full rounded-xl glademic-card-input pl-10 pr-3 py-2.5 font-body text-body-md"
                             />
                           </div>
                         </div>
@@ -542,7 +542,7 @@ export function MentorLogin() {
                         <div className="flex flex-col gap-1.5">
                           <label
                             htmlFor="mentor-department"
-                            className="font-label text-label-lg font-medium text-[#343B39] dark:text-[#F1F5F2]"
+                            className="font-label text-label-lg font-medium text-white dark:text-[#F2F5FA]"
                           >
                             Department
                           </label>
@@ -553,7 +553,7 @@ export function MentorLogin() {
                             disabled={isSubmitting}
                             onChange={(e) => setDepartment(e.target.value)}
                             placeholder="e.g. Computer Engineering"
-                            className="w-full rounded-xl border border-[#E4E9E5] dark:border-[#30443B] px-3.5 py-2.5 font-body text-body-md bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] placeholder:text-[#737D78]/70 dark:placeholder:text-[#A6B4AC]/60 focus:outline-none focus:ring-2 focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20"
+                            className="w-full rounded-xl glademic-card-input px-3.5 py-2.5 font-body text-body-md"
                           />
                         </div>
                       </div>
@@ -564,13 +564,13 @@ export function MentorLogin() {
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="faculty-identifier"
-                      className="font-label text-label-lg font-medium text-[#343B39] dark:text-[#F1F5F2]"
+                      className="font-label text-label-lg font-medium text-white dark:text-[#F2F5FA]"
                     >
                       {mode === 'login' ? 'Official Email / Faculty ID' : 'Official Email Address'}
                     </label>
                     <div className="relative flex items-center">
                       <Mail
-                        className="w-4 h-4 text-[#737D78] dark:text-[#A6B4AC] absolute left-3.5 pointer-events-none"
+                        className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0] absolute left-3.5 pointer-events-none"
                         aria-hidden="true"
                       />
                       <input
@@ -592,15 +592,15 @@ export function MentorLogin() {
                         }
                         required
                         aria-invalid={Boolean(identifierError)}
-                        className={`w-full rounded-xl border pl-10 pr-4 py-2.5 font-body text-body-md bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] placeholder:text-[#737D78]/70 dark:placeholder:text-[#A6B4AC]/60 focus:outline-none focus:ring-2 transition-colors duration-150 disabled:opacity-60 ${
+                        className={`w-full rounded-xl glademic-card-input pl-10 pr-4 py-2.5 font-body text-body-md transition-colors duration-150 disabled:opacity-60 ${
                           identifierError
-                            ? 'border-[#C65353] focus:border-[#C65353] focus:ring-[#C65353]/20'
-                            : 'border-[#E4E9E5] dark:border-[#30443B] focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20'
+                            ? '!border-[#FCA5A5] focus:!ring-[#FCA5A5]/30'
+                            : ''
                         }`}
                       />
                     </div>
                     {identifierError && (
-                      <p className="font-body text-xs text-[#C65353] dark:text-[#F2A5A5]">
+                      <p className="font-body text-xs text-[#FFB4B4]">
                         {identifierError}
                       </p>
                     )}
@@ -610,13 +610,13 @@ export function MentorLogin() {
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="mentor-password"
-                      className="font-label text-label-lg font-medium text-[#343B39] dark:text-[#F1F5F2]"
+                      className="font-label text-label-lg font-medium text-white dark:text-[#F2F5FA]"
                     >
                       Password
                     </label>
                     <div className="relative flex items-center">
                       <Lock
-                        className="w-4 h-4 text-[#737D78] dark:text-[#A6B4AC] absolute left-3.5 pointer-events-none"
+                        className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0] absolute left-3.5 pointer-events-none"
                         aria-hidden="true"
                       />
                       <input
@@ -636,17 +636,17 @@ export function MentorLogin() {
                         }
                         required
                         aria-invalid={Boolean(passwordError)}
-                        className={`w-full rounded-xl border pl-10 pr-11 py-2.5 font-body text-body-md bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] placeholder:text-[#737D78]/70 dark:placeholder:text-[#A6B4AC]/60 focus:outline-none focus:ring-2 transition-colors duration-150 disabled:opacity-60 ${
+                        className={`w-full rounded-xl glademic-card-input pl-10 pr-11 py-2.5 font-body text-body-md transition-colors duration-150 disabled:opacity-60 ${
                           passwordError
-                            ? 'border-[#C65353] focus:border-[#C65353] focus:ring-[#C65353]/20'
-                            : 'border-[#E4E9E5] dark:border-[#30443B] focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20'
+                            ? '!border-[#FCA5A5] focus:!ring-[#FCA5A5]/30'
+                            : ''
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#737D78] dark:text-[#A6B4AC] hover:text-[#153B35] dark:hover:text-[#F1F5F2] hover:bg-[#E9F1EC] dark:hover:bg-[#22352E] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A]"
+                        className="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#A9C6E5] dark:text-[#BAC8D9] hover:text-white hover:bg-[#24466F]/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C6E5]"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -656,7 +656,7 @@ export function MentorLogin() {
                       </button>
                     </div>
                     {passwordError && (
-                      <p className="font-body text-xs text-[#C65353] dark:text-[#F2A5A5]">
+                      <p className="font-body text-xs text-[#FFB4B4]">
                         {passwordError}
                       </p>
                     )}
@@ -672,13 +672,13 @@ export function MentorLogin() {
                           onChange={(e) => setRememberMe(e.target.checked)}
                           className="peer sr-only"
                         />
-                        <span className="w-4 h-4 rounded border border-[#D2DBD5] dark:border-[#3C5248] bg-white dark:bg-[#101B18] peer-checked:bg-[#153B35] dark:peer-checked:bg-[#55B89A] peer-checked:border-[#153B35] dark:peer-checked:border-[#55B89A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#247A64]/40 flex items-center justify-center transition-colors duration-150">
+                        <span className="w-4 h-4 rounded border border-[#A9C6E5]/55 bg-[#172D50] dark:bg-[#0B1426] peer-checked:bg-[#A9C6E5] dark:peer-checked:bg-[#76A9E0] peer-checked:border-[#A9C6E5] dark:peer-checked:border-[#76A9E0] peer-focus-visible:ring-2 peer-focus-visible:ring-[#A9C6E5]/45 flex items-center justify-center transition-colors duration-150">
                           {rememberMe && (
-                            <Check className="w-3 h-3 text-white dark:text-[#0C1714] stroke-[3]" aria-hidden="true" />
+                            <Check className="w-3 h-3 text-[#172D50] dark:text-[#0B1426] stroke-[3]" aria-hidden="true" />
                           )}
                         </span>
                       </span>
-                      <span className="font-body text-body-sm text-[#737D78] dark:text-[#A6B4AC] group-hover:text-[#343B39] dark:group-hover:text-[#F1F5F2] transition-colors">
+                      <span className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] group-hover:text-white transition-colors">
                         Remember Me
                       </span>
                     </label>
@@ -692,7 +692,7 @@ export function MentorLogin() {
                             setResetEmail(identifier);
                           }
                         }}
-                        className="font-label text-label-md font-medium text-[#153B35] dark:text-[#86CDB2] hover:text-[#247A64] dark:hover:text-[#55B89A] transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
+                        className="font-label text-label-md font-medium text-[#A9C6E5] dark:text-[#A6C8EF] hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
                       >
                         Forgot Password?
                       </button>
@@ -701,8 +701,8 @@ export function MentorLogin() {
 
                   {/* Inline Firebase Password Recovery */}
                   {mode === 'login' && showForgotBox && (
-                    <div className="p-3 rounded-xl bg-[#E9F1EC]/75 dark:bg-[#14221D] border border-[#E4E9E5] dark:border-[#30443B] flex flex-col gap-2">
-                      <p className="font-body text-xs text-[#343B39] dark:text-[#A6B4AC]">
+                    <div className="p-3 rounded-xl glademic-card-nested flex flex-col gap-2">
+                      <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                         Enter your registered official email to receive a Firebase password reset link:
                       </p>
                       <div className="flex items-center gap-2">
@@ -711,13 +711,13 @@ export function MentorLogin() {
                           value={resetEmail}
                           onChange={(e) => setResetEmail(e.target.value)}
                           placeholder="faculty.name@gla.ac.in"
-                          className="flex-1 rounded-lg border border-[#E4E9E5] dark:border-[#30443B] bg-white dark:bg-[#101B18] px-3 py-1.5 text-xs text-[#343B39] dark:text-[#F1F5F2] focus:outline-none focus:border-[#247A64] dark:focus:border-[#55B89A]"
+                          className="flex-1 rounded-lg glademic-card-input px-3 py-1.5 text-xs"
                         />
                         <button
                           type="button"
                           onClick={handlePasswordReset}
                           disabled={isSendingReset}
-                          className="px-3 py-1.5 rounded-lg bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] text-xs font-semibold disabled:opacity-60 whitespace-nowrap"
+                          className="px-3 py-1.5 rounded-lg bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] text-xs font-semibold disabled:opacity-60 whitespace-nowrap"
                         >
                           {isSendingReset ? 'Sending...' : 'Send Reset Link'}
                         </button>
@@ -729,7 +729,7 @@ export function MentorLogin() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg font-semibold shadow-sm hover:shadow transition-all duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#153B35] dark:focus-visible:ring-[#55B89A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1A2924] whitespace-nowrap"
+                    className="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold shadow-sm hover:shadow transition-all duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#365F8B] dark:focus-visible:ring-offset-[#25466D] whitespace-nowrap"
                   >
                     {isSubmitting ? (
                       <>
@@ -748,8 +748,8 @@ export function MentorLogin() {
                 </form>
 
                 {/* Quiet Governance Note */}
-                <div className="pt-4 border-t border-[#E4E9E5] dark:border-[#30443B] flex items-center gap-2 text-xs text-[#737D78] dark:text-[#A6B4AC]">
-                  <BadgeCheck className="w-3.5 h-3.5 text-[#247A64] dark:text-[#86CDB2] shrink-0" aria-hidden="true" />
+                <div className="pt-4 border-t border-[#A9C6E5]/25 dark:border-[#304563] flex items-center gap-2 text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
+                  <BadgeCheck className="w-3.5 h-3.5 text-[#A9C6E5] dark:text-[#A6C8EF] shrink-0" aria-hidden="true" />
                   <span>Role-scoped access for B.Tech cohort oversight</span>
                 </div>
               </div>
@@ -759,12 +759,12 @@ export function MentorLogin() {
       </main>
 
       {/* Quiet Minimal Footer */}
-      <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#737D78] dark:text-[#A6B4AC]">
+      <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#667386] dark:text-[#BAC8D9]">
         <p>© 2026 GLADEMIC · GLA University</p>
         <button
           type="button"
           onClick={() => setRoute('landing')}
-          className="hover:text-[#153B35] dark:hover:text-[#F1F5F2] transition-colors duration-150"
+          className="hover:text-[#172D50] dark:hover:text-[#F2F5FA] transition-colors duration-150"
         >
           Return to Homepage
         </button>

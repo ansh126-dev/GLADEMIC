@@ -68,10 +68,10 @@ export function SubjectsView() {
     <>
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+          <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
             Academic Details
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
             {activeStudent
               ? `${activeStudent.name} (${activeStudent.rollNo}) · GLA University B.Tech Semester I Coursework & Attendance`
               : 'GLA University B.Tech Semester I · Official 8-Subject Course & Faculty Directory'}
@@ -88,8 +88,8 @@ export function SubjectsView() {
                 onClick={() => setTypeFilter(tab.key)}
                 className={`px-3.5 py-1.5 rounded font-label text-label-md transition-colors duration-150 whitespace-nowrap ${
                   active
-                    ? 'bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714] shadow-sm'
-                    : 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+                    ? 'bg-[#172D50] dark:bg-[#76A9E0] text-white dark:text-[#0B1426] font-semibold shadow-sm'
+                    : 'bg-[#24466F] border border-[#A9C6E5]/30 text-[#DCE5F2] hover:bg-[#365F8B] hover:text-white dark:bg-[#1A3152] dark:border-[#304563] dark:text-[#BAC8D9] dark:hover:bg-[#25466D] dark:hover:text-[#F2F5FA]'
                 }`}
               >
                 {tab.label}
@@ -102,28 +102,29 @@ export function SubjectsView() {
       {isMentorCatalogPreview && (
         <section
           role="status"
-          className="bg-[#E9F1EC]/75 dark:bg-[#14221D] border border-[#247A64]/35 dark:border-[#30443B] rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm"
+          className="glademic-card glademic-card-secondary border rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm"
         >
+          <CardAmbientBackdrop variant={2} />
           <div className="flex items-start gap-2.5">
             <Info
-              className="w-4 h-4 text-[#247A64] dark:text-[#55B89A] mt-0.5 shrink-0"
+              className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0] mt-0.5 shrink-0"
               aria-hidden="true"
             />
-            <p className="font-body text-body-sm text-on-surface">
+            <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
               Showing the 8 official B.Tech Semester I courses and assigned faculty directory. Student-specific attendance and marks will appear once students link your Mentor UID (
-              <span className="font-mono text-xs">{mentorProfile?.id}</span>).
+              <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#A6C8EF]">{mentorProfile?.id}</span>).
             </p>
           </div>
         </section>
       )}
 
       {filteredViews.length === 0 ? (
-        <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <section className="glademic-card glademic-card-primary border rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
           <CardAmbientBackdrop variant={0} />
-          <p className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+          <p className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
             No matching subjects found
           </p>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
             Clear your search input or switch subject type filters to view all 8 official GLA University courses.
           </p>
         </section>
@@ -152,30 +153,33 @@ export function SubjectsView() {
             const hasMarks = marksRecords.length > 0 && marksPercentage !== null;
             const totalPendingTasks = pendingAssignments.length + pendingQuizzes.length;
 
+            const cardTierClass =
+              idx % 2 === 0 ? 'glademic-card-primary' : 'glademic-card-secondary';
+
             const cardBorderClass =
               hasAttendance && targetMet === false
-                ? 'border-[#C65353]/65'
-                : 'border-outline-variant hover:border-[#247A64]/60 dark:hover:border-[#55B89A]/60';
+                ? 'border-[#C65353]/80'
+                : 'hover:border-[#A9C6E5]/65 dark:hover:border-[#76A9E0]/65';
 
             const backdropVariant = (idx % 6) as 0 | 1 | 2 | 3 | 4 | 5;
 
             return (
               <article
                 key={subject.id}
-                className={`glademic-card h-full bg-surface-container-lowest border ${cardBorderClass} rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md`}
+                className={`glademic-card ${cardTierClass} h-full border ${cardBorderClass} rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md`}
               >
                 <CardAmbientBackdrop variant={backdropVariant} />
                 {/* Top: Course Code, Type, Title & Faculty */}
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-[#247A64] dark:text-[#55B89A]">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-[#A9C6E5] dark:text-[#76A9E0]">
                       {subject.course_code}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 font-label text-label-sm font-medium ${
                         subject.subject_type === 'Practical'
-                          ? 'text-[#247A64] dark:text-[#55B89A]'
-                          : 'text-[#153B35] dark:text-[#86CDB2]'
+                          ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                          : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                       }`}
                     >
                       {subject.subject_type === 'Practical' ? (
@@ -188,23 +192,23 @@ export function SubjectsView() {
                   </div>
 
                   <h2
-                    className="font-title text-title-md text-[#153B35] dark:text-[#F1F5F2] leading-snug line-clamp-2 min-h-[2.75rem]"
+                    className="font-title text-title-md text-white dark:text-[#F2F5FA] leading-snug line-clamp-2 min-h-[2.75rem]"
                     title={subject.name}
                   >
                     {subject.name}
                   </h2>
 
-                  <div className="flex items-center gap-2.5 pt-2 border-t border-outline-variant/70">
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#A9C6E5]/20 dark:border-[#304563]">
                     <UserAvatar
                       src={faculty.photoUrl}
                       name={faculty.name}
                       sizeClass="w-9 h-9 text-xs"
                     />
                     <div className="min-w-0">
-                      <p className="font-title text-label-lg text-on-surface truncate">
+                      <p className="font-title text-label-lg text-white dark:text-[#F2F5FA] truncate">
                         {faculty.name}
                       </p>
-                      <p className="font-body text-xs text-on-surface-variant truncate">
+                      <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
                         {faculty.designation}
                       </p>
                     </div>
@@ -215,16 +219,16 @@ export function SubjectsView() {
                 <div className="flex flex-col gap-3 pt-1">
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-label text-label-sm text-on-surface-variant">
+                      <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                         Attendance
                       </span>
                       <span
                         className={`font-title text-label-lg tabular-nums ${
                           !hasAttendance
-                            ? 'text-on-surface-variant font-normal text-xs'
+                            ? 'text-[#DCE5F2] dark:text-[#BAC8D9] font-normal text-xs'
                             : targetMet
-                            ? 'text-[#23865B] dark:text-[#55B89A]'
-                            : 'text-[#C65353] dark:text-[#F2A5A5]'
+                            ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                            : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                         }`}
                       >
                         {hasAttendance ? `${attendancePercentage}%` : 'No attendance data'}
@@ -232,7 +236,7 @@ export function SubjectsView() {
                     </div>
 
                     <div
-                      className="w-full h-2 rounded-full bg-surface-container overflow-hidden"
+                      className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
                       role="progressbar"
                       aria-valuenow={hasAttendance ? attendancePercentage : 0}
                       aria-valuemin={0}
@@ -242,9 +246,9 @@ export function SubjectsView() {
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           !hasAttendance
-                            ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                            ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                             : targetMet
-                            ? 'bg-[#247A64] dark:bg-[#55B89A]'
+                            ? 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
                             : 'bg-[#C65353]'
                         }`}
                         style={{
@@ -258,8 +262,8 @@ export function SubjectsView() {
                         <span
                           className={`inline-flex items-center gap-1 font-medium ${
                             targetMet
-                              ? 'text-[#23865B] dark:text-[#55B89A]'
-                              : 'text-[#C65353] dark:text-[#F2A5A5]'
+                              ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                              : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                           }`}
                         >
                           {targetMet ? (
@@ -275,13 +279,13 @@ export function SubjectsView() {
                           )}
                         </span>
                       ) : (
-                        <span className="text-on-surface-variant">
+                        <span className="text-[#DCE5F2] dark:text-[#BAC8D9]">
                           Target {subject.target_attendance}%
                         </span>
                       )}
 
                       {hasAttendance && (
-                        <span className="font-body text-on-surface-variant tabular-nums">
+                        <span className="font-body text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
                           {presentCount}/{totalAttendance} classes
                         </span>
                       )}
@@ -289,12 +293,12 @@ export function SubjectsView() {
                   </div>
 
                   {/* Marks & Quiz/Assignment Pending Summary */}
-                  <div className="pt-2.5 border-t border-outline-variant/70 flex flex-col gap-1.5 text-xs">
+                  <div className="pt-2.5 border-t border-[#A9C6E5]/20 dark:border-[#304563] flex flex-col gap-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-on-surface-variant">Marks</span>
+                      <span className="text-[#DCE5F2] dark:text-[#BAC8D9]">Marks</span>
                       <span
                         className={`font-medium tabular-nums ${
-                          hasMarks ? 'text-on-surface' : 'text-on-surface-variant'
+                          hasMarks ? 'text-white dark:text-[#F2F5FA]' : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                         }`}
                       >
                         {hasMarks
@@ -304,15 +308,15 @@ export function SubjectsView() {
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-on-surface-variant">
+                      <span className="inline-flex items-center gap-1 text-[#DCE5F2] dark:text-[#BAC8D9]">
                         <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Coursework</span>
                       </span>
                       <span
                         className={`font-medium tabular-nums ${
                           totalPendingTasks > 0
-                            ? 'text-[#D69A38] dark:text-[#F2C97D]'
-                            : 'text-on-surface-variant'
+                            ? 'text-[#F2C97D]'
+                            : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                         }`}
                       >
                         {pendingQuizzes.length > 0 && pendingAssignments.length > 0
@@ -333,7 +337,7 @@ export function SubjectsView() {
                 <button
                   type="button"
                   onClick={() => openSubjectDetails(subject.id)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
                 >
                   <span>More Details</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

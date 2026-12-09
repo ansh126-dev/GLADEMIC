@@ -148,32 +148,32 @@ export function AIAssistantView() {
     <>
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+          <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
             AI Study Assistant
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
             Your Academics. Your Growth. Your GLA Journey.
           </p>
         </div>
-        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0 self-start sm:self-auto whitespace-nowrap">
+        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-[#24466F] text-[#DCE5F2] border border-[#A9C6E5]/30 dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm shrink-0 self-start sm:self-auto whitespace-nowrap">
           Live Academic Context · {activeStudent.name}
         </span>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* Conversational Study Assistant (7 cols) */}
-        <section className="glademic-card lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-primary lg:col-span-7 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={4} />
-          <header className="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <header className="flex items-center justify-between border-b border-[#A9C6E5]/25 dark:border-[#304563] pb-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <div className="w-9 h-9 rounded bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#76A9E0] text-[#A9C6E5] dark:text-[#0B1426] flex items-center justify-center shrink-0">
                 <MaterialIcon name="auto_awesome" className="text-title-lg" />
               </div>
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   GLADEMIC Study Planner
                 </h2>
-                <p className="font-label text-label-sm text-on-surface-variant">
+                <p className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Personalized recommendations grounded in your 8 official subjects
                 </p>
               </div>
@@ -187,31 +187,33 @@ export function AIAssistantView() {
                 key={msg.id}
                 className={`p-gutter-md rounded-md border ${
                   msg.isError
-                    ? 'bg-error-container/40 border-error text-on-error-container'
+                    ? 'bg-[#C65353]/25 border-[#FFB4B4]/40 text-white'
                     : msg.sender === 'user'
-                    ? 'bg-secondary-container/50 border-secondary/30 ml-8'
-                    : 'bg-surface-container-low border-outline-variant'
+                    ? 'bg-[#365F8B] dark:bg-[#25466D] border-[#A9C6E5]/35 dark:border-[#395980] ml-8'
+                    : 'glademic-card-nested'
                 }`}
               >
                 <p
                   className={`font-label text-label-sm mb-gutter-xs ${
-                    msg.isError ? 'text-on-error-container' : 'text-[#247A64] dark:text-[#55B89A]'
+                    msg.isError
+                      ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
+                      : 'text-[#A9C6E5] dark:text-[#76A9E0]'
                   }`}
                 >
                   {msg.label}
                 </p>
-                <p className="font-body text-body-md text-on-surface whitespace-pre-line">
+                <p className="font-body text-body-md text-white dark:text-[#F2F5FA] whitespace-pre-line">
                   {msg.text}
                 </p>
               </div>
             ))}
 
             {isLoading && (
-              <div className="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
-                <p className="font-label text-label-sm text-[#247A64] dark:text-[#55B89A] mb-gutter-xs">
+              <div className="p-gutter-md rounded-md glademic-card-nested border">
+                <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0] mb-gutter-xs">
                   GLADEMIC Study Assistant
                 </p>
-                <p className="font-body text-body-md text-on-surface-variant">
+                <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Analyzing attendance, marks, and pending deadlines...
                 </p>
               </div>
@@ -227,7 +229,7 @@ export function AIAssistantView() {
                 type="button"
                 disabled={isLoading}
                 onClick={() => sendQuestion(prompt)}
-                className="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm hover:bg-[#153B35] hover:text-white dark:hover:bg-[#55B89A] dark:hover:text-[#0C1714] transition-colors duration-150 disabled:opacity-50 whitespace-nowrap"
+                className="px-gutter-sm py-gutter-xs rounded-full glademic-card-nested border text-[#DCE5F2] hover:bg-[#7CA9DB] hover:text-[#172D50] dark:text-[#A6C8EF] dark:hover:bg-[#76A9E0] dark:hover:text-[#0B1426] font-label text-label-sm transition-colors duration-150 disabled:opacity-50 whitespace-nowrap"
               >
                 {prompt}
               </button>
@@ -239,7 +241,7 @@ export function AIAssistantView() {
               e.preventDefault();
               sendQuestion(input);
             }}
-            className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant"
+            className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-[#A9C6E5]/25 dark:border-[#304563]"
           >
             <input
               type="text"
@@ -247,12 +249,12 @@ export function AIAssistantView() {
               onChange={(e) => setInput(e.target.value)}
               disabled={isLoading}
               placeholder="Ask about your 8 GLA subjects or deadlines..."
-              className="flex-1 rounded border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none"
+              className="flex-1 rounded border glademic-card-input px-gutter-md py-gutter-sm font-body text-body-md"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150 shrink-0 disabled:opacity-50"
+              className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150 shrink-0 disabled:opacity-50"
             >
               {isLoading ? 'Sending...' : 'Send'}
             </button>
@@ -261,13 +263,13 @@ export function AIAssistantView() {
 
         {/* Priority Insights (5 cols) */}
         <aside className="lg:col-span-5 flex flex-col gap-gutter-lg">
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={1} />
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Low Attendance Alerts
             </h2>
             {lowAttendanceSubjects.length === 0 ? (
-              <div className="p-gutter-sm rounded bg-success-container/40 border border-accent text-on-success-container font-body text-body-sm">
+              <div className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:text-[#A6C8EF] font-body text-body-sm">
                 All 8 official subjects are at or above the {attendanceTarget}% target.
               </div>
             ) : (
@@ -278,12 +280,12 @@ export function AIAssistantView() {
                   return (
                     <li
                       key={sub.id}
-                      className="p-gutter-sm rounded bg-error-container/25 border border-error flex items-center justify-between gap-gutter-sm"
+                      className="p-gutter-sm rounded bg-[#C65353]/25 border border-[#FFB4B4]/40 flex items-center justify-between gap-gutter-sm"
                     >
-                      <span className="font-title text-title-md text-on-surface">
+                      <span className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                         {sub.name}
                       </span>
-                      <span className="font-label text-label-sm text-on-error-container tabular-nums shrink-0">
+                      <span className="font-label text-label-sm text-[#FFB4B4] dark:text-[#FCA5A5] tabular-nums shrink-0">
                         {pct}% / {attendanceTarget}%
                       </span>
                     </li>
@@ -293,21 +295,21 @@ export function AIAssistantView() {
             )}
           </section>
 
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={2} />
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Suggested Study Plan
             </h2>
             <ul className="flex flex-col gap-gutter-sm">
               {suggestedPlan.map((step) => (
                 <li
                   key={step.id}
-                  className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant"
+                  className="p-gutter-sm rounded glademic-card-nested border"
                 >
-                  <p className="font-title text-title-md text-on-surface">
+                  <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                     {step.title}
                   </p>
-                  <p className="font-body text-body-sm text-on-surface-variant">
+                  <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                     {step.detail}
                   </p>
                 </li>

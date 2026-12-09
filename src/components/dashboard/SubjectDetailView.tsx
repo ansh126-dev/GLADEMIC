@@ -210,23 +210,24 @@ export function SubjectDetailView() {
 
   if (!activeData || !metrics) {
     return (
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <section className="glademic-card glademic-card-primary border rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <CardAmbientBackdrop variant={0} />
         {remoteLoading ? (
           <>
-            <Loader2 className="w-7 h-7 animate-spin text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
-            <p className="font-body text-body-md text-on-surface-variant">
+            <Loader2 className="w-7 h-7 animate-spin text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
+            <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
               Loading subject academic details...
             </p>
           </>
         ) : (
           <>
-            <p className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <p className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Subject record unavailable
             </p>
             <button
               type="button"
               onClick={() => setRoute('subjects')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Academic Details</span>
@@ -338,32 +339,32 @@ export function SubjectDetailView() {
           <button
             type="button"
             onClick={() => setRoute('subjects')}
-            className="inline-flex items-center gap-1.5 font-label text-label-md text-[#247A64] dark:text-[#55B89A] hover:underline self-start"
+            className="inline-flex items-center gap-1.5 font-label text-label-md text-[#24466F] dark:text-[#76A9E0] hover:underline self-start"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Academic Details</span>
           </button>
 
           {remoteLoading && (
-            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-[#667386] dark:text-[#BAC8D9]">
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
               <span>Syncing live Firestore record...</span>
             </span>
           )}
         </div>
 
-        <div className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
           <CardAmbientBackdrop variant={4} />
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-sm font-semibold tracking-wider text-[#247A64] dark:text-[#55B89A]">
+              <span className="font-mono text-sm font-semibold tracking-wider text-[#A9C6E5] dark:text-[#76A9E0]">
                 {subject.course_code}
               </span>
               <span
                 className={`inline-flex items-center gap-1 font-label text-label-sm font-medium ${
                   subject.subject_type === 'Practical'
-                    ? 'text-[#247A64] dark:text-[#55B89A]'
-                    : 'text-[#153B35] dark:text-[#86CDB2]'
+                    ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                    : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                 }`}
               >
                 {subject.subject_type === 'Practical' ? (
@@ -374,35 +375,35 @@ export function SubjectDetailView() {
                 <span>{subject.subject_type} Course</span>
               </span>
               {subject.quiz_status && (
-                <span className="font-label text-label-sm text-[#D69A38] dark:text-[#F2C97D]">
+                <span className="font-label text-label-sm text-[#F2C97D]">
                   · Quiz Status: {subject.quiz_status}
                 </span>
               )}
             </div>
 
-            <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+            <h1 className="font-headline text-headline-lg text-white dark:text-[#F2F5FA]">
               {subject.name}
             </h1>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               GLA University · {activeStudent ? `${activeStudent.name} (${activeStudent.rollNo})` : 'Curriculum Faculty Record'}
             </p>
           </div>
 
           {/* Resolved Faculty Card */}
-          <div className="flex items-center gap-3.5 p-gutter-md rounded-md bg-surface-container-low border border-outline-variant shrink-0">
+          <div className="flex items-center gap-3.5 p-gutter-md rounded-md glademic-card-nested border shrink-0">
             <UserAvatar
               src={faculty.photoUrl}
               name={faculty.name}
               sizeClass="w-14 h-14 text-base"
             />
             <div>
-              <p className="font-label text-label-sm text-on-surface-variant">
+              <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 Assigned Faculty
               </p>
-              <p className="font-title text-title-md text-[#153B35] dark:text-[#F1F5F2]">
+              <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                 {faculty.name}
               </p>
-              <p className="font-body text-xs text-on-surface-variant">
+              <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                 {faculty.designation} · {faculty.department}
               </p>
             </div>
@@ -414,7 +415,7 @@ export function SubjectDetailView() {
       {(remoteError || actionError) && (
         <div
           role="alert"
-          className="p-gutter-sm rounded-md bg-error-container text-on-error-container border border-error/40 flex items-center gap-2"
+          className="p-gutter-sm rounded-md bg-[#C65353]/90 text-white border border-[#FFB4B4]/40 flex items-center gap-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <p className="font-body text-body-sm">{actionError || remoteError}</p>
@@ -424,10 +425,10 @@ export function SubjectDetailView() {
       {actionFeedback && (
         <div
           role="status"
-          className="p-gutter-sm rounded-md bg-success-container text-on-success-container border border-accent/40 flex items-center justify-between gap-2"
+          className="p-gutter-sm rounded-md bg-[#24466F] text-white border border-[#A9C6E5]/35 dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#76A9E0]/35 flex items-center justify-between gap-2"
         >
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
             <p className="font-body text-body-sm">{actionFeedback}</p>
           </div>
           <button
@@ -443,7 +444,7 @@ export function SubjectDetailView() {
       {isMentorCatalogPreview && (
         <div
           role="status"
-          className="p-gutter-sm rounded-md bg-[#E9F1EC]/75 dark:bg-[#14221D] border border-[#247A64]/35 dark:border-[#30443B] font-body text-body-sm text-on-surface"
+          className="glademic-card glademic-card-secondary p-gutter-sm rounded-md border font-body text-body-sm text-white dark:text-[#F2F5FA]"
         >
           Viewing official course &amp; faculty information. Link a student to your Mentor UID to record or inspect student attendance, assessment marks, and assignments.
         </div>
@@ -451,39 +452,39 @@ export function SubjectDetailView() {
 
       {/* Academic Performance Overview KPI Strip */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-        <article className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
+        <article className="glademic-card glademic-card-primary border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
           <CardAmbientBackdrop variant={0} />
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-on-surface-variant">
+            <span className="font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9]">
               Attendance Status
             </span>
-            <CalendarCheck className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
+            <CalendarCheck className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {metrics.attendancePercentage !== null
                 ? `${metrics.attendancePercentage}%`
                 : 'No attendance data'}
             </p>
-            <div className="w-full h-2 rounded-full bg-surface-container overflow-hidden my-2">
+            <div className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden my-2">
               <div
                 className={`h-full rounded-full ${
                   metrics.attendancePercentage === null
-                    ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                     : metrics.targetMet
-                    ? 'bg-[#247A64] dark:bg-[#55B89A]'
+                    ? 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
                     : 'bg-[#C65353]'
                 }`}
                 style={{ width: `${metrics.attendancePercentage ?? 0}%` }}
               />
             </div>
-            <p className="font-body text-xs text-on-surface-variant tabular-nums">
+            <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
               {metrics.attendancePercentage !== null ? (
                 <span
                   className={`inline-flex items-center gap-1 font-medium ${
                     metrics.targetMet
-                      ? 'text-[#23865B] dark:text-[#55B89A]'
-                      : 'text-[#C65353] dark:text-[#F2A5A5]'
+                      ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                      : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                   }`}
                 >
                   {metrics.targetMet ? (
@@ -504,21 +505,21 @@ export function SubjectDetailView() {
           </div>
         </article>
 
-        <article className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
+        <article className="glademic-card glademic-card-secondary border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
           <CardAmbientBackdrop variant={1} />
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-on-surface-variant">
+            <span className="font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9]">
               Academic Performance (Marks)
             </span>
-            <Award className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
+            <Award className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {metrics.marksPercentage !== null
                 ? `${metrics.marksPercentage}%`
                 : 'No marks available'}
             </p>
-            <p className="font-body text-xs text-on-surface-variant mt-2 tabular-nums">
+            <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-2 tabular-nums">
               {metrics.marksPercentage !== null
                 ? `Total Obtained: ${metrics.totalObtained} / ${metrics.totalMaximum} across ${marksRecords.length} assessment(s)`
                 : 'Assessments recorded in Firestore will appear here automatically.'}
@@ -526,19 +527,19 @@ export function SubjectDetailView() {
           </div>
         </article>
 
-        <article className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
+        <article className="glademic-card glademic-card-primary border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-3">
           <CardAmbientBackdrop variant={2} />
           <div className="flex items-center justify-between">
-            <span className="font-label text-label-md text-on-surface-variant">
+            <span className="font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9]">
               Assignments &amp; Quizzes
             </span>
-            <ClipboardList className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
+            <ClipboardList className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {metrics.pendingTasks.length} Pending · {metrics.completedTasks.length} Done
             </p>
-            <p className="font-body text-xs text-on-surface-variant mt-2 tabular-nums">
+            <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-2 tabular-nums">
               {activeData.assignmentRecords.length} total coursework item(s) tracked for {subject.course_code}
             </p>
           </div>
@@ -549,18 +550,18 @@ export function SubjectDetailView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* Left 6 Cols: Attendance History & Target Settings */}
         <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={3} />
-            <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+            <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Attendance History
                 </h2>
-                <p className="font-body text-xs text-on-surface-variant">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Calculated dynamically from recorded class sessions
                 </p>
               </div>
-              <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
                 {attendanceRecords.length} record(s)
               </span>
             </header>
@@ -568,12 +569,12 @@ export function SubjectDetailView() {
             {canEditRecords && (
               <form
                 onSubmit={handleAddAttendance}
-                className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+                className="p-gutter-sm rounded glademic-card-nested border grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
               >
                 <div className="sm:col-span-4">
                   <label
                     htmlFor="att-date"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Session Date
                   </label>
@@ -583,13 +584,13 @@ export function SubjectDetailView() {
                     required
                     value={attDate}
                     onChange={(e) => setAttDate(e.target.value)}
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                 </div>
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="att-status"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Status
                   </label>
@@ -597,17 +598,17 @@ export function SubjectDetailView() {
                     id="att-status"
                     value={attPresent ? 'present' : 'absent'}
                     onChange={(e) => setAttPresent(e.target.value === 'present')}
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   >
-                    <option value="present">Present</option>
-                    <option value="absent">Absent</option>
+                    <option value="present" className="bg-[#193558] dark:bg-[#102038] text-white">Present</option>
+                    <option value="absent" className="bg-[#193558] dark:bg-[#102038] text-white">Absent</option>
                   </select>
                 </div>
                 <div className="sm:col-span-5 flex items-end gap-2">
                   <div className="flex-1">
                     <label
                       htmlFor="att-note"
-                      className="block font-label text-label-sm text-on-surface-variant mb-1"
+                      className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                     >
                       Topic / Note
                     </label>
@@ -617,13 +618,13 @@ export function SubjectDetailView() {
                       value={attNote}
                       onChange={(e) => setAttNote(e.target.value)}
                       placeholder="Optional"
-                      className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                      className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={savingAtt}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-sm transition-colors disabled:opacity-60 shrink-0"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingAtt ? 'Saving' : 'Log'}</span>
@@ -633,11 +634,11 @@ export function SubjectDetailView() {
             )}
 
             {attendanceRecords.length === 0 ? (
-              <div className="p-gutter-lg rounded bg-surface-container-low/60 border border-dashed border-outline-variant text-center">
-                <p className="font-title text-title-md text-on-surface">
+              <div className="p-gutter-lg rounded glademic-card-nested border border-dashed text-center">
+                <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                   No attendance data
                 </p>
-                <p className="font-body text-xs text-on-surface-variant mt-1">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-1">
                   Log class attendance sessions above to compute attendance percentage against the {subject.target_attendance}% target.
                 </p>
               </div>
@@ -645,31 +646,31 @@ export function SubjectDetailView() {
               <div className="overflow-x-auto max-h-80 overflow-y-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                    <tr className="border-b border-[#A9C6E5]/25 dark:border-[#304563] font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                       <th className="py-2 pr-3">Date</th>
                       <th className="py-2 px-3">Status</th>
                       <th className="py-2 px-3">Note</th>
                       {canEditRecords && <th className="py-2 pl-3 text-right">Actions</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant font-body text-body-sm">
+                  <tbody className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563] font-body text-body-sm">
                     {attendanceRecords.map((rec) => (
-                      <tr key={rec.id} className="hover:bg-surface-container-low/40">
-                        <td className="py-2.5 pr-3 font-mono text-xs text-on-surface tabular-nums whitespace-nowrap">
+                      <tr key={rec.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35">
+                        <td className="py-2.5 pr-3 font-mono text-xs text-white dark:text-[#F2F5FA] tabular-nums whitespace-nowrap">
                           {rec.date}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <span
                             className={`font-label text-label-sm font-semibold ${
                               rec.present
-                                ? 'text-[#23865B] dark:text-[#55B89A]'
-                                : 'text-[#C65353] dark:text-[#F2A5A5]'
+                                ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                                : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                             }`}
                           >
                             {rec.present ? 'Present' : 'Absent'}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-on-surface-variant truncate max-w-[180px]">
+                        <td className="py-2.5 px-3 text-[#DCE5F2] dark:text-[#BAC8D9] truncate max-w-[180px]">
                           {rec.note || '—'}
                         </td>
                         {canEditRecords && (
@@ -678,7 +679,7 @@ export function SubjectDetailView() {
                               <button
                                 type="button"
                                 onClick={() => void toggleAttendanceRecord(rec)}
-                                className="font-label text-label-sm text-[#247A64] dark:text-[#55B89A] hover:underline"
+                                className="font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline"
                               >
                                 Flip
                               </button>
@@ -686,7 +687,7 @@ export function SubjectDetailView() {
                                 type="button"
                                 onClick={() => void removeAttendanceRecord(rec.id)}
                                 aria-label={`Delete attendance on ${rec.date}`}
-                                className="text-on-surface-variant hover:text-error"
+                                className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
@@ -703,10 +704,10 @@ export function SubjectDetailView() {
 
           {/* Subject Settings (Target Attendance & Quiz Status) */}
           {canEditRecords && (
-            <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <CardAmbientBackdrop variant={1} />
-              <header className="pb-gutter-sm border-b border-outline-variant">
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+              <header className="pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Course Target &amp; Quiz Status
                 </h2>
               </header>
@@ -717,7 +718,7 @@ export function SubjectDetailView() {
                 <div className="sm:col-span-4">
                   <label
                     htmlFor="sub-target"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Target Attendance (%)
                   </label>
@@ -728,13 +729,13 @@ export function SubjectDetailView() {
                     max={95}
                     value={targetInput}
                     onChange={(e) => setTargetInput(Number(e.target.value))}
-                    className="w-full rounded border border-outline bg-surface-container-low px-2.5 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm tabular-nums"
                   />
                 </div>
                 <div className="sm:col-span-5">
                   <label
                     htmlFor="sub-quiz-status"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Quiz Status Note
                   </label>
@@ -744,14 +745,14 @@ export function SubjectDetailView() {
                     value={quizStatusInput}
                     onChange={(e) => setQuizStatusInput(e.target.value)}
                     placeholder="e.g. Quiz 2 Upcoming"
-                    className="w-full rounded border border-outline bg-surface-container-low px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                 </div>
                 <div className="sm:col-span-3">
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-sm transition-colors disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingSettings ? 'Saving' : 'Update'}</span>
@@ -765,20 +766,20 @@ export function SubjectDetailView() {
         {/* Right 6 Cols: Marks & Assignments/Quizzes */}
         <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
           {/* Marks & Assessment Performance */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={5} />
-            <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+            <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Assessment Marks
                 </h2>
-                <p className="font-body text-xs text-on-surface-variant">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                   {metrics.marksPercentage !== null
                     ? `Obtained: ${metrics.totalObtained} / ${metrics.totalMaximum} (${metrics.marksPercentage}%)`
                     : 'No marks available'}
                 </p>
               </div>
-              <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
                 {marksRecords.length} entry(s)
               </span>
             </header>
@@ -786,12 +787,12 @@ export function SubjectDetailView() {
             {canEditRecords && (
               <form
                 onSubmit={handleAddMark}
-                className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+                className="p-gutter-sm rounded glademic-card-nested border grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
               >
                 <div className="sm:col-span-5">
                   <label
                     htmlFor="mrk-title"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Assessment Title
                   </label>
@@ -802,13 +803,13 @@ export function SubjectDetailView() {
                     value={markTitle}
                     onChange={(e) => setMarkTitle(e.target.value)}
                     placeholder="e.g. Mid-Term Exam"
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="mrk-score"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Score
                   </label>
@@ -821,13 +822,13 @@ export function SubjectDetailView() {
                     value={markScore}
                     onChange={(e) => setMarkScore(e.target.value)}
                     placeholder="0"
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm tabular-nums"
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="mrk-max"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Max
                   </label>
@@ -839,14 +840,14 @@ export function SubjectDetailView() {
                     max={1000}
                     value={markMax}
                     onChange={(e) => setMarkMax(e.target.value)}
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm tabular-nums"
                   />
                 </div>
                 <div className="sm:col-span-3 flex items-end gap-2">
                   <div className="flex-1 hidden sm:block">
                     <label
                       htmlFor="mrk-date"
-                      className="block font-label text-label-sm text-on-surface-variant mb-1"
+                      className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                     >
                       Date
                     </label>
@@ -855,13 +856,13 @@ export function SubjectDetailView() {
                       type="date"
                       value={markDate}
                       onChange={(e) => setMarkDate(e.target.value)}
-                      className="w-full rounded border border-outline bg-surface-container-lowest px-2 py-1.5 font-body text-xs text-on-surface focus:border-secondary focus:outline-none"
+                      className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={savingMark}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-sm transition-colors disabled:opacity-60 shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingMark ? 'Saving' : 'Add'}</span>
@@ -871,11 +872,11 @@ export function SubjectDetailView() {
             )}
 
             {marksRecords.length === 0 ? (
-              <div className="p-gutter-lg rounded bg-surface-container-low/60 border border-dashed border-outline-variant text-center">
-                <p className="font-title text-title-md text-on-surface">
+              <div className="p-gutter-lg rounded glademic-card-nested border border-dashed text-center">
+                <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                   No marks available
                 </p>
-                <p className="font-body text-xs text-on-surface-variant mt-1">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-1">
                   Assessment scores for {subject.name} have not been recorded yet.
                 </p>
               </div>
@@ -883,30 +884,30 @@ export function SubjectDetailView() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                    <tr className="border-b border-[#A9C6E5]/25 dark:border-[#304563] font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                       <th className="py-2 pr-3">Assessment</th>
                       <th className="py-2 px-3 text-right">Score</th>
                       <th className="py-2 px-3 text-right">Percent</th>
                       {canEditRecords && <th className="py-2 pl-3 text-right">Action</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant font-body text-body-sm">
+                  <tbody className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563] font-body text-body-sm">
                     {marksRecords.map((mrk) => {
                       const pct = Math.round((mrk.score / mrk.maximum) * 100);
                       return (
-                        <tr key={mrk.id} className="hover:bg-surface-container-low/40">
+                        <tr key={mrk.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35">
                           <td className="py-2.5 pr-3">
-                            <p className="font-medium text-on-surface">{mrk.title}</p>
+                            <p className="font-medium text-white dark:text-[#F2F5FA]">{mrk.title}</p>
                             {mrk.recorded_at && (
-                              <p className="font-mono text-xs text-on-surface-variant">
+                              <p className="font-mono text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                                 {mrk.recorded_at}
                               </p>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 text-right text-on-surface tabular-nums whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-right text-white dark:text-[#F2F5FA] tabular-nums whitespace-nowrap">
                             {mrk.score} / {mrk.maximum}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-medium text-[#153B35] dark:text-[#86CDB2] tabular-nums whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-right font-medium text-[#A9C6E5] dark:text-[#A6C8EF] tabular-nums whitespace-nowrap">
                             {pct}%
                           </td>
                           {canEditRecords && (
@@ -915,7 +916,7 @@ export function SubjectDetailView() {
                                 type="button"
                                 onClick={() => void removeMarkRecord(mrk.id)}
                                 aria-label={`Delete ${mrk.title}`}
-                                className="text-on-surface-variant hover:text-error"
+                                className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
@@ -931,14 +932,14 @@ export function SubjectDetailView() {
           </section>
 
           {/* Assignments & Quizzes List */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={2} />
-            <header className="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+            <header className="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Assignments &amp; Quizzes
                 </h2>
-                <p className="font-body text-xs text-on-surface-variant">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                   {metrics.pendingTasks.length} pending · {metrics.completedTasks.length} completed
                 </p>
               </div>
@@ -950,8 +951,8 @@ export function SubjectDetailView() {
                     onClick={() => setTaskFilter(key)}
                     className={`px-2.5 py-1 rounded font-label text-label-sm capitalize transition-colors ${
                       taskFilter === key
-                        ? 'bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714]'
-                        : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface'
+                        ? 'bg-[#7CA9DB] dark:bg-[#76A9E0] text-[#172D50] dark:text-[#0B1426] font-semibold'
+                        : 'glademic-card-nested border text-[#DCE5F2] hover:text-white'
                     }`}
                   >
                     {key}
@@ -963,12 +964,12 @@ export function SubjectDetailView() {
             {canEditRecords && (
               <form
                 onSubmit={handleAddTask}
-                className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+                className="p-gutter-sm rounded glademic-card-nested border grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
               >
                 <div className="sm:col-span-5">
                   <label
                     htmlFor="task-title"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Title
                   </label>
@@ -979,13 +980,13 @@ export function SubjectDetailView() {
                     value={taskTitle}
                     onChange={(e) => setTaskTitle(e.target.value)}
                     placeholder="e.g. Lab Sheet 3"
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                 </div>
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="task-kind"
-                    className="block font-label text-label-sm text-on-surface-variant mb-1"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                   >
                     Type
                   </label>
@@ -995,17 +996,17 @@ export function SubjectDetailView() {
                     onChange={(e) =>
                       setTaskKind(e.target.value === 'quiz' ? 'quiz' : 'assignment')
                     }
-                    className="w-full rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   >
-                    <option value="assignment">Assignment</option>
-                    <option value="quiz">Quiz</option>
+                    <option value="assignment" className="bg-[#193558] dark:bg-[#102038] text-white">Assignment</option>
+                    <option value="quiz" className="bg-[#193558] dark:bg-[#102038] text-white">Quiz</option>
                   </select>
                 </div>
                 <div className="sm:col-span-4 flex items-end gap-2">
                   <div className="flex-1">
                     <label
                       htmlFor="task-due"
-                      className="block font-label text-label-sm text-on-surface-variant mb-1"
+                      className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
                     >
                       Due Date
                     </label>
@@ -1015,13 +1016,13 @@ export function SubjectDetailView() {
                       required
                       value={taskDue}
                       onChange={(e) => setTaskDue(e.target.value)}
-                      className="w-full rounded border border-outline bg-surface-container-lowest px-2 py-1.5 font-body text-xs text-on-surface focus:border-secondary focus:outline-none"
+                      className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={savingTask}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-sm transition-colors disabled:opacity-60 shrink-0"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingTask ? 'Saving' : 'Add'}</span>
@@ -1031,16 +1032,16 @@ export function SubjectDetailView() {
             )}
 
             {visibleTasks.length === 0 ? (
-              <div className="p-gutter-lg rounded bg-surface-container-low/60 border border-dashed border-outline-variant text-center">
-                <p className="font-title text-title-md text-on-surface">
+              <div className="p-gutter-lg rounded glademic-card-nested border border-dashed text-center">
+                <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                   No coursework tasks in this view
                 </p>
-                <p className="font-body text-xs text-on-surface-variant mt-1">
+                <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-1">
                   Assignments and quizzes logged for {subject.course_code} will appear here.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-outline-variant">
+              <ul className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563]">
                 {visibleTasks.map((task) => (
                   <li
                     key={task.id}
@@ -1052,19 +1053,19 @@ export function SubjectDetailView() {
                         checked={task.completed}
                         disabled={!canEditRecords}
                         onChange={() => void toggleAssignmentStatus(task.id)}
-                        className="mt-1 rounded border-outline text-secondary focus:ring-secondary shrink-0"
+                        className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
                       />
                       <div className="min-w-0">
                         <p
                           className={`font-title text-title-sm ${
                             task.completed
-                              ? 'line-through text-on-surface-variant'
-                              : 'text-on-surface'
+                              ? 'line-through text-[#A9C6E5]/75 dark:text-[#8E9FB8]'
+                              : 'text-white dark:text-[#F2F5FA]'
                           }`}
                         >
                           {task.title}
                         </p>
-                        <p className="font-body text-xs text-on-surface-variant">
+                        <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
                           {task.kind === 'quiz' ? 'Quiz' : 'Assignment'} · Due {task.due_at}
                         </p>
                       </div>
@@ -1074,8 +1075,8 @@ export function SubjectDetailView() {
                       <span
                         className={`font-label text-label-sm font-medium ${
                           task.completed
-                            ? 'text-[#23865B] dark:text-[#55B89A]'
-                            : 'text-[#D69A38] dark:text-[#F2C97D]'
+                            ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                            : 'text-[#F2C97D]'
                         }`}
                       >
                         {task.completed ? 'Completed' : 'Pending'}
@@ -1085,7 +1086,7 @@ export function SubjectDetailView() {
                           type="button"
                           onClick={() => void deleteAssignment(task.id)}
                           aria-label={`Delete ${task.title}`}
-                          className="text-on-surface-variant hover:text-error"
+                          className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>

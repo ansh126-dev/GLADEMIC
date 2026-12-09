@@ -38,22 +38,22 @@ export function SettingsView() {
   return (
     <>
       <section>
-        <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+        <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
           Portal Settings
         </h1>
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
           Configure academic thresholds, appearance theme, or manage your active GLA University session.
         </p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-        <section className="glademic-card lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <section className="glademic-card glademic-card-primary lg:col-span-7 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
           <CardAmbientBackdrop variant={4} />
-          <div className="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+          <div className="flex flex-col gap-gutter-xs pb-gutter-md border-b border-[#A9C6E5]/25 dark:border-[#304563]">
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Academic Thresholds
             </h2>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Adjust the minimum attendance warning threshold across Overview, My Subjects, and Academic Progress.
             </p>
           </div>
@@ -62,11 +62,11 @@ export function SettingsView() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="attendance-target-slider"
-                className="font-title text-title-md text-on-surface"
+                className="font-title text-title-md text-white dark:text-[#F2F5FA]"
               >
                 Minimum Attendance Target
               </label>
-              <span className="font-headline text-headline-sm text-[#247A64] dark:text-[#55B89A] tabular-nums">
+              <span className="font-headline text-headline-sm text-[#A9C6E5] dark:text-[#76A9E0] tabular-nums">
                 {attendanceTarget}%
               </span>
             </div>
@@ -78,21 +78,21 @@ export function SettingsView() {
               step={5}
               value={attendanceTarget}
               onChange={(e) => setAttendanceTarget(Number(e.target.value))}
-              className="w-full accent-[#247A64] dark:accent-[#55B89A] cursor-pointer"
+              className="w-full accent-[#7CA9DB] dark:accent-[#76A9E0] cursor-pointer"
             />
-            <div className="flex justify-between font-label text-label-sm text-on-surface-variant tabular-nums">
+            <div className="flex justify-between font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
               <span>65%</span>
               <span>75% (GLA Standard)</span>
               <span>90%</span>
             </div>
           </div>
 
-          <div className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div className="pt-gutter-md border-t border-[#A9C6E5]/25 dark:border-[#304563] flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
-              <h3 className="font-title text-title-md text-on-surface">
+              <h3 className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                 Appearance Theme
               </h3>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Switch between Light Mode and Dark Mode across the entire platform.
               </p>
             </div>
@@ -100,12 +100,12 @@ export function SettingsView() {
           </div>
 
           {role === 'student' && activeStudent && (
-            <div className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div className="pt-gutter-md border-t border-[#A9C6E5]/25 dark:border-[#304563] flex flex-wrap items-center justify-between gap-gutter-md">
               <div>
-                <h3 className="font-title text-title-md text-on-surface">
+                <h3 className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                   Reset Academic Progress
                 </h3>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Clears logged attendance, marks, assignments, and weekly study hours in your Firestore profile.
                 </p>
               </div>
@@ -113,7 +113,7 @@ export function SettingsView() {
                 type="button"
                 disabled={resetting}
                 onClick={handleReset}
-                className="px-gutter-md py-gutter-sm rounded border border-outline text-[#153B35] dark:text-[#F1F5F2] font-label text-label-md hover:bg-surface-container-low transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
+                className="px-gutter-md py-gutter-sm rounded glademic-card-nested border text-white dark:text-[#F2F5FA] font-label text-label-md hover:bg-[#365F8B] dark:hover:bg-[#25466D] transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
               >
                 {resetting ? 'Resetting...' : 'Reset Academic Data'}
               </button>
@@ -123,7 +123,7 @@ export function SettingsView() {
           {resetConfirmed && (
             <div
               role="status"
-              className="p-gutter-sm rounded bg-success-container text-on-success-container font-body text-body-sm"
+              className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:text-[#A6C8EF] font-body text-body-sm"
             >
               Academic progress counters have been reset in Firestore.
             </div>
@@ -132,28 +132,28 @@ export function SettingsView() {
           {resetError && (
             <div
               role="alert"
-              className="p-gutter-sm rounded bg-error-container text-on-error-container font-body text-body-sm"
+              className="p-gutter-sm rounded bg-[#C65353]/85 border border-[#FFB4B4]/40 text-white font-body text-body-sm"
             >
               {resetError}
             </div>
           )}
         </section>
 
-        <section className="glademic-card lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-secondary lg:col-span-5 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={2} />
-          <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+          <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
             Active Session
           </h2>
-          <div className="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
-            <p className="font-label text-label-sm text-on-surface-variant">
+          <div className="p-gutter-md rounded glademic-card-nested border flex flex-col gap-gutter-xs">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
               Signed-in Role
             </p>
-            <p className="font-title text-title-lg text-on-surface">
+            <p className="font-title text-title-lg text-white dark:text-[#F2F5FA]">
               {role === 'mentor'
                 ? `Class Mentor (${mentorProfile?.name || 'Faculty'})`
                 : `Student (${activeStudent?.name || 'GLA Student'})`}
             </p>
-            <p className="font-mono text-mono-sm text-on-surface-variant break-all">
+            <p className="font-mono text-mono-sm text-[#DCE5F2] dark:text-[#BAC8D9] break-all">
               {role === 'mentor'
                 ? `${mentorProfile?.email || ''} · ${mentorProfile?.facultyId || ''}`
                 : `${activeStudent?.email || ''} · ${activeStudent?.rollNo || ''}`}
@@ -163,7 +163,7 @@ export function SettingsView() {
           <button
             type="button"
             onClick={() => void logout()}
-            className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150"
+            className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150"
           >
             <MaterialIcon name="logout" className="text-title-md" />
             <span>Switch Role / Sign Out</span>

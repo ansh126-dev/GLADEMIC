@@ -143,22 +143,23 @@ export function MentorProfileView() {
   // Role-based access control guard
   if (role !== 'mentor' || !mentorProfile) {
     return (
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md max-w-xl mx-auto my-8">
-        <div className="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+      <section className="glademic-card glademic-card-primary border rounded-md p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md max-w-xl mx-auto my-8">
+        <CardAmbientBackdrop variant={0} />
+        <div className="w-12 h-12 rounded-full bg-[#C65353]/85 text-white border border-[#FFB4B4]/40 flex items-center justify-center">
           <ShieldAlert className="w-6 h-6" aria-hidden="true" />
         </div>
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2]">
+          <h1 className="font-headline text-headline-md text-white dark:text-[#F2F5FA]">
             Access Restricted
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
             Student accounts cannot access Class Mentor profile records.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setRoute(role === 'student' ? 'student-profile' : 'overview')}
-          className="px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150"
+          className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
         >
           {role === 'student' ? 'Go to My Student Profile' : 'Return to Dashboard'}
         </button>
@@ -302,10 +303,10 @@ export function MentorProfileView() {
       {/* Page Title */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+          <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
             Class Mentor Profile
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
             GLA University · Faculty Identity, Credentials &amp; Mentorship Oversight
           </p>
         </div>
@@ -319,7 +320,7 @@ export function MentorProfileView() {
                 setSuccessMsg('');
                 setErrorMsg('');
               }}
-              className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#24466F] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-white dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150 whitespace-nowrap"
             >
               <Edit3 className="w-4 h-4" aria-hidden="true" />
               <span>Edit Profile</span>
@@ -330,7 +331,7 @@ export function MentorProfileView() {
                 type="button"
                 onClick={handleCancel}
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded bg-[#365F8B] hover:bg-[#24466F] text-white dark:bg-[#1A3152] dark:hover:bg-[#25466D] dark:text-[#F2F5FA] border border-[#24466F]/25 dark:border-[#304563] font-label text-label-lg transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
                 <span>Cancel</span>
@@ -338,7 +339,7 @@ export function MentorProfileView() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150 whitespace-nowrap disabled:opacity-70"
+                className="inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#24466F] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-white dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150 whitespace-nowrap disabled:opacity-70"
               >
                 {isSaving ? (
                   <>
@@ -361,17 +362,17 @@ export function MentorProfileView() {
       {successMsg && (
         <div
           role="status"
-          className="p-gutter-sm rounded-md bg-success-container text-on-success-container border border-accent/40 flex items-center justify-between gap-gutter-sm"
+          className="p-gutter-sm rounded-md bg-[#24466F] text-white border border-[#A9C6E5]/35 dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#76A9E0]/35 flex items-center justify-between gap-gutter-sm"
         >
           <div className="flex items-center gap-gutter-sm">
-            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
             <p className="font-body text-body-sm font-medium">{successMsg}</p>
           </div>
           <button
             type="button"
             onClick={() => setSuccessMsg('')}
             aria-label="Dismiss notification"
-            className="p-1 rounded hover:bg-black/10"
+            className="p-1 rounded hover:bg-white/10"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -381,7 +382,7 @@ export function MentorProfileView() {
       {errorMsg && (
         <div
           role="alert"
-          className="p-gutter-sm rounded-md bg-error-container text-on-error-container border border-error/40 flex items-center gap-gutter-sm"
+          className="p-gutter-sm rounded-md bg-[#C65353]/90 text-white border border-[#FFB4B4]/40 flex items-center gap-gutter-sm"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <p className="font-body text-body-sm font-medium">{errorMsg}</p>
@@ -389,7 +390,7 @@ export function MentorProfileView() {
       )}
 
       {/* Authoritative Faculty Identity Card */}
-      <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+      <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
         <CardAmbientBackdrop variant={4} />
         <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-lg">
           <div className="relative self-start sm:self-auto shrink-0">
@@ -403,7 +404,7 @@ export function MentorProfileView() {
               onClick={() => fileInputRef.current?.click()}
               aria-label="Change Profile Picture"
               title="Change Profile Picture"
-              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] border-2 border-surface-container-lowest flex items-center justify-center shadow-sm transition-colors duration-150"
+              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] border-2 border-[#24466F] dark:border-[#1A3152] flex items-center justify-center shadow-sm transition-colors duration-150"
             >
               <Camera className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -417,14 +418,14 @@ export function MentorProfileView() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <div className="inline-flex items-center gap-1.5 font-label text-label-sm text-[#247A64] dark:text-[#55B89A] font-semibold">
+            <div className="inline-flex items-center gap-1.5 font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{mentorProfile.designation} · GLA University</span>
             </div>
-            <h2 className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 className="font-headline text-headline-md text-white dark:text-[#F2F5FA]">
               {mentorProfile.name}
             </h2>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-body-sm text-on-surface-variant">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               <span className="font-mono tabular-nums">{mentorProfile.facultyId}</span>
               <span aria-hidden="true">·</span>
               <span>{mentorProfile.email}</span>
@@ -435,7 +436,7 @@ export function MentorProfileView() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#247A64] dark:text-[#55B89A] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline"
               >
                 <Camera className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Change Profile Picture</span>
@@ -444,7 +445,7 @@ export function MentorProfileView() {
                 <button
                   type="button"
                   onClick={handleRemovePhoto}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-error transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4] transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Remove</span>
@@ -455,22 +456,22 @@ export function MentorProfileView() {
         </div>
 
         {/* Live Cohort Oversight Metrics */}
-        <div className="grid grid-cols-3 gap-gutter-md pt-gutter-md md:pt-0 border-t md:border-t-0 md:border-l border-outline-variant md:pl-gutter-lg shrink-0">
+        <div className="grid grid-cols-3 gap-gutter-md pt-gutter-md md:pt-0 border-t md:border-t-0 md:border-l border-[#A9C6E5]/25 dark:border-[#304563] md:pl-gutter-lg shrink-0">
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">Assigned Students</p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">Assigned Students</p>
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {students.length}
             </p>
           </div>
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">Subjects Managed</p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">Subjects Managed</p>
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {OFFICIAL_SUBJECT_NAMES.length}
             </p>
           </div>
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">Cohort Attend.</p>
-            <p className="font-headline text-headline-md text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">Cohort Attend.</p>
+            <p className="font-headline text-headline-md text-white dark:text-[#F2F5FA] tabular-nums">
               {cohortStats.cohortAvgAtt !== null ? `${cohortStats.cohortAvgAtt}%` : 'No data'}
             </p>
           </div>
@@ -480,57 +481,57 @@ export function MentorProfileView() {
       {/* Main 2-Column Faculty Information Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* A. Personal Information (6 cols) */}
-        <section className="glademic-card lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-secondary lg:col-span-6 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={1} />
-          <header className="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+          <header className="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
             <div className="flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
-              <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+              <UserCheck className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
+              <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                 Personal Information
               </h2>
             </div>
-            <span className="font-label text-label-sm text-on-surface-variant">
+            <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               {isEditing ? 'Editing faculty details' : 'Stored in Firestore'}
             </span>
           </header>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <div className="flex flex-col gap-1">
-              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant">
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 <Lock className="w-3 h-3" aria-hidden="true" />
                 <span>Full Name</span>
               </span>
-              <p className="font-body text-body-md text-on-surface font-medium">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA] font-medium">
                 {mentorProfile.name}
               </p>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant">
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 <Lock className="w-3 h-3" aria-hidden="true" />
                 <span>Employee / Faculty ID</span>
               </span>
-              <p className="font-mono text-body-md text-on-surface tabular-nums">
+              <p className="font-mono text-body-md text-white dark:text-[#F2F5FA] tabular-nums">
                 {mentorProfile.facultyId}
               </p>
             </div>
 
             <div className="sm:col-span-2 flex flex-col gap-1">
-              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant">
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 <Mail className="w-3 h-3" aria-hidden="true" />
                 <span>Official Email Address</span>
               </span>
-              <p className="font-body text-body-md text-on-surface">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA]">
                 {mentorProfile.email}
               </p>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant">
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 <Lock className="w-3 h-3" aria-hidden="true" />
                 <span>Designation</span>
               </span>
-              <p className="font-body text-body-md text-on-surface font-medium">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA] font-medium">
                 {mentorProfile.designation}
               </p>
             </div>
@@ -538,7 +539,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-phone"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 <Phone className="w-3 h-3" aria-hidden="true" />
                 <span>Contact Number</span>
@@ -550,14 +551,14 @@ export function MentorProfileView() {
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
                   placeholder="e.g. +91 98765 01234"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md tabular-nums ${
                     mentorProfile.contactNumber
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.contactNumber || 'Not provided'}
@@ -568,7 +569,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-dept"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 <Building2 className="w-3 h-3" aria-hidden="true" />
                 <span>Department</span>
@@ -580,14 +581,14 @@ export function MentorProfileView() {
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
                   placeholder="Enter department"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md ${
                     mentorProfile.department
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.department || 'Not specified'}
@@ -598,7 +599,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-room"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 <MapPin className="w-3 h-3" aria-hidden="true" />
                 <span>Faculty Office / Room No.</span>
@@ -610,14 +611,14 @@ export function MentorProfileView() {
                   value={officeRoom}
                   onChange={(e) => setOfficeRoom(e.target.value)}
                   placeholder="e.g. Academic Block II, Room 204"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md ${
                     mentorProfile.officeRoom
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.officeRoom || 'Not provided'}
@@ -628,7 +629,7 @@ export function MentorProfileView() {
             <div className="sm:col-span-2 flex flex-col gap-1">
               <label
                 htmlFor="mentor-hours"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 <Clock className="w-3 h-3" aria-hidden="true" />
                 <span>Student Office Hours</span>
@@ -640,10 +641,10 @@ export function MentorProfileView() {
                   value={officeHours}
                   onChange={(e) => setOfficeHours(e.target.value)}
                   placeholder="e.g. Thursday · 2:00 PM"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
-                <p className="font-body text-body-md text-on-surface">
+                <p className="font-body text-body-md text-white dark:text-[#F2F5FA]">
                   {mentorProfile.officeHours || 'Thursday · 2:00 PM'}
                 </p>
               )}
@@ -651,15 +652,15 @@ export function MentorProfileView() {
           </div>
 
           {/* Password & Security */}
-          <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <div className="pt-gutter-sm border-t border-[#A9C6E5]/25 dark:border-[#304563] flex flex-col gap-gutter-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-label text-label-sm text-on-surface-variant">
+              <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Faculty ID, Official Email, and Designation are locked.
               </span>
               <button
                 type="button"
                 onClick={() => setShowPasswordPanel((p) => !p)}
-                className="inline-flex items-center gap-1.5 font-label text-label-md text-[#247A64] dark:text-[#55B89A] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 font-label text-label-md text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline whitespace-nowrap"
               >
                 <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Change Password</span>
@@ -667,21 +668,21 @@ export function MentorProfileView() {
             </div>
 
             {showPasswordPanel && (
-              <div className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2.5">
+              <div className="p-gutter-sm rounded glademic-card-nested border flex flex-col gap-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
                     type="password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Current password"
-                    className="rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                   <input
                     type="password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="New password (min 6 chars)"
-                    className="rounded border border-outline bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-secondary focus:outline-none"
+                    className="rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -689,7 +690,7 @@ export function MentorProfileView() {
                     type="button"
                     disabled={isUpdatingPassword}
                     onClick={handleSendResetEmail}
-                    className="font-label text-label-sm text-[#247A64] dark:text-[#55B89A] hover:underline disabled:opacity-60"
+                    className="font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline disabled:opacity-60"
                   >
                     Send Password Reset Email Instead
                   </button>
@@ -697,7 +698,7 @@ export function MentorProfileView() {
                     type="button"
                     disabled={isUpdatingPassword}
                     onClick={handlePasswordUpdate}
-                    className="px-3 py-1.5 rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-sm transition-colors disabled:opacity-60"
+                    className="px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
                   >
                     {isUpdatingPassword ? 'Updating...' : 'Update Password'}
                   </button>
@@ -708,16 +709,16 @@ export function MentorProfileView() {
         </section>
 
         {/* B. Professional Information (6 cols) */}
-        <section className="glademic-card lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-primary lg:col-span-6 border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={3} />
-          <header className="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+          <header className="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
             <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
-              <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+              <Briefcase className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
+              <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                 Professional Information
               </h2>
             </div>
-            <span className="font-label text-label-sm text-on-surface-variant">
+            <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Academic assignment
             </span>
           </header>
@@ -726,7 +727,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-spec"
-                className="font-label text-label-sm text-on-surface-variant"
+                className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 Department / Specialization
               </label>
@@ -737,14 +738,14 @@ export function MentorProfileView() {
                   value={specialization}
                   onChange={(e) => setSpecialization(e.target.value)}
                   placeholder="Enter specialization"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md ${
                     mentorProfile.specialization
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.specialization || 'Not specified'}
@@ -755,7 +756,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-qual"
-                className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant"
+                className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 <Award className="w-3 h-3" aria-hidden="true" />
                 <span>Academic Qualifications</span>
@@ -767,14 +768,14 @@ export function MentorProfileView() {
                   value={qualifications}
                   onChange={(e) => setQualifications(e.target.value)}
                   placeholder="e.g. Ph.D., M.Tech"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md ${
                     mentorProfile.qualifications
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.qualifications || 'Not provided'}
@@ -785,7 +786,7 @@ export function MentorProfileView() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="mentor-exp"
-                className="font-label text-label-sm text-on-surface-variant"
+                className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]"
               >
                 Teaching Experience
               </label>
@@ -796,14 +797,14 @@ export function MentorProfileView() {
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
                   placeholder="e.g. 8 Years"
-                  className="w-full rounded border border-outline bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-xs font-body text-body-md"
                 />
               ) : (
                 <p
                   className={`font-body text-body-md ${
                     mentorProfile.experience
-                      ? 'text-on-surface'
-                      : 'text-on-surface-variant italic'
+                      ? 'text-white dark:text-[#F2F5FA]'
+                      : 'text-[#DCE5F2]/80 dark:text-[#BAC8D9]/80 italic'
                   }`}
                 >
                   {mentorProfile.experience || 'Not specified'}
@@ -812,46 +813,46 @@ export function MentorProfileView() {
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-on-surface-variant">
+              <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 Current Academic Session
               </span>
-              <p className="font-body text-body-md text-on-surface font-medium">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA] font-medium">
                 {mentorProfile.session}
               </p>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-on-surface-variant">
+              <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 Assigned Class / Section
               </span>
-              <p className="font-body text-body-md text-on-surface">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA]">
                 {mentorProfile.assignedSection}
               </p>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-label text-label-sm text-on-surface-variant">
+              <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 Student Batch
               </span>
-              <p className="font-body text-body-md text-on-surface tabular-nums">
+              <p className="font-body text-body-md text-white dark:text-[#F2F5FA] tabular-nums">
                 {mentorProfile.studentBatch}
               </p>
             </div>
           </div>
 
-          <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-2">
-            <div className="flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
-              <BookOpen className="w-3.5 h-3.5 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
+          <div className="pt-gutter-sm border-t border-[#A9C6E5]/25 dark:border-[#304563] flex flex-col gap-2">
+            <div className="flex items-center gap-1.5 font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
+              <BookOpen className="w-3.5 h-3.5 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
               <span>Subjects Assigned ({OFFICIAL_COURSE_CATALOG.length})</span>
             </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 font-body text-body-sm text-on-surface">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 font-body text-body-sm text-white dark:text-[#F2F5FA]">
               {OFFICIAL_COURSE_CATALOG.map((course) => (
                 <li
                   key={course.courseCode}
                   className="truncate"
                   title={`${course.courseCode} · ${course.name}`}
                 >
-                  <span className="font-mono text-xs text-[#247A64] dark:text-[#55B89A] mr-1.5">
+                  <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0] mr-1.5">
                     {course.courseCode}
                   </span>
                   {course.name}
@@ -863,42 +864,42 @@ export function MentorProfileView() {
       </div>
 
       {/* C. Mentorship Overview & Cohort Performance */}
-      <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
         <CardAmbientBackdrop variant={5} />
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <Users className="w-4 h-4 text-[#A9C6E5] dark:text-[#76A9E0]" aria-hidden="true" />
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Mentorship Overview
             </h2>
           </div>
-          <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+          <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
             Cohort Avg Attendance: {cohortStats.cohortAvgAtt !== null ? `${cohortStats.cohortAvgAtt}%` : 'No data'} · Cohort Avg Marks: {cohortStats.cohortAvgMarks !== null ? `${cohortStats.cohortAvgMarks}%` : 'No data'} · {cohortStats.studentsNeedingAttention} Student(s) Below {attendanceTarget}%
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
               Total Assigned Students
             </p>
-            <p className="font-body text-body-md font-medium text-on-surface tabular-nums">
+            <p className="font-body text-body-md font-medium text-white dark:text-[#F2F5FA] tabular-nums">
               {students.length} Active Student(s)
             </p>
           </div>
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
               Assigned Classes / Sections
             </p>
-            <p className="font-body text-body-md font-medium text-on-surface">
+            <p className="font-body text-body-md font-medium text-white dark:text-[#F2F5FA]">
               {mentorProfile.assignedSection}
             </p>
           </div>
           <div>
-            <p className="font-label text-label-sm text-on-surface-variant">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
               Mentor UID (for student assignment)
             </p>
-            <p className="font-mono text-xs text-on-surface-variant truncate" title={mentorProfile.id}>
+            <p className="font-mono text-xs text-[#DCE5F2] dark:text-[#BAC8D9] truncate" title={mentorProfile.id}>
               {mentorProfile.id}
             </p>
           </div>
@@ -906,19 +907,19 @@ export function MentorProfileView() {
 
         {/* Live Cohort Student Performance Table */}
         {cohortStats.perStudent.length === 0 ? (
-          <div className="p-gutter-lg rounded bg-surface-container-low border border-outline-variant text-center flex flex-col gap-1">
-            <p className="font-title text-title-md text-on-surface">
+          <div className="p-gutter-lg rounded glademic-card-nested border text-center flex flex-col gap-1">
+            <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">
               No students assigned to your mentor UID yet
             </p>
-            <p className="font-body text-body-sm text-on-surface-variant">
-              Students assigned to your UID (<span className="font-mono">{mentorProfile.id}</span>) in Firestore will appear here automatically.
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
+              Students assigned to your UID (<span className="font-mono text-[#A9C6E5] dark:text-[#A6C8EF]">{mentorProfile.id}</span>) in Firestore will appear here automatically.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                <tr className="border-b border-[#A9C6E5]/25 dark:border-[#304563] font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                   <th className="py-2.5 pr-4">Student Name</th>
                   <th className="py-2.5 px-4 whitespace-nowrap">Roll Number</th>
                   <th className="py-2.5 px-4 text-right whitespace-nowrap">Avg Attendance</th>
@@ -927,28 +928,28 @@ export function MentorProfileView() {
                   <th className="py-2.5 pl-4 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-outline-variant font-body text-body-sm">
+              <tbody className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563] font-body text-body-sm">
                 {cohortStats.perStudent.map((stu) => (
-                  <tr key={stu.id} className="hover:bg-surface-container-low/50 transition-colors">
-                    <td className="py-3 pr-4 font-medium text-on-surface">{stu.name}</td>
-                    <td className="py-3 px-4 font-mono text-on-surface-variant tabular-nums whitespace-nowrap">
+                  <tr key={stu.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35 transition-colors">
+                    <td className="py-3 pr-4 font-medium text-white dark:text-[#F2F5FA]">{stu.name}</td>
+                    <td className="py-3 px-4 font-mono text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums whitespace-nowrap">
                       {stu.rollNo}
                     </td>
                     <td
                       className={`py-3 px-4 text-right font-medium tabular-nums whitespace-nowrap ${
                         stu.avgAtt === null
-                          ? 'text-on-surface-variant font-normal'
+                          ? 'text-[#DCE5F2] dark:text-[#BAC8D9] font-normal'
                           : stu.avgAtt < attendanceTarget
-                          ? 'text-on-error-container'
-                          : 'text-on-success-container'
+                          ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
+                          : 'text-[#A9C6E5] dark:text-[#A6C8EF]'
                       }`}
                     >
                       {stu.avgAtt !== null ? `${stu.avgAtt}%` : 'No data'}
                     </td>
-                    <td className="py-3 px-4 text-right text-on-surface tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-right text-white dark:text-[#F2F5FA] tabular-nums whitespace-nowrap">
                       {stu.avgMarks !== null ? `${stu.avgMarks}%` : 'No data'}
                     </td>
-                    <td className="py-3 px-4 text-right text-on-surface-variant tabular-nums whitespace-nowrap">
+                    <td className="py-3 px-4 text-right text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums whitespace-nowrap">
                       {stu.belowSubjects} subject(s)
                     </td>
                     <td className="py-3 pl-4 text-right whitespace-nowrap">
@@ -958,7 +959,7 @@ export function MentorProfileView() {
                           setActiveStudentId(stu.id);
                           setRoute('overview');
                         }}
-                        className="font-label text-label-sm text-[#247A64] dark:text-[#55B89A] hover:underline"
+                        className="font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline"
                       >
                         Inspect →
                       </button>

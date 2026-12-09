@@ -90,12 +90,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
     role === 'mentor' ? mentorProfile?.avatarUrl : activeStudent?.avatarUrl;
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F1EBDD] text-[#29364A] dark:bg-[#0B1426] dark:text-[#F2F5FA]">
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 bg-primary/40 z-30 lg:hidden"
+          className="fixed inset-0 bg-[#0B1426]/55 z-30 lg:hidden"
           aria-hidden="true"
         />
       )}
@@ -103,7 +103,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
       {/* Left Sidebar */}
       <aside
         aria-label="Primary navigation"
-        className={`fixed inset-y-0 left-0 z-40 min-h-screen bg-[#153B35] dark:bg-[#0C1714] dark:border-r dark:border-[#30443B] text-white flex flex-col justify-between transform transition-transform duration-200 lg:static shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-40 min-h-screen bg-[#172D50] dark:bg-[#101F38] border-r border-[#274470] dark:border-[#304563] text-white flex flex-col justify-between transform transition-transform duration-200 lg:static shrink-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'w-64 lg:w-16' : 'w-64'}`}
       >
@@ -115,14 +115,14 @@ export function DashboardShell({ children }: DashboardShellProps) {
               onClick={() => handleNavClick('overview')}
               className="flex items-center gap-gutter-sm min-w-0 text-left"
             >
-              <div className="w-9 h-9 rounded bg-[#247A64] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#7CA9DB]/35 flex items-center justify-center shrink-0 shadow-xs">
                 <MaterialIcon name="school" className="text-headline-sm" />
               </div>
               <div className={`min-w-0 ${isCollapsed ? 'lg:hidden' : ''}`}>
                 <p className="font-headline text-title-lg text-white truncate">
                   GLADEMIC
                 </p>
-                <p className="font-label text-label-sm text-[#B8D5C7] dark:text-[#A6B4AC] truncate">
+                <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9] truncate">
                   GLA University
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-[#E9F1EC] hover:bg-[#247A64]/30"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-[#DCE5F2] hover:bg-[#365F8B]/40"
             >
               <MaterialIcon name="close" className="text-title-lg" />
             </button>
@@ -152,8 +152,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                   title={isCollapsed ? item.label : undefined}
                   className={`w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded font-label text-label-lg transition-colors duration-150 text-left ${
                     active
-                      ? 'bg-[#247A64] text-white dark:bg-[#55B89A] dark:text-[#0C1714] shadow-xs'
-                      : 'text-white/90 dark:text-[#F1F5F2]/85 hover:bg-[#247A64]/25 dark:hover:bg-[#1A2924] hover:text-white'
+                      ? 'bg-[#365F8B] text-white dark:bg-[#25466D] dark:text-[#F2F5FA] border border-[#7CA9DB]/45 dark:border-[#76A9E0]/35 shadow-xs'
+                      : 'text-white/90 dark:text-[#F2F5FA]/85 hover:bg-[#24466F]/75 dark:hover:bg-[#1A3152] hover:text-white border border-transparent'
                   }`}
                 >
                   <span className="flex items-center gap-gutter-sm min-w-0">
@@ -162,8 +162,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       filled={active}
                       className={`text-title-lg shrink-0 ${
                         active
-                          ? 'text-white dark:text-[#0C1714]'
-                          : 'text-[#9BC7B4] dark:text-[#86CDB2]/80'
+                          ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                          : 'text-[#7CA9DB] dark:text-[#76A9E0]/85'
                       }`}
                     />
                     <span
@@ -179,8 +179,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       role="status"
                       className={`inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full font-label text-label-sm tabular-nums shrink-0 ${
                         active
-                          ? 'bg-[#E9F1EC] text-[#153B35] dark:bg-[#0C1714] dark:text-[#86CDB2]'
-                          : 'bg-[#247A64]/60 text-white dark:bg-[#1A2924] dark:text-[#86CDB2] dark:border dark:border-[#30443B]'
+                          ? 'bg-[#7CA9DB] text-[#172D50] dark:bg-[#76A9E0] dark:text-[#0B1426] font-semibold'
+                          : 'bg-[#24466F] text-[#DCE5F2] border border-[#7CA9DB]/30 dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#304563]'
                       } ${isCollapsed ? 'lg:hidden' : ''}`}
                     >
                       {item.badge}
@@ -193,21 +193,21 @@ export function DashboardShell({ children }: DashboardShellProps) {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-gutter-md border-t border-[#247A64]/35 dark:border-[#30443B] flex flex-col gap-gutter-sm">
+        <div className="p-gutter-md border-t border-[#274470] dark:border-[#304563] flex flex-col gap-gutter-sm">
           <div
-            className={`bg-[#1E4D45]/75 dark:bg-[#1A2924] border border-[#247A64]/25 dark:border-[#30443B] rounded-md p-gutter-sm ${
+            className={`bg-[#24466F]/90 dark:bg-[#1A3152] border border-[#365F8B]/70 dark:border-[#304563] rounded-md p-gutter-sm ${
               isCollapsed ? 'lg:hidden' : ''
             }`}
           >
-            <p className="font-label text-label-sm text-[#A8CFC0] dark:text-[#86CDB2]">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0]">
               {role === 'mentor' ? 'Monitoring Student' : 'Class Mentor'}
             </p>
-            <p className="font-title text-title-md text-white dark:text-[#F1F5F2] truncate">
+            <p className="font-title text-title-md text-white dark:text-[#F2F5FA] truncate">
               {role === 'mentor'
                 ? activeStudent?.name || 'No Assigned Students'
                 : activeStudent?.mentorName || mentorProfile?.name || 'Class Mentor'}
             </p>
-            <p className="font-body text-body-sm text-[#C7DDD3] dark:text-[#A6B4AC] truncate">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
               {role === 'mentor'
                 ? activeStudent?.rollNo || 'Awaiting student assignment'
                 : `Section · ${activeStudent?.section || 'B.Tech Sem I'}`}
@@ -218,11 +218,11 @@ export function DashboardShell({ children }: DashboardShellProps) {
             type="button"
             onClick={() => setIsCollapsed((prev) => !prev)}
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden lg:flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-[#C8DFD4] dark:text-[#A6B4AC] hover:bg-[#247A64]/25 dark:hover:bg-[#1A2924] hover:text-white font-label text-label-md transition-colors duration-150"
+            className="hidden lg:flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-[#24466F]/70 dark:hover:bg-[#1A3152] hover:text-white font-label text-label-md transition-colors duration-150"
           >
             <MaterialIcon
               name={isCollapsed ? 'left_panel_open' : 'left_panel_close'}
-              className="text-title-lg shrink-0"
+              className="text-title-lg shrink-0 text-[#7CA9DB] dark:text-[#76A9E0]"
             />
             <span className={`whitespace-nowrap ${isCollapsed ? 'lg:hidden' : ''}`}>
               Collapse sidebar
@@ -235,13 +235,13 @@ export function DashboardShell({ children }: DashboardShellProps) {
       <div className="flex-1 flex flex-col min-w-0 relative">
         <AmbientSceneBackground variant="dashboard" />
         {/* Top Header */}
-        <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <header className="sticky top-0 z-20 bg-[#EBE3D2]/95 dark:bg-[#101F38]/95 backdrop-blur-sm border-b border-[#DCD5C8] dark:border-[#304563] px-gutter-md lg:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
           <div className="flex items-center gap-gutter-sm flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface hover:bg-surface-container shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-[#24466F] text-white hover:bg-[#365F8B] dark:bg-[#1A3152] dark:text-[#F2F5FA] dark:hover:bg-[#25466D] shrink-0"
             >
               <MaterialIcon name="menu" className="text-title-lg" />
             </button>
@@ -262,12 +262,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 aria-label={searchPlaceholder}
                 placeholder={searchPlaceholder}
-                className="w-full pl-gutter-md pr-10 py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:bg-surface-container-lowest focus:border-[#247A64] dark:focus:border-[#55B89A] focus:ring-2 focus:ring-[#247A64]/20 dark:focus:ring-[#55B89A]/20 focus:outline-none transition-colors duration-150"
+                className="w-full pl-gutter-md pr-10 py-gutter-sm rounded bg-[#FAF6EC]/90 dark:bg-[#1A3152] border border-[#DCD5C8] dark:border-[#304563] text-[#29364A] dark:text-[#F2F5FA] placeholder:text-[#667386] dark:placeholder:text-[#BAC8D9] font-body text-body-md focus:bg-white dark:focus:bg-[#1A3152] focus:border-[#24466F] dark:focus:border-[#76A9E0] focus:ring-2 focus:ring-[#7CA9DB]/30 dark:focus:ring-[#76A9E0]/25 focus:outline-none transition-colors duration-150"
               />
               <button
                 type="submit"
                 aria-label="Submit search"
-                className="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:text-[#153B35] dark:hover:text-[#55B89A]"
+                className="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded text-[#667386] dark:text-[#BAC8D9] hover:text-[#172D50] dark:hover:text-[#76A9E0]"
               >
                 <MaterialIcon name="search" className="text-title-lg" />
               </button>
@@ -275,8 +275,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
           </div>
 
           <div className="flex items-center gap-gutter-sm shrink-0">
-            <span className="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-[#E9F1EC] text-[#153B35] dark:bg-[#1A2924] dark:text-[#86CDB2] dark:border dark:border-[#30443B] font-label text-label-md whitespace-nowrap">
-              <MaterialIcon name="calendar_today" className="text-title-md" />
+            <span className="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-[#24466F] text-white border border-[#365F8B] dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-md whitespace-nowrap">
+              <MaterialIcon name="calendar_today" className="text-title-md text-[#A9C6E5] dark:text-[#76A9E0]" />
               B.Tech · Sem I · 2026
             </span>
 
@@ -293,7 +293,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
                 }}
                 aria-label="Notifications"
                 aria-expanded={notifOpen}
-                className="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-primary dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150"
+                className="inline-flex items-center justify-center w-10 h-10 rounded bg-[#24466F] text-white border border-[#365F8B] hover:bg-[#365F8B] dark:bg-[#1A3152] dark:text-[#DCE5F2] dark:border-[#304563] dark:hover:bg-[#25466D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB] transition-colors duration-150"
               >
                 <MaterialIcon name="notifications" className="text-title-lg" />
               </button>
@@ -301,20 +301,20 @@ export function DashboardShell({ children }: DashboardShellProps) {
                 <span
                   role="status"
                   aria-label="Unread notifications"
-                  className="absolute top-1.5 right-1.5 inline-block w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-container-lowest"
+                  className="absolute top-1.5 right-1.5 inline-block w-2.5 h-2.5 rounded-full bg-[#C65353] ring-2 ring-[#EBE3D2] dark:ring-[#101F38]"
                 />
               )}
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
-                  <div className="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
-                    <span className="font-title text-title-md text-on-surface">
+                <div className="absolute right-0 mt-2 w-80 glademic-card glademic-card-primary rounded-md shadow-xl p-gutter-md z-30 flex flex-col gap-gutter-sm">
+                  <div className="flex items-center justify-between pb-gutter-xs border-b border-[#A9C6E5]/25 dark:border-[#304563]">
+                    <span className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                       Academic Alerts ({unreadCount})
                     </span>
                     <button
                       type="button"
                       onClick={markAllNotificationsRead}
-                      className="font-label text-label-sm text-[#247A64] dark:text-[#55B89A] hover:text-[#153B35] dark:hover:text-[#86CDB2]"
+                      className="font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0] hover:text-white dark:hover:text-[#A6C8EF]"
                     >
                       Mark all read
                     </button>
@@ -328,21 +328,19 @@ export function DashboardShell({ children }: DashboardShellProps) {
                           setNotifOpen(false);
                           setRoute(n.type === 'error' ? 'subjects' : 'assignments');
                         }}
-                        className={`text-left p-gutter-sm rounded border transition-colors duration-150 ${
-                          n.read
-                            ? 'bg-surface-container-lowest border-outline-variant opacity-80'
-                            : 'bg-surface-container-low border-outline'
-                        } hover:border-secondary`}
+                        className={`text-left p-gutter-sm rounded glademic-card-nested transition-colors duration-150 ${
+                          n.read ? 'opacity-75' : ''
+                        } hover:border-[#7CA9DB] dark:hover:border-[#76A9E0]`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-title text-label-lg text-on-surface">
+                          <span className="font-title text-label-lg text-white dark:text-[#F2F5FA]">
                             {n.title}
                           </span>
-                          <span className="font-label text-label-sm text-on-surface-variant shrink-0">
+                          <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9] shrink-0">
                             {n.time}
                           </span>
                         </div>
-                        <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
+                        <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] mt-0.5">
                           {n.detail}
                         </p>
                       </button>
@@ -353,7 +351,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
             </div>
 
             {/* Profile & Role Menu */}
-            <div className="relative pl-gutter-sm border-l border-outline-variant">
+            <div className="relative pl-gutter-sm border-l border-[#DCD5C8] dark:border-[#304563]">
               <button
                 type="button"
                 onClick={() => {
@@ -361,25 +359,25 @@ export function DashboardShell({ children }: DashboardShellProps) {
                   setNotifOpen(false);
                 }}
                 aria-expanded={profileMenuOpen}
-                className="flex items-center gap-gutter-sm rounded px-1.5 py-1 hover:bg-surface-container-low transition-colors duration-150 text-left"
+                className="flex items-center gap-gutter-sm rounded px-1.5 py-1 hover:bg-[#E2DAC7] dark:hover:bg-[#1A3152] transition-colors duration-150 text-left"
               >
                 <UserAvatar src={avatarSrc} name={displayName} />
                 <div className="hidden md:block">
-                  <p className="font-title text-title-md text-on-surface whitespace-nowrap">
+                  <p className="font-title text-title-md text-[#29364A] dark:text-[#F2F5FA] whitespace-nowrap">
                     {displayName}
                   </p>
-                  <p className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                  <p className="font-label text-label-sm text-[#667386] dark:text-[#BAC8D9] whitespace-nowrap">
                     {displaySubtitle}
                   </p>
                 </div>
-                <MaterialIcon name="expand_more" className="text-title-md text-on-surface-variant hidden md:inline-block" />
+                <MaterialIcon name="expand_more" className="text-title-md text-[#667386] dark:text-[#BAC8D9] hidden md:inline-block" />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-60 bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg p-gutter-sm z-30 flex flex-col gap-gutter-xs">
-                  <div className="px-gutter-sm py-gutter-xs border-b border-outline-variant">
-                    <p className="font-title text-title-md text-on-surface">{displayName}</p>
-                    <p className="font-body text-body-sm text-on-surface-variant truncate">
+                <div className="absolute right-0 mt-2 w-60 glademic-card glademic-card-primary rounded-md shadow-xl p-gutter-sm z-30 flex flex-col gap-gutter-xs">
+                  <div className="px-gutter-sm py-gutter-xs border-b border-[#A9C6E5]/25 dark:border-[#304563]">
+                    <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">{displayName}</p>
+                    <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
                       {role === 'mentor'
                         ? mentorProfile?.email || ''
                         : activeStudent?.email || ''}
@@ -391,9 +389,9 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       setProfileMenuOpen(false);
                       setRoute(profileRoute);
                     }}
-                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface hover:bg-surface-container-low font-label text-label-md text-left"
+                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-white dark:text-[#F2F5FA] hover:bg-[#365F8B] dark:hover:bg-[#25466D] font-label text-label-md text-left transition-colors"
                   >
-                    <MaterialIcon name="person" className="text-title-md" />
+                    <MaterialIcon name="person" className="text-title-md text-[#A9C6E5] dark:text-[#76A9E0]" />
                     <span>My Profile</span>
                   </button>
                   <button
@@ -402,7 +400,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       setProfileMenuOpen(false);
                       logout();
                     }}
-                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-error-container hover:bg-error-container font-label text-label-md text-left"
+                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-[#FFB4B4] hover:bg-[#C65353]/25 font-label text-label-md text-left transition-colors"
                   >
                     <MaterialIcon name="logout" className="text-title-md" />
                     <span>Switch Role / Sign Out</span>
@@ -415,21 +413,21 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
         {/* Mentor Cohort Switcher Bar (Only visible in Mentor Role) */}
         {role === 'mentor' && (
-          <div className="bg-[#E9F1EC]/65 dark:bg-[#14221D] border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div className="bg-[#E5DEC9]/90 dark:bg-[#132440] border-b border-[#DCD5C8] dark:border-[#304563] px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <MaterialIcon name="how_to_reg" className="text-title-lg text-[#247A64] dark:text-[#55B89A]" />
-              <span className="font-label text-label-md text-[#153B35] dark:text-[#F1F5F2] font-semibold">
+              <MaterialIcon name="how_to_reg" className="text-title-lg text-[#24466F] dark:text-[#76A9E0]" />
+              <span className="font-label text-label-md text-[#172D50] dark:text-[#F2F5FA] font-semibold">
                 Class Mentor Oversight · {mentorProfile?.assignedSection || 'B.Tech Cohort'}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-gutter-xs">
               {students.length === 0 ? (
-                <span className="font-label text-label-sm text-on-surface-variant">
+                <span className="font-label text-label-sm text-[#667386] dark:text-[#BAC8D9]">
                   0 assigned students linked yet
                 </span>
               ) : (
                 <>
-                  <span className="font-label text-label-sm text-on-surface-variant mr-1">
+                  <span className="font-label text-label-sm text-[#667386] dark:text-[#BAC8D9] mr-1">
                     Inspecting student:
                   </span>
                   {students.map((stu) => {
@@ -441,8 +439,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                         onClick={() => setActiveStudentId(stu.id)}
                         className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 whitespace-nowrap ${
                           isSelected
-                            ? 'bg-[#153B35] text-white dark:bg-[#55B89A] dark:text-[#0C1714]'
-                            : 'bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low'
+                            ? 'bg-[#172D50] text-white dark:bg-[#76A9E0] dark:text-[#0B1426] font-semibold'
+                            : 'bg-[#24466F] text-[#DCE5F2] hover:bg-[#365F8B] dark:bg-[#1A3152] dark:text-[#BAC8D9] dark:border dark:border-[#304563] dark:hover:bg-[#25466D]'
                         }`}
                       >
                         {stu.name} ({stu.rollNo.slice(-4)})

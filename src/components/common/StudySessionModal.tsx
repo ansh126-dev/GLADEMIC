@@ -40,15 +40,15 @@ export function StudySessionModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="study-modal-title"
-      className="fixed inset-0 z-50 bg-primary/40 dark:bg-black/70 flex items-center justify-center p-gutter-md"
+      className="fixed inset-0 z-50 bg-[#172D50]/55 dark:bg-[#0B1426]/78 backdrop-blur-[2px] flex items-center justify-center p-gutter-md"
     >
-      <div className="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <header className="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+      <div className="glademic-card glademic-card-primary w-full max-w-md border rounded-lg shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <header className="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-[#A9C6E5]/20 dark:border-[#304563]">
           <div>
-            <h2 id="study-modal-title" className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 id="study-modal-title" className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Focused Study Session
             </h2>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
               Logs directly to your Weekly Study Activity chart
             </p>
           </div>
@@ -56,7 +56,7 @@ export function StudySessionModal() {
             type="button"
             onClick={closeStudySession}
             aria-label="Close study timer"
-            className="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low"
+            className="w-8 h-8 rounded inline-flex items-center justify-center text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-white/10 hover:text-white"
           >
             <MaterialIcon name="close" className="text-title-lg" />
           </button>
@@ -65,7 +65,7 @@ export function StudySessionModal() {
         <div className="flex flex-col gap-gutter-xs">
           <label
             htmlFor="session-subject"
-            className="font-label text-label-md text-on-surface-variant"
+            className="font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9]"
           >
             Target Subject
           </label>
@@ -73,7 +73,7 @@ export function StudySessionModal() {
             id="session-subject"
             value={studySession.subjectName}
             onChange={(e) => setStudySubject(e.target.value)}
-            className="w-full rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface focus:border-[#247A64] dark:focus:border-[#55B89A] focus:outline-none"
+            className="glademic-card-input w-full rounded border px-gutter-sm py-gutter-sm font-body text-body-md"
           >
             {activeStudent.subjects.map((sub) => (
               <option key={sub.id} value={sub.name}>
@@ -91,8 +91,8 @@ export function StudySessionModal() {
               onClick={() => setStudyDuration(preset)}
               className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 ${
                 studySession.durationMinutes === preset
-                  ? 'bg-[#247A64] text-white dark:bg-[#55B89A] dark:text-[#0C1714]'
-                  : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
+                  ? 'bg-[#7CA9DB] text-[#172D50] font-semibold dark:bg-[#76A9E0] dark:text-[#0B1426]'
+                  : 'glademic-card-nested border text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
               }`}
             >
               {preset} min
@@ -100,11 +100,11 @@ export function StudySessionModal() {
           ))}
         </div>
 
-        <div className="py-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center gap-gutter-xs">
-          <p className="font-mono text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+        <div className="glademic-card-nested py-gutter-lg rounded-md border flex flex-col items-center justify-center gap-gutter-xs">
+          <p className="font-mono text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
             {formatted}
           </p>
-          <p className="font-label text-label-sm text-on-surface-variant">
+          <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#A6C8EF]">
             {studySession.isRunning ? 'Session in progress' : 'Timer paused'}
           </p>
         </div>
@@ -112,18 +112,18 @@ export function StudySessionModal() {
         {loggedToast && (
           <div
             role="status"
-            className="p-gutter-sm rounded bg-success-container text-on-success-container font-label text-label-md text-center"
+            className="p-gutter-sm rounded bg-[#365F8B] dark:bg-[#25466D] border border-[#A9C6E5]/35 text-white dark:text-[#F2F5FA] font-label text-label-md text-center"
           >
             Added study time to Today&apos;s activity bar!
           </div>
         )}
 
-        <footer className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <footer className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-[#A9C6E5]/20 dark:border-[#304563]">
           <div className="flex items-center gap-gutter-xs">
             <button
               type="button"
               onClick={toggleStudySessionRunning}
-              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150"
+              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#365F8B] dark:bg-[#25466D] dark:hover:bg-[#345C8A] text-white dark:text-[#F2F5FA] border border-[#A9C6E5]/25 dark:border-[#4B6B94] font-label text-label-md transition-colors duration-150"
             >
               <MaterialIcon
                 name={studySession.isRunning ? 'pause' : 'play_arrow'}
@@ -134,7 +134,7 @@ export function StudySessionModal() {
             <button
               type="button"
               onClick={resetStudySession}
-              className="px-gutter-sm py-gutter-sm rounded border border-outline text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-150"
+              className="px-gutter-sm py-gutter-sm rounded border border-[#A9C6E5]/35 dark:border-[#4B6B94] text-[#DCE5F2] dark:text-[#BAC8D9] font-label text-label-md hover:bg-white/10 hover:text-white transition-colors duration-150"
             >
               Reset
             </button>
@@ -143,7 +143,7 @@ export function StudySessionModal() {
           <button
             type="button"
             onClick={handleLogAndClose}
-            className="px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#86CDB2] dark:hover:bg-[#55B89A] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150"
+            className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] text-[#172D50] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
           >
             Log {elapsedMinutes}m &amp; Finish
           </button>

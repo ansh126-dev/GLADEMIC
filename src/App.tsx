@@ -24,9 +24,9 @@ function GlademicRouter() {
 
   if (!authReady || profileLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#FAF9F6] dark:bg-[#101B18] text-[#153B35] dark:text-[#F1F5F2]">
-        <Loader2 className="w-7 h-7 animate-spin text-[#247A64] dark:text-[#55B89A]" aria-hidden="true" />
-        <p className="font-body text-sm text-[#737D78] dark:text-[#A6B4AC]">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#F1EBDD] dark:bg-[#0B1426] text-[#29364A] dark:text-[#F2F5FA]">
+        <Loader2 className="w-7 h-7 animate-spin text-[#24466F] dark:text-[#76A9E0]" aria-hidden="true" />
+        <p className="font-body text-sm text-[#667386] dark:text-[#BAC8D9]">
           Loading GLADEMIC session...
         </p>
       </div>

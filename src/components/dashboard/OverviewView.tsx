@@ -128,12 +128,12 @@ export function OverviewView() {
       {/* Hero Greeting & Primary Action */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2] text-balance">
+          <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA] text-balance">
             {role === 'mentor'
               ? `Mentor Overview · ${activeStudent.name}`
               : `Welcome, ${activeStudent.name}`}
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant text-pretty">
+          <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9] text-pretty">
             Your Academics. Your Growth. Your GLA Journey. · B.Tech Semester I
           </p>
         </div>
@@ -142,7 +142,7 @@ export function OverviewView() {
           <button
             type="button"
             onClick={() => setRoute('progress')}
-            className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-[#153B35] dark:text-[#F1F5F2] border border-outline font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#365F8B] hover:bg-[#24466F] text-white dark:bg-[#1A3152] dark:hover:bg-[#25466D] dark:text-[#F2F5FA] border border-[#24466F]/25 dark:border-[#304563] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB] transition-colors duration-150 whitespace-nowrap"
           >
             <MaterialIcon name="insights" className="text-title-lg" />
             <span>View Academic Progress</span>
@@ -151,7 +151,7 @@ export function OverviewView() {
           <button
             type="button"
             onClick={() => openStudySession()}
-            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#24466F] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-white dark:text-[#0B1426] font-label text-label-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB] transition-colors duration-150 whitespace-nowrap"
           >
             <MaterialIcon name="play_arrow" className="text-title-lg" />
             <span>Start Study Session</span>
@@ -164,41 +164,41 @@ export function OverviewView() {
         aria-label="Academic summary metrics"
         className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
       >
-        {/* KPI 1: Total Subjects */}
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+        {/* KPI 1: Total Subjects (Primary Deep Blue) */}
+        <article className="glademic-card glademic-card-primary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
           <CardAmbientBackdrop variant={0} />
           <header className="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 className="font-title text-title-md text-on-surface-variant">
+              <h2 className="font-title text-title-md text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Total Subjects
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 B.Tech Sem I
               </p>
             </div>
-            <div className="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#76A9E0] border border-[#A9C6E5]/25 flex items-center justify-center shrink-0">
               <MaterialIcon name="library_books" className="text-title-lg" />
             </div>
           </header>
           <div className="flex items-center justify-between gap-gutter-sm">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {activeStudent.subjects.length}
             </p>
-            <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+            <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
               Theory &amp; Lab
             </span>
           </div>
         </article>
 
-        {/* KPI 2: Overall Attendance */}
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+        {/* KPI 2: Overall Attendance (Secondary Steel Blue) */}
+        <article className="glademic-card glademic-card-secondary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
           <CardAmbientBackdrop variant={1} />
           <header className="flex items-start justify-between gap-gutter-xs">
             <div>
-              <h2 className="font-label text-label-lg text-on-surface-variant">
+              <h2 className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Overall Attendance
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+              <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
                 Target {attendanceTarget}%
               </p>
             </div>
@@ -206,10 +206,10 @@ export function OverviewView() {
               role="status"
               className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${
                 metrics.avgAtt === null
-                  ? 'bg-secondary-container text-on-secondary-container'
+                  ? 'bg-[#172D50]/55 text-[#DCE5F2] border border-[#A9C6E5]/25'
                   : metrics.avgAtt >= attendanceTarget
-                  ? 'bg-success-container text-on-success-container'
-                  : 'bg-error-container text-on-error-container'
+                  ? 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+                  : 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
               }`}
             >
               {metrics.avgAtt === null
@@ -221,27 +221,27 @@ export function OverviewView() {
           </header>
           <div className="flex flex-col gap-gutter-sm">
             <div className="flex items-center justify-between gap-gutter-sm">
-              <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+              <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
                 {metrics.avgAtt !== null ? `${metrics.avgAtt}%` : '—'}
               </p>
               {attBuffer !== null ? (
                 <span
                   className={`font-label text-label-sm tabular-nums ${
                     attBuffer >= 0
-                      ? 'text-on-success-container'
-                      : 'text-on-error-container'
+                      ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
+                      : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                   }`}
                 >
                   {attBuffer >= 0 ? `+${attBuffer}% buffer` : `${attBuffer}% gap`}
                 </span>
               ) : (
-                <span className="font-label text-label-sm text-on-surface-variant">
+                <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   No attendance data
                 </span>
               )}
             </div>
             <div
-              className="w-full h-2 rounded-full bg-surface-container overflow-hidden"
+              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
               role="progressbar"
               aria-valuenow={metrics.avgAtt ?? 0}
               aria-valuemin={0}
@@ -251,9 +251,9 @@ export function OverviewView() {
               <div
                 className={`h-full rounded-full ${
                   metrics.avgAtt === null
-                    ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                     : metrics.avgAtt >= attendanceTarget
-                    ? 'bg-[#247A64] dark:bg-[#55B89A]'
+                    ? 'bg-[#A9C6E5] dark:bg-[#76A9E0]'
                     : 'bg-[#C65353]'
                 }`}
                 style={{ width: `${metrics.avgAtt ?? 0}%` }}
@@ -262,33 +262,33 @@ export function OverviewView() {
           </div>
         </article>
 
-        {/* KPI 3: Average Marks */}
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+        {/* KPI 3: Average Marks (Primary Deep Blue) */}
+        <article className="glademic-card glademic-card-primary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
           <CardAmbientBackdrop variant={2} />
           <header className="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h2 className="font-title text-title-md text-on-surface-variant">
+              <h2 className="font-title text-title-md text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Average Marks
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
+              <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
                 8 Subjects Avg
               </p>
             </div>
-            <div className="w-9 h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#76A9E0] border border-[#A9C6E5]/25 flex items-center justify-center shrink-0">
               <MaterialIcon name="grade" className="text-title-lg" />
             </div>
           </header>
           <div className="flex flex-col gap-gutter-sm">
             <div className="flex items-center justify-between gap-gutter-sm">
-              <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+              <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
                 {metrics.avgMarks !== null ? `${metrics.avgMarks}%` : '—'}
               </p>
-              <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
                 {metrics.avgMarks !== null ? 'B.Tech Sem I' : 'No marks available'}
               </span>
             </div>
             <div
-              className="w-full h-2 rounded-full bg-surface-container overflow-hidden"
+              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
               role="progressbar"
               aria-valuenow={metrics.avgMarks ?? 0}
               aria-valuemin={0}
@@ -298,8 +298,8 @@ export function OverviewView() {
               <div
                 className={`h-full rounded-full ${
                   metrics.avgMarks === null
-                    ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
-                    : 'bg-[#153B35] dark:bg-[#86CDB2]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                    : 'bg-[#7CA9DB] dark:bg-[#A6C8EF]'
                 }`}
                 style={{ width: `${metrics.avgMarks ?? 0}%` }}
               />
@@ -307,15 +307,15 @@ export function OverviewView() {
           </div>
         </article>
 
-        {/* KPI 4: Pending Assignments */}
-        <article className="glademic-card h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+        {/* KPI 4: Pending Assignments (Secondary Steel Blue) */}
+        <article className="glademic-card glademic-card-secondary h-full border rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
           <CardAmbientBackdrop variant={3} />
           <header className="flex items-start justify-between gap-gutter-xs">
             <div>
-              <h2 className="font-label text-label-lg text-on-surface-variant">
+              <h2 className="font-label text-label-lg text-[#DCE5F2] dark:text-[#BAC8D9]">
                 Pending Work
               </h2>
-              <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+              <p className="font-body text-body-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
                 {metrics.completedCount} Completed
               </p>
             </div>
@@ -323,8 +323,8 @@ export function OverviewView() {
               role="status"
               className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${
                 metrics.overdueCount > 0
-                  ? 'bg-error-container text-on-error-container'
-                  : 'bg-success-container text-on-success-container'
+                  ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
+                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
               }`}
             >
               {metrics.overdueCount > 0
@@ -333,13 +333,13 @@ export function OverviewView() {
             </span>
           </header>
           <div className="flex items-center justify-between gap-gutter-sm">
-            <p className="font-headline text-display-lg text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+            <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {metrics.pendingCount}
             </p>
             <button
               type="button"
               onClick={() => setRoute('assignments')}
-              className="font-label text-label-md text-[#247A64] dark:text-[#55B89A] hover:text-[#153B35] dark:hover:text-[#86CDB2] transition-colors duration-150"
+              className="font-label text-label-md text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] transition-colors duration-150"
             >
               Review queue →
             </button>
@@ -351,30 +351,30 @@ export function OverviewView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* Left 7 Columns */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-          {/* Weekly Study Activity Card */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          {/* Weekly Study Activity Card (Primary Deep Blue) */}
+          <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={4} />
             <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Weekly Study Activity
                 </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Focused study hours logged across all 8 subjects
                 </p>
               </div>
               <div className="text-left sm:text-right">
-                <p className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2] tabular-nums">
+                <p className="font-headline text-headline-sm text-white dark:text-[#F2F5FA] tabular-nums">
                   {totalWeeklyHrs} hrs
                 </p>
-                <p className="font-label text-label-sm text-on-surface-variant tabular-nums">
+                <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9] tabular-nums">
                   {Number(totalWeeklyHrs) > 0 ? 'Logged this week' : 'Start a study session'}
                 </p>
               </div>
             </header>
 
             <div className="pt-gutter-sm">
-              <div className="grid grid-cols-7 gap-gutter-sm items-end h-44 pt-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <div className="grid grid-cols-7 gap-gutter-sm items-end h-44 pt-gutter-md border-b border-[#A9C6E5]/25 dark:border-[#304563] pb-gutter-sm">
                 {activeStudent.weeklyHours.map((hrs, idx) => {
                   const pct = Math.min(100, Math.round((hrs / maxWeeklyBar) * 100));
                   const isToday = idx === 6;
@@ -386,7 +386,7 @@ export function OverviewView() {
                     >
                       <span
                         className={`font-label text-label-sm tabular-nums ${
-                          isToday ? 'text-[#153B35] dark:text-[#55B89A] font-semibold' : 'text-on-surface-variant'
+                          isToday ? 'text-[#F2C97D] font-semibold' : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                         }`}
                       >
                         {hrs}h
@@ -394,12 +394,12 @@ export function OverviewView() {
                       <div
                         className={`w-full max-w-[36px] rounded-t transition-colors duration-150 ${
                           hrs === 0
-                            ? 'bg-[#E4E9E5] dark:bg-[#30443B]/60'
+                            ? 'bg-[#172D50]/50 dark:bg-[#304563]/75'
                             : isToday
-                            ? 'bg-[#153B35] dark:bg-[#55B89A]'
+                            ? 'bg-[#F2C97D]'
                             : isPeak
-                            ? 'bg-[#247A64] hover:bg-[#153B35] dark:bg-[#86CDB2] dark:hover:bg-[#55B89A]'
-                            : 'bg-[#A8CEBC] hover:bg-[#247A64] dark:bg-[#30443B] dark:hover:bg-[#55B89A]'
+                            ? 'bg-[#A9C6E5] hover:bg-white dark:bg-[#A6C8EF] dark:hover:bg-white'
+                            : 'bg-[#7CA9DB]/80 hover:bg-[#A9C6E5] dark:bg-[#76A9E0]/75 dark:hover:bg-[#A6C8EF]'
                         }`}
                         style={{ height: `${Math.max(12, pct)}%` }}
                       />
@@ -412,7 +412,7 @@ export function OverviewView() {
                   <span
                     key={day}
                     className={`font-label text-label-sm ${
-                      idx === 6 ? 'text-[#153B35] dark:text-[#55B89A] font-semibold' : 'text-on-surface-variant'
+                      idx === 6 ? 'text-[#F2C97D] font-semibold' : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                     }`}
                   >
                     {day}
@@ -422,29 +422,29 @@ export function OverviewView() {
             </div>
           </section>
 
-          {/* Subject-Wise Performance Overview */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          {/* Subject-Wise Performance Overview (Secondary Steel Blue) */}
+          <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={5} />
             <header className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Subject-wise Performance
                 </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   All 8 official B.Tech subjects · Target attendance {attendanceTarget}%
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setRoute('subjects')}
-                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-[#153B35] dark:text-[#F1F5F2] border border-outline-variant hover:bg-surface-container font-label text-label-md transition-colors duration-150 whitespace-nowrap"
+                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#F2F5FA] hover:bg-[#172D50]/75 dark:hover:bg-[#101F38] font-label text-label-md transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialIcon name="tune" className="text-title-md" />
                 <span>Academic Details</span>
               </button>
             </header>
 
-            <div className="divide-y divide-outline-variant">
+            <div className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563]">
               {filteredSubjects.map((sub) => {
                 const view = activeSubjectViews.find((v) => v.subject.id === sub.id);
                 const hasAtt = sub.total > 0;
@@ -460,8 +460,8 @@ export function OverviewView() {
                     key={sub.id}
                     className={`py-gutter-sm px-gutter-sm -mx-gutter-sm rounded flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-150 ${
                       isBelow
-                        ? 'bg-error-container/25'
-                        : 'hover:bg-surface-container-low/50'
+                        ? 'bg-[#C65353]/22'
+                        : 'hover:bg-[#172D50]/28 dark:hover:bg-[#0B1426]/35'
                     }`}
                   >
                     <button
@@ -471,20 +471,20 @@ export function OverviewView() {
                     >
                       <div className="flex items-center gap-gutter-sm flex-wrap">
                         {sub.courseCode && (
-                          <span className="font-mono text-xs text-[#247A64] dark:text-[#55B89A]">
+                          <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0]">
                             {sub.courseCode}
                           </span>
                         )}
-                        <h3 className="font-title text-title-md text-on-surface group-hover:text-[#247A64] dark:group-hover:text-[#86CDB2]">
+                        <h3 className="font-title text-title-md text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#A6C8EF]">
                           {sub.name}
                         </h3>
                         {isBelow && (
-                          <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                          <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-[#C65353]/85 text-white border border-[#FFB4B4]/40 font-label text-label-sm">
                             Below {effTarget}% Target
                           </span>
                         )}
                       </div>
-                      <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                      <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
                         {hasAtt ? `${sub.present} / ${sub.total} classes attended` : 'No attendance data'} · {sub.facultyName || sub.note}
                       </p>
                     </button>
@@ -492,33 +492,33 @@ export function OverviewView() {
                     <div className="flex flex-wrap items-center gap-gutter-md shrink-0">
                       <div className="w-28">
                         <div className="flex items-center justify-between mb-gutter-xs">
-                          <span className="font-label text-label-sm text-on-surface-variant">
+                          <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                             Attend.
                           </span>
                           <span
                             className={`font-label text-label-sm tabular-nums ${
                               !hasAtt
-                                ? 'text-on-surface-variant'
+                                ? 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                                 : isBelow
-                                ? 'text-on-error-container'
+                                ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                                 : isBorderline
-                                ? 'text-on-warning-container'
-                                : 'text-on-success-container'
+                                ? 'text-[#F2C97D]'
+                                : 'text-[#A9C6E5] dark:text-[#A6C8EF]'
                             }`}
                           >
                             {hasAtt ? `${attPct}% / ${effTarget}%` : 'No data'}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               !hasAtt
-                                ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                                ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                                 : isBelow
                                 ? 'bg-[#C65353]'
                                 : isBorderline
-                                ? 'bg-[#D69A38]'
-                                : 'bg-[#247A64] dark:bg-[#55B89A]'
+                                ? 'bg-[#F2C97D]'
+                                : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
                             }`}
                             style={{ width: `${attPct}%` }}
                           />
@@ -527,21 +527,21 @@ export function OverviewView() {
 
                       <div className="w-24">
                         <div className="flex items-center justify-between mb-gutter-xs">
-                          <span className="font-label text-label-sm text-on-surface-variant">
+                          <span className="font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                             Marks
                           </span>
-                          <span className="font-label text-label-sm text-on-surface tabular-nums">
+                          <span className="font-label text-label-sm text-white dark:text-[#F2F5FA] tabular-nums">
                             {hasMarks ? `${marksPct}%` : 'No data'}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               !hasMarks
-                                ? 'bg-[#E4E9E5] dark:bg-[#30443B]'
+                                ? 'bg-[#172D50]/45 dark:bg-[#304563]'
                                 : marksPct >= 88
-                                ? 'bg-[#247A64] dark:bg-[#55B89A]'
-                                : 'bg-[#153B35] dark:bg-[#86CDB2]'
+                                ? 'bg-[#A9C6E5] dark:bg-[#A6C8EF]'
+                                : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
                             }`}
                             style={{ width: `${marksPct}%` }}
                           />
@@ -557,19 +557,19 @@ export function OverviewView() {
 
         {/* Right 5 Columns */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-          {/* Today's Study Priorities */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          {/* Today's Study Priorities (Secondary Steel Blue) */}
+          <section className="glademic-card glademic-card-secondary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={1} />
             <header className="flex items-start justify-between gap-gutter-sm">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Today&apos;s Study Priorities
                 </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                   Subjects requiring immediate attention
                 </p>
               </div>
-              <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0">
+              <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm tabular-nums shrink-0">
                 2h 15m plan
               </span>
             </header>
@@ -580,17 +580,17 @@ export function OverviewView() {
                 return (
                   <div
                     key={p.key}
-                    className="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs"
+                    className="p-gutter-sm rounded glademic-card-nested border flex flex-col gap-gutter-xs"
                   >
-                    <p className="font-title text-label-lg text-on-surface">
+                    <p className="font-title text-label-lg text-white dark:text-[#F2F5FA]">
                       {p.subject}
                     </p>
                     <div className="flex items-center justify-between gap-gutter-sm">
                       <p
                         className={`font-body text-body-sm tabular-nums ${
                           p.isAlert
-                            ? 'text-on-error-container'
-                            : 'text-on-surface-variant'
+                            ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
+                            : 'text-[#DCE5F2] dark:text-[#BAC8D9]'
                         }`}
                       >
                         {p.detail}
@@ -605,10 +605,10 @@ export function OverviewView() {
                         }}
                         className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded font-label text-label-sm transition-colors duration-150 shrink-0 whitespace-nowrap ${
                           active
-                            ? 'bg-[#23865B] text-white dark:bg-[#55B89A] dark:text-[#0C1714]'
+                            ? 'bg-[#F2C97D] text-[#172D50] font-semibold'
                             : idx === 0
-                            ? 'bg-[#247A64] text-white hover:bg-[#153B35] dark:bg-[#55B89A] dark:text-[#0C1714] dark:hover:bg-[#86CDB2]'
-                            : 'bg-surface-container-lowest text-[#153B35] dark:text-[#F1F5F2] border border-outline hover:bg-[#247A64] hover:text-white hover:border-[#247A64] dark:hover:bg-[#55B89A] dark:hover:text-[#0C1714] dark:hover:border-[#55B89A]'
+                            ? 'bg-[#7CA9DB] text-[#172D50] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:text-[#0B1426] dark:hover:bg-[#A6C8EF] font-semibold'
+                            : 'bg-[#24466F] text-white border border-[#A9C6E5]/35 hover:bg-[#7CA9DB] hover:text-[#172D50] dark:bg-[#1A3152] dark:text-[#F2F5FA] dark:border-[#304563] dark:hover:bg-[#76A9E0] dark:hover:text-[#0B1426]'
                         }`}
                       >
                         <MaterialIcon
@@ -624,22 +624,22 @@ export function OverviewView() {
             </div>
           </section>
 
-          {/* Upcoming Deadlines */}
-          <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          {/* Upcoming Deadlines (Primary Deep Blue) */}
+          <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={3} />
             <header className="flex items-center justify-between gap-gutter-sm">
               <div>
-                <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                   Upcoming Deadlines
                 </h2>
-                <p className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums">
                   {metrics.pendingCount} pending · Check off as you finish
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setRoute('assignments')}
-                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-[#153B35] dark:text-[#F1F5F2] border border-outline-variant hover:bg-surface-container font-label text-label-md transition-colors duration-150 shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#F2F5FA] hover:bg-[#365F8B] dark:hover:bg-[#25466D] font-label text-label-md transition-colors duration-150 shrink-0 whitespace-nowrap"
               >
                 <MaterialIcon name="add" className="text-title-md" />
                 <span>Add Assignment</span>
@@ -650,37 +650,37 @@ export function OverviewView() {
               {topDeadlines.map((item) => {
                 const isDone = item.status === 'Completed';
                 const badgeCls = isDone
-                  ? 'bg-success-container text-on-success-container'
+                  ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
                   : item.status === 'Overdue'
-                  ? 'bg-error-container text-on-error-container'
+                  ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
                   : item.due === 'Tomorrow'
-                  ? 'bg-warning-container text-on-warning-container'
-                  : 'bg-secondary-container text-on-secondary-container';
+                  ? 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40'
+                  : 'bg-[#172D50]/60 text-[#DCE5F2] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#BAC8D9] dark:border-[#304563]';
 
                 return (
                   <li
                     key={item.id}
-                    className="p-gutter-sm rounded border border-outline-variant flex items-center justify-between gap-gutter-sm"
+                    className="p-gutter-sm rounded glademic-card-nested border flex items-center justify-between gap-gutter-sm"
                   >
                     <label className="flex items-center gap-gutter-sm min-w-0 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={isDone}
                         onChange={() => toggleAssignmentStatus(item.id)}
-                        className="rounded border-outline text-secondary focus:ring-secondary shrink-0"
+                        className="rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
                         aria-label={`Mark ${item.title} completed`}
                       />
                       <div className="min-w-0">
                         <p
                           className={`font-title text-title-md truncate ${
                             isDone
-                              ? 'line-through text-on-surface-variant'
-                              : 'text-on-surface'
+                              ? 'line-through text-[#A9C6E5]/75 dark:text-[#8E9FB8]'
+                              : 'text-white dark:text-[#F2F5FA]'
                           }`}
                         >
                           {item.title}
                         </p>
-                        <p className="font-body text-body-sm text-on-surface-variant truncate">
+                        <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
                           {item.subject}
                         </p>
                       </div>
@@ -700,19 +700,19 @@ export function OverviewView() {
             </ul>
           </section>
 
-          {/* AI Study Recommendations Widget */}
-          <article className="glademic-card bg-[#153B35] dark:bg-[#1A2924] dark:border dark:border-[#30443B] text-white rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-            <CardAmbientBackdrop variant={2} tone="forest" />
+          {/* AI Study Recommendations Widget (Midnight Blue / Navy Card) */}
+          <article className="glademic-card glademic-card-midnight border text-white rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <CardAmbientBackdrop variant={2} tone="navy" />
             <header className="flex items-start justify-between gap-gutter-sm">
               <div className="flex items-center gap-gutter-sm">
-                <div className="w-9 h-9 rounded bg-[#247A64] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#76A9E0] text-[#A9C6E5] dark:text-[#0B1426] flex items-center justify-center shrink-0">
                   <MaterialIcon name="auto_awesome" className="text-title-lg" />
                 </div>
                 <div>
-                  <h2 className="font-headline text-headline-sm text-white dark:text-[#F1F5F2]">
+                  <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
                     AI Study Recommendations
                   </h2>
-                  <p className="font-label text-label-sm text-[#B8D5C7] dark:text-[#86CDB2]">
+                  <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9]">
                     Live insights from your GLA record
                   </p>
                 </div>
@@ -721,9 +721,9 @@ export function OverviewView() {
 
             <ul className="flex flex-col gap-gutter-sm">
               {metrics.belowTargetSubjects.length > 0 ? (
-                <li className="p-gutter-sm rounded bg-[#1E4D45]/75 dark:bg-[#14221D] border border-[#247A64]/30 dark:border-[#30443B] flex items-start gap-gutter-sm">
-                  <MaterialIcon name="warning" className="text-[#D69A38] text-title-lg shrink-0" />
-                  <p className="font-body text-body-sm text-white dark:text-[#F1F5F2]">
+                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+                  <MaterialIcon name="warning" className="text-[#F2C97D] text-title-lg shrink-0" />
+                  <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                     {metrics.belowTargetSubjects[0].name} is at{' '}
                     {metrics.belowTargetSubjects[0].total > 0
                       ? Math.round(
@@ -736,17 +736,17 @@ export function OverviewView() {
                   </p>
                 </li>
               ) : (
-                <li className="p-gutter-sm rounded bg-[#1E4D45]/75 dark:bg-[#14221D] border border-[#247A64]/30 dark:border-[#30443B] flex items-start gap-gutter-sm">
-                  <MaterialIcon name="check_circle" className="text-[#86CDB2] text-title-lg shrink-0" />
-                  <p className="font-body text-body-sm text-white dark:text-[#F1F5F2]">
+                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+                  <MaterialIcon name="check_circle" className="text-[#A9C6E5] dark:text-[#76A9E0] text-title-lg shrink-0" />
+                  <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                     All 8 official subjects are meeting the {attendanceTarget}% attendance threshold.
                   </p>
                 </li>
               )}
 
-              <li className="p-gutter-sm rounded bg-[#1E4D45]/75 dark:bg-[#14221D] border border-[#247A64]/30 dark:border-[#30443B] flex items-start gap-gutter-sm">
-                <MaterialIcon name="schedule" className="text-[#86CDB2] text-title-lg shrink-0" />
-                <p className="font-body text-body-sm text-white dark:text-[#F1F5F2]">
+              <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+                <MaterialIcon name="schedule" className="text-[#A9C6E5] dark:text-[#76A9E0] text-title-lg shrink-0" />
+                <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                   {overdueAssignment
                     ? `Submit the overdue ${overdueAssignment.title} for ${overdueAssignment.subject} today.`
                     : `All urgent overdue work is cleared. ${metrics.pendingCount} pending tasks remain.`}
@@ -758,7 +758,7 @@ export function OverviewView() {
               <button
                 type="button"
                 onClick={() => setRoute('assistant')}
-                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#E9F1EC] text-[#153B35] font-label text-label-md hover:bg-white dark:bg-[#55B89A] dark:text-[#0C1714] dark:hover:bg-[#86CDB2] transition-colors duration-150 w-full sm:w-auto whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] text-[#172D50] font-label text-label-md font-semibold hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:text-[#0B1426] dark:hover:bg-[#A6C8EF] transition-colors duration-150 w-full sm:w-auto whitespace-nowrap"
               >
                 <MaterialIcon name="chat" className="text-title-md" />
                 <span>Open AI Study Assistant</span>

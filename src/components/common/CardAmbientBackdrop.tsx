@@ -2,34 +2,17 @@ import React from 'react';
 
 interface CardAmbientBackdropProps {
   variant?: 0 | 1 | 2 | 3 | 4 | 5;
-  tone?: 'surface' | 'forest';
+  tone?: 'surface' | 'navy';
 }
 
-export function CardAmbientBackdrop({
-  variant = 0,
-  tone = 'surface',
-}: CardAmbientBackdropProps) {
-  const isForest = tone === 'forest';
-
-  const orbPrimaryClass = isForest
-    ? 'bg-[#55B89A]/18 dark:bg-[#55B89A]/16'
-    : 'bg-[#247A64]/10 dark:bg-[#55B89A]/12';
-
-  const orbSecondaryClass = isForest
-    ? 'bg-[#86CDB2]/14 dark:bg-[#86CDB2]/10'
-    : 'bg-[#E9F1EC]/75 dark:bg-[#247A64]/14';
-
-  const facetClass = isForest
-    ? 'border-[#86CDB2]/16 bg-[#55B89A]/[0.06]'
-    : 'border-[#247A64]/12 dark:border-[#55B89A]/14 bg-[#E9F1EC]/45 dark:bg-[#55B89A]/[0.04]';
-
-  const ringClass = isForest
-    ? 'border-[#86CDB2]/18'
-    : 'border-[#247A64]/10 dark:border-[#86CDB2]/12';
-
-  const dotClass = isForest
-    ? 'bg-[#86CDB2]/35'
-    : 'bg-[#247A64]/20 dark:bg-[#55B89A]/25';
+export function CardAmbientBackdrop({ variant = 0 }: CardAmbientBackdropProps) {
+  // Subtle translucent blue, soft steel blue, muted icy blue, and subtle navy glow shapes
+  const orbPrimaryClass = 'bg-[#7CA9DB]/18 dark:bg-[#76A9E0]/18';
+  const orbSecondaryClass = 'bg-[#A9C6E5]/14 dark:bg-[#A6C8EF]/12';
+  const facetClass =
+    'border-[#A9C6E5]/20 dark:border-[#76A9E0]/20 bg-[#7CA9DB]/[0.08] dark:bg-[#76A9E0]/[0.07]';
+  const ringClass = 'border-[#A9C6E5]/22 dark:border-[#A6C8EF]/18';
+  const dotClass = 'bg-[#A9C6E5]/40 dark:bg-[#A6C8EF]/38';
 
   if (variant === 1) {
     return (

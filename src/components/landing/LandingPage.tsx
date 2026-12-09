@@ -18,16 +18,16 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#343B39] dark:bg-[#101B18] dark:text-[#F1F5F2] transition-colors duration-200 relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F1EBDD] text-[#29364A] dark:bg-[#0B1426] dark:text-[#F2F5FA] transition-colors duration-200 relative overflow-hidden">
       <AmbientSceneBackground variant="landing" />
 
       {/* Minimal Top Navigation Bar */}
       <header className="relative z-10 w-full max-w-5xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shadow-xs shrink-0 transition-colors duration-200">
+          <div className="w-9 h-9 rounded-lg bg-[#172D50] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#7CA9DB]/30 flex items-center justify-center shadow-xs shrink-0 transition-colors duration-200">
             <GraduationCap className="w-5 h-5" aria-hidden="true" />
           </div>
-          <span className="font-headline text-title-lg font-bold tracking-tight text-[#153B35] dark:text-[#F1F5F2] transition-colors duration-200">
+          <span className="font-headline text-title-lg font-bold tracking-tight text-[#172D50] dark:text-[#F2F5FA] transition-colors duration-200">
             GLADEMIC
           </span>
         </div>
@@ -38,13 +38,13 @@ export function LandingPage() {
           onClick={toggleTheme}
           aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-pressed={darkMode}
-          className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#1A2924] border border-[#E4E9E5] dark:border-[#30443B] shadow-xs hover:border-[#247A64]/40 dark:hover:border-[#55B89A]/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101B18] shrink-0"
+          className="inline-flex items-center gap-1 p-1 rounded-full bg-[#E8E0CF] dark:bg-[#1A3152] border border-[#DCD5C8] dark:border-[#304563] shadow-xs hover:border-[#7CA9DB]/60 dark:hover:border-[#76A9E0]/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24466F] dark:focus-visible:ring-[#76A9E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1426] shrink-0"
         >
           <span
             className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
               !darkMode
-                ? 'bg-[#153B35] text-white shadow-xs'
-                : 'text-[#A6B4AC] hover:text-[#F1F5F2]'
+                ? 'bg-[#172D50] text-white shadow-xs'
+                : 'text-[#BAC8D9] hover:text-[#F2F5FA]'
             }`}
           >
             <Sun className="w-4 h-4" aria-hidden="true" />
@@ -52,8 +52,8 @@ export function LandingPage() {
           <span
             className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
               darkMode
-                ? 'bg-[#55B89A] text-[#0C1714] shadow-xs'
-                : 'text-[#737D78] hover:text-[#153B35]'
+                ? 'bg-[#76A9E0] text-[#0B1426] shadow-xs'
+                : 'text-[#667386] hover:text-[#172D50]'
             }`}
           >
             <Moon className="w-4 h-4" aria-hidden="true" />
@@ -65,46 +65,46 @@ export function LandingPage() {
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-10">
         <div className="w-full max-w-3xl flex flex-col items-center">
           <div className="text-center flex flex-col items-center gap-3 max-w-xl">
-            <p className="font-label text-label-md font-medium text-[#247A64] dark:text-[#86CDB2] tracking-wide">
+            <p className="font-label text-label-md font-medium text-[#24466F] dark:text-[#A6C8EF] tracking-wide">
               GLA University · Smart Student Academic Dashboard
             </p>
-            <h1 className="font-display font-bold text-[clamp(2rem,4vw,2.85rem)] leading-[1.12] tracking-[-0.025em] text-[#153B35] dark:text-[#F1F5F2] text-balance transition-colors duration-200">
+            <h1 className="font-display font-bold text-[clamp(2rem,4vw,2.85rem)] leading-[1.12] tracking-[-0.025em] text-[#172D50] dark:text-[#F2F5FA] text-balance transition-colors duration-200">
               Your Academic Journey, Simplified.
             </h1>
-            <p className="font-body text-body-md sm:text-body-lg text-[#737D78] dark:text-[#A6B4AC] text-pretty transition-colors duration-200">
+            <p className="font-body text-body-md sm:text-body-lg text-[#667386] dark:text-[#BAC8D9] text-pretty transition-colors duration-200">
               Select your portal to access attendance, marks, assignments, and academic progress.
             </p>
           </div>
 
-          {/* Two Prominent Role Cards */}
+          {/* Two Prominent Blue Role Cards */}
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10 items-stretch">
             {/* Option 1: Continue as Student */}
             <button
               type="button"
               onClick={() => setRoute('student-login')}
-              className="glademic-card group text-left bg-white/95 dark:bg-[#1A2924]/95 border border-[#E4E9E5] dark:border-[#30443B] rounded-2xl p-6 sm:p-7 shadow-xs hover:border-[#247A64] dark:hover:border-[#55B89A] flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101B18]"
+              className="glademic-card glademic-card-primary group text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB] dark:focus-visible:ring-[#76A9E0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1EBDD] dark:focus-visible:ring-offset-[#0B1426]"
             >
               <CardAmbientBackdrop variant={0} />
               <div className="flex flex-col gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#E9F1EC] dark:bg-[#213B33] text-[#247A64] dark:text-[#55B89A] border border-[#D4E3DA] dark:border-[#30443B] flex items-center justify-center group-hover:bg-[#247A64] group-hover:text-white dark:group-hover:bg-[#55B89A] dark:group-hover:text-[#0C1714] transition-colors duration-200 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#76A9E0] border border-[#7CA9DB]/35 dark:border-[#76A9E0]/30 flex items-center justify-center group-hover:bg-[#7CA9DB] group-hover:text-[#172D50] dark:group-hover:bg-[#76A9E0] dark:group-hover:text-[#0B1426] transition-colors duration-200 shrink-0">
                   <GraduationCap className="w-6 h-6" aria-hidden="true" />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2] transition-colors duration-200">
+                  <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA] transition-colors duration-200">
                     Student Portal
                   </h2>
-                  <p className="font-body text-body-md text-[#737D78] dark:text-[#A6B4AC] text-pretty transition-colors duration-200">
+                  <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9] text-pretty transition-colors duration-200">
                     Access your subjects, attendance, marks, assignments, and AI study planner.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E4E9E5] dark:border-[#30443B] flex items-center justify-between gap-3">
-                <span className="font-label text-label-lg font-semibold text-[#247A64] dark:text-[#55B89A] group-hover:text-[#153B35] dark:group-hover:text-[#86CDB2] transition-colors duration-200">
+              <div className="pt-4 border-t border-[#A9C6E5]/25 dark:border-[#304563] flex items-center justify-between gap-3">
+                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#A6C8EF] group-hover:text-white transition-colors duration-200">
                   Continue as Student
                 </span>
-                <span className="w-8 h-8 rounded-full bg-[#E9F1EC] dark:bg-[#22352E] text-[#153B35] dark:text-[#F1F5F2] group-hover:bg-[#247A64] dark:group-hover:bg-[#55B89A] group-hover:text-white dark:group-hover:text-[#0C1714] flex items-center justify-center transition-all duration-200 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#7CA9DB] dark:bg-[#76A9E0] text-[#172D50] dark:text-[#0B1426] group-hover:bg-white flex items-center justify-center transition-all duration-200 shrink-0">
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
@@ -114,29 +114,29 @@ export function LandingPage() {
             <button
               type="button"
               onClick={() => setRoute('mentor-login')}
-              className="glademic-card group text-left bg-white/95 dark:bg-[#1A2924]/95 border border-[#E4E9E5] dark:border-[#30443B] rounded-2xl p-6 sm:p-7 shadow-xs hover:border-[#153B35] dark:hover:border-[#86CDB2] flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#153B35] dark:focus-visible:ring-[#86CDB2] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101B18]"
+              className="glademic-card glademic-card-secondary group text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C6E5] dark:focus-visible:ring-[#A6C8EF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1EBDD] dark:focus-visible:ring-offset-[#0B1426]"
             >
               <CardAmbientBackdrop variant={2} />
               <div className="flex flex-col gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#E9F1EC] dark:bg-[#213B33] text-[#153B35] dark:text-[#86CDB2] border border-[#D4E3DA] dark:border-[#30443B] flex items-center justify-center group-hover:bg-[#153B35] group-hover:text-white dark:group-hover:bg-[#86CDB2] dark:group-hover:text-[#0C1714] transition-colors duration-200 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#A9C6E5]/35 dark:border-[#A6C8EF]/30 flex items-center justify-center group-hover:bg-[#A9C6E5] group-hover:text-[#172D50] dark:group-hover:bg-[#A6C8EF] dark:group-hover:text-[#0B1426] transition-colors duration-200 shrink-0">
                   <UserCheck className="w-6 h-6" aria-hidden="true" />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2] transition-colors duration-200">
+                  <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA] transition-colors duration-200">
                     Class Mentor Portal
                   </h2>
-                  <p className="font-body text-body-md text-[#737D78] dark:text-[#A6B4AC] text-pretty transition-colors duration-200">
+                  <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9] text-pretty transition-colors duration-200">
                     Monitor student attendance, academic performance, and cohort progress.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E4E9E5] dark:border-[#30443B] flex items-center justify-between gap-3">
-                <span className="font-label text-label-lg font-semibold text-[#153B35] dark:text-[#86CDB2] group-hover:text-[#247A64] dark:group-hover:text-[#55B89A] transition-colors duration-200">
+              <div className="pt-4 border-t border-[#A9C6E5]/25 dark:border-[#304563] flex items-center justify-between gap-3">
+                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#A6C8EF] group-hover:text-white transition-colors duration-200">
                   Continue as Mentor
                 </span>
-                <span className="w-8 h-8 rounded-full bg-[#E9F1EC] dark:bg-[#22352E] text-[#153B35] dark:text-[#F1F5F2] group-hover:bg-[#153B35] dark:group-hover:bg-[#86CDB2] group-hover:text-white dark:group-hover:text-[#0C1714] flex items-center justify-center transition-all duration-200 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#A9C6E5] dark:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] group-hover:bg-white flex items-center justify-center transition-all duration-200 shrink-0">
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
@@ -147,7 +147,7 @@ export function LandingPage() {
 
       {/* Quiet Minimal Footer */}
       <footer className="relative z-10 w-full max-w-5xl mx-auto px-6 py-5 text-center">
-        <p className="font-body text-body-sm text-[#737D78] dark:text-[#A6B4AC] transition-colors duration-200">
+        <p className="font-body text-body-sm text-[#667386] dark:text-[#BAC8D9] transition-colors duration-200">
           © 2026 GLADEMIC · GLA University · Your Academics. Your Growth. Your GLA Journey.
         </p>
       </footer>

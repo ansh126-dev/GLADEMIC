@@ -29,13 +29,13 @@ export function ThemeToggle({ size = 'md' }: ThemeToggleProps) {
       aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
       aria-pressed={darkMode}
       title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-      className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#1A2924] border border-[#E4E9E5] dark:border-[#30443B] shadow-xs hover:border-[#247A64]/40 dark:hover:border-[#55B89A]/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247A64] dark:focus-visible:ring-[#55B89A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101B18] shrink-0"
+      className="inline-flex items-center gap-1 p-1 rounded-full bg-[#E8E0CF] dark:bg-[#1A3152] border border-[#DCD5C8] dark:border-[#304563] shadow-xs hover:border-[#24466F]/45 dark:hover:border-[#76A9E0]/55 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24466F] dark:focus-visible:ring-[#76A9E0] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1426] shrink-0"
     >
       <span
         className={`inline-flex items-center justify-center ${iconBoxSize} rounded-full transition-colors duration-200 ${
           !darkMode
-            ? 'bg-[#153B35] text-white shadow-xs'
-            : 'text-[#A6B4AC] hover:text-[#F1F5F2]'
+            ? 'bg-[#172D50] text-white shadow-xs'
+            : 'text-[#BAC8D9] hover:text-[#F2F5FA]'
         }`}
       >
         <Sun className={iconSize} aria-hidden="true" />
@@ -43,8 +43,8 @@ export function ThemeToggle({ size = 'md' }: ThemeToggleProps) {
       <span
         className={`inline-flex items-center justify-center ${iconBoxSize} rounded-full transition-colors duration-200 ${
           darkMode
-            ? 'bg-[#55B89A] text-[#0C1714] shadow-xs'
-            : 'text-[#737D78] hover:text-[#153B35]'
+            ? 'bg-[#76A9E0] text-[#0B1426] shadow-xs'
+            : 'text-[#667386] hover:text-[#172D50]'
         }`}
       >
         <Moon className={iconSize} aria-hidden="true" />

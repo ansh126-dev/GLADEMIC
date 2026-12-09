@@ -30,18 +30,18 @@ export class FirebaseErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] dark:bg-[#101B18] text-[#343B39] dark:text-[#F1F5F2] p-6">
-          <div className="max-w-md w-full bg-white dark:bg-[#1A2924] border border-[#E4E9E5] dark:border-[#30443B] rounded-2xl p-6 shadow-sm flex flex-col gap-4 text-center">
-            <h1 className="font-display font-bold text-xl text-[#153B35] dark:text-[#F1F5F2]">
+        <div className="min-h-screen flex items-center justify-center bg-[#F1EBDD] dark:bg-[#0B1426] text-[#29364A] dark:text-[#F2F5FA] p-6">
+          <div className="glademic-card glademic-card-primary max-w-md w-full border rounded-2xl p-6 shadow-md flex flex-col gap-4 text-center">
+            <h1 className="font-display font-bold text-xl text-white dark:text-[#F2F5FA]">
               Something went wrong
             </h1>
-            <p className="font-body text-sm text-[#737D78] dark:text-[#A6B4AC] break-words">
+            <p className="font-body text-sm text-[#DCE5F2] dark:text-[#BAC8D9] break-words">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2.5 rounded-xl bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-sm font-semibold transition-colors"
+              className="px-4 py-2.5 rounded-xl bg-[#7CA9DB] hover:bg-[#A9C6E5] text-[#172D50] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] dark:text-[#0B1426] font-label text-sm font-semibold transition-colors"
             >
               Reload Application
             </button>

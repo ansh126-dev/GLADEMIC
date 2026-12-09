@@ -91,17 +91,17 @@ export function AssignmentsView() {
     <>
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
         <div>
-          <h1 className="font-headline text-headline-lg text-[#153B35] dark:text-[#F1F5F2]">
+          <h1 className="font-headline text-headline-lg text-[#172D50] dark:text-[#F2F5FA]">
             Assignments &amp; Quizzes
           </h1>
-          <p className="font-body text-body-md text-on-surface-variant">
+          <p className="font-body text-body-md text-[#667386] dark:text-[#BAC8D9]">
             Track submissions and quizzes across all 8 official GLA University subjects
           </p>
         </div>
         <button
           type="button"
           onClick={handleAddButtonClick}
-          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150 shrink-0 self-start sm:self-auto whitespace-nowrap"
+          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#24466F] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-white dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150 shrink-0 self-start sm:self-auto whitespace-nowrap"
         >
           <MaterialIcon name="add" className="text-title-lg" />
           <span>Add Coursework</span>
@@ -110,16 +110,16 @@ export function AssignmentsView() {
 
       {/* Create New Assignment / Quiz Form Card */}
       {showForm && (
-        <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <CardAmbientBackdrop variant={0} />
           <div className="flex items-center justify-between gap-gutter-sm">
-            <h2 className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               Create Assignment or Quiz
             </h2>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="font-label text-label-sm text-on-surface-variant hover:text-on-surface"
+              className="font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF]"
             >
               Hide
             </button>
@@ -132,7 +132,7 @@ export function AssignmentsView() {
             <div className="md:col-span-4">
               <label
                 htmlFor="a-title"
-                className="block font-label text-label-md text-on-surface-variant mb-gutter-xs"
+                className="block font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9] mb-gutter-xs"
               >
                 Title
               </label>
@@ -144,14 +144,14 @@ export function AssignmentsView() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Karnaugh Map Simplification Sheet"
-                className="w-full rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-sm text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none"
+                className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
               />
             </div>
 
             <div className="md:col-span-3">
               <label
                 htmlFor="a-subject"
-                className="block font-label text-label-md text-on-surface-variant mb-gutter-xs"
+                className="block font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9] mb-gutter-xs"
               >
                 Official Subject
               </label>
@@ -159,10 +159,10 @@ export function AssignmentsView() {
                 id="a-subject"
                 value={subjectId}
                 onChange={(e) => setSubjectId(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-sm text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none"
+                className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
               >
                 {activeSubjectViews.map((v) => (
-                  <option key={v.subject.id} value={v.subject.id}>
+                  <option key={v.subject.id} value={v.subject.id} className="bg-[#193558] dark:bg-[#102038] text-white">
                     {v.subject.course_code} · {v.subject.name}
                   </option>
                 ))}
@@ -172,7 +172,7 @@ export function AssignmentsView() {
             <div className="md:col-span-2">
               <label
                 htmlFor="a-kind"
-                className="block font-label text-label-md text-on-surface-variant mb-gutter-xs"
+                className="block font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9] mb-gutter-xs"
               >
                 Type
               </label>
@@ -182,10 +182,10 @@ export function AssignmentsView() {
                 onChange={(e) =>
                   setKind(e.target.value === 'quiz' ? 'quiz' : 'assignment')
                 }
-                className="w-full rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-sm text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none"
+                className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
               >
-                <option value="assignment">Assignment</option>
-                <option value="quiz">Quiz</option>
+                <option value="assignment" className="bg-[#193558] dark:bg-[#102038] text-white">Assignment</option>
+                <option value="quiz" className="bg-[#193558] dark:bg-[#102038] text-white">Quiz</option>
               </select>
             </div>
 
@@ -193,7 +193,7 @@ export function AssignmentsView() {
               <div className="flex-1">
                 <label
                   htmlFor="a-due"
-                  className="block font-label text-label-md text-on-surface-variant mb-gutter-xs"
+                  className="block font-label text-label-md text-[#DCE5F2] dark:text-[#BAC8D9] mb-gutter-xs"
                 >
                   Due Date
                 </label>
@@ -203,13 +203,13 @@ export function AssignmentsView() {
                   required
                   value={due}
                   onChange={(e) => setDue(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-sm text-on-surface font-body text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none"
+                  className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
                 />
               </div>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-md transition-colors duration-150 shrink-0 whitespace-nowrap disabled:opacity-60"
+                className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap disabled:opacity-60"
               >
                 {saving ? 'Saving' : 'Save'}
               </button>
@@ -230,8 +230,8 @@ export function AssignmentsView() {
                 onClick={() => setActiveFilter(tab.key)}
                 className={`px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-150 tabular-nums whitespace-nowrap ${
                   active
-                    ? 'bg-[#153B35] dark:bg-[#55B89A] text-white dark:text-[#0C1714]'
-                    : 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low'
+                    ? 'bg-[#172D50] dark:bg-[#76A9E0] text-white dark:text-[#0B1426] font-semibold'
+                    : 'bg-[#24466F] border border-[#A9C6E5]/30 text-[#DCE5F2] hover:bg-[#365F8B] hover:text-white dark:bg-[#1A3152] dark:border-[#304563] dark:text-[#BAC8D9] dark:hover:bg-[#25466D]'
                 }`}
               >
                 {tab.label}
@@ -242,14 +242,14 @@ export function AssignmentsView() {
       </section>
 
       {/* Assignments List */}
-      <section className="glademic-card bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm divide-y divide-outline-variant">
+      <section className="glademic-card glademic-card-secondary border rounded-md shadow-sm divide-y divide-[#A9C6E5]/20 dark:divide-[#304563]">
         <CardAmbientBackdrop variant={4} />
         {filteredAssignments.length === 0 ? (
           <div className="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
-            <p className="font-headline text-headline-sm text-[#153B35] dark:text-[#F1F5F2]">
+            <p className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
               No assignments in this view
             </p>
-            <p className="font-body text-body-md text-on-surface-variant">
+            <p className="font-body text-body-md text-[#DCE5F2] dark:text-[#BAC8D9]">
               Add a new assignment or quiz above, or switch status filters to view other coursework.
             </p>
           </div>
@@ -257,15 +257,15 @@ export function AssignmentsView() {
           filteredAssignments.map((item) => {
             const isCompleted = item.status === 'Completed';
             const badgeCls = isCompleted
-              ? 'bg-success-container text-on-success-container'
+              ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
               : item.status === 'Overdue'
-              ? 'bg-error-container text-on-error-container'
-              : 'bg-warning-container text-on-warning-container';
+              ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
+              : 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40';
 
             return (
               <div
                 key={item.id}
-                className="p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-surface-container-low/50 transition-colors duration-150"
+                className="p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35 transition-colors duration-150"
               >
                 <div className="flex items-start gap-gutter-sm min-w-0">
                   <input
@@ -273,19 +273,19 @@ export function AssignmentsView() {
                     checked={isCompleted}
                     onChange={() => void toggleAssignmentStatus(item.id)}
                     aria-label={`Mark ${item.title} completed`}
-                    className="mt-1 rounded border-outline text-secondary focus:ring-secondary shrink-0"
+                    className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
                   />
                   <div className="min-w-0">
                     <p
                       className={`font-title text-title-md ${
                         isCompleted
-                          ? 'line-through text-on-surface-variant'
-                          : 'text-on-surface'
+                          ? 'line-through text-[#A9C6E5]/75 dark:text-[#8E9FB8]'
+                          : 'text-white dark:text-[#F2F5FA]'
                       }`}
                     >
                       {item.title}
                     </p>
-                    <p className="font-body text-body-sm text-on-surface-variant">
+                    <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
                       {item.kind === 'quiz' ? 'Quiz' : 'Assignment'} · {item.subject} · Due {item.due}
                     </p>
                   </div>
@@ -301,7 +301,7 @@ export function AssignmentsView() {
                     type="button"
                     onClick={() => void deleteAssignment(item.id)}
                     aria-label={`Delete ${item.title}`}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-150"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded border border-[#A9C6E5]/30 dark:border-[#304563] text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-[#C65353]/85 hover:text-white hover:border-[#FFB4B4]/40 transition-colors duration-150"
                   >
                     <MaterialIcon name="delete" className="text-title-md" />
                   </button>
