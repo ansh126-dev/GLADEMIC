@@ -53,6 +53,11 @@ export function DashboardShell({ children }: DashboardShellProps) {
     { key: 'overview', label: 'Dashboard', icon: 'dashboard' },
     { key: 'subjects', label: 'Academic Details', icon: 'menu_book' },
     {
+      key: 'attendance',
+      label: role === 'mentor' ? 'Attendance Management' : 'My Attendance',
+      icon: role === 'mentor' ? 'fact_check' : 'event_available',
+    },
+    {
       key: 'assignments',
       label: 'Assignments',
       icon: 'assignment',
@@ -72,6 +77,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
   const searchPlaceholder =
     route === 'subjects' || route === 'subject-detail'
       ? 'Filter by course code, subject, or faculty...'
+      : route === 'attendance'
+      ? role === 'mentor'
+        ? 'Search students, subjects, or attendance logs...'
+        : 'Search subjects or attendance dates...'
       : route === 'assignments'
       ? 'Search assignments or subjects...'
       : route === 'assistant'
@@ -103,7 +112,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
       {/* Left Sidebar */}
       <aside
         aria-label="Primary navigation"
-        className={`fixed inset-y-0 left-0 z-40 min-h-screen bg-[#172D50] dark:bg-[#101F38] border-r border-[#274470] dark:border-[#304563] text-white flex flex-col justify-between transform transition-transform duration-200 lg:static shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-40 min-h-screen bg-[#172D50] dark:bg-white border-r border-[#274470] dark:border-[#D7E2F0] text-white dark:text-[#172D50] flex flex-col justify-between transform transition-transform duration-200 lg:static shrink-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         } ${isCollapsed ? 'w-64 lg:w-16' : 'w-64'}`}
       >
@@ -115,14 +124,14 @@ export function DashboardShell({ children }: DashboardShellProps) {
               onClick={() => handleNavClick('overview')}
               className="flex items-center gap-gutter-sm min-w-0 text-left"
             >
-              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#7CA9DB]/35 flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#172D50] text-[#A9C6E5] dark:text-white border border-[#7CA9DB]/35 dark:border-[#172D50] flex items-center justify-center shrink-0 shadow-xs">
                 <MaterialIcon name="school" className="text-headline-sm" />
               </div>
               <div className={`min-w-0 ${isCollapsed ? 'lg:hidden' : ''}`}>
-                <p className="font-headline text-title-lg text-white truncate">
+                <p className="font-headline text-title-lg text-white dark:text-[#172D50] truncate">
                   GLADEMIC
                 </p>
-                <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9] truncate">
+                <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#475569] truncate">
                   GLA University
                 </p>
               </div>
@@ -131,7 +140,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-[#DCE5F2] hover:bg-[#365F8B]/40"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-[#DCE5F2] dark:text-[#475569] hover:bg-[#365F8B]/40 dark:hover:bg-[#EEF4FB]"
             >
               <MaterialIcon name="close" className="text-title-lg" />
             </button>
@@ -152,8 +161,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                   title={isCollapsed ? item.label : undefined}
                   className={`w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded font-label text-label-lg transition-colors duration-150 text-left ${
                     active
-                      ? 'bg-[#365F8B] text-white dark:bg-[#25466D] dark:text-[#F2F5FA] border border-[#7CA9DB]/45 dark:border-[#76A9E0]/35 shadow-xs'
-                      : 'text-white/90 dark:text-[#F2F5FA]/85 hover:bg-[#24466F]/75 dark:hover:bg-[#1A3152] hover:text-white border border-transparent'
+                      ? 'bg-[#365F8B] text-white dark:bg-[#172D50] dark:text-white border border-[#7CA9DB]/45 dark:border-[#172D50] shadow-xs'
+                      : 'text-white/90 dark:text-[#29364A] hover:bg-[#24466F]/75 dark:hover:bg-[#EEF4FB] hover:text-white dark:hover:text-[#172D50] border border-transparent'
                   }`}
                 >
                   <span className="flex items-center gap-gutter-sm min-w-0">
@@ -162,8 +171,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       filled={active}
                       className={`text-title-lg shrink-0 ${
                         active
-                          ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
-                          : 'text-[#7CA9DB] dark:text-[#76A9E0]/85'
+                          ? 'text-[#A9C6E5] dark:text-[#A9C6E5]'
+                          : 'text-[#7CA9DB] dark:text-[#365F8B]'
                       }`}
                     />
                     <span
@@ -179,8 +188,8 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       role="status"
                       className={`inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full font-label text-label-sm tabular-nums shrink-0 ${
                         active
-                          ? 'bg-[#7CA9DB] text-[#172D50] dark:bg-[#76A9E0] dark:text-[#0B1426] font-semibold'
-                          : 'bg-[#24466F] text-[#DCE5F2] border border-[#7CA9DB]/30 dark:bg-[#1A3152] dark:text-[#A6C8EF] dark:border-[#304563]'
+                          ? 'bg-[#7CA9DB] text-[#172D50] dark:bg-[#A9C6E5] dark:text-[#172D50] font-semibold'
+                          : 'bg-[#24466F] text-[#DCE5F2] border border-[#7CA9DB]/30 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE]'
                       } ${isCollapsed ? 'lg:hidden' : ''}`}
                     >
                       {item.badge}
@@ -193,21 +202,21 @@ export function DashboardShell({ children }: DashboardShellProps) {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-gutter-md border-t border-[#274470] dark:border-[#304563] flex flex-col gap-gutter-sm">
+        <div className="p-gutter-md border-t border-[#274470] dark:border-[#DCE6F2] flex flex-col gap-gutter-sm">
           <div
-            className={`bg-[#24466F]/90 dark:bg-[#1A3152] border border-[#365F8B]/70 dark:border-[#304563] rounded-md p-gutter-sm ${
+            className={`bg-[#24466F]/90 dark:bg-[#F3F7FC] border border-[#365F8B]/70 dark:border-[#D3E0F0] rounded-md p-gutter-sm ${
               isCollapsed ? 'lg:hidden' : ''
             }`}
           >
-            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0]">
+            <p className="font-label text-label-sm text-[#A9C6E5] dark:text-[#24466F]">
               {role === 'mentor' ? 'Monitoring Student' : 'Class Mentor'}
             </p>
-            <p className="font-title text-title-md text-white dark:text-[#F2F5FA] truncate">
+            <p className="font-title text-title-md text-white dark:text-[#172D50] truncate">
               {role === 'mentor'
                 ? activeStudent?.name || 'No Assigned Students'
                 : activeStudent?.mentorName || mentorProfile?.name || 'Class Mentor'}
             </p>
-            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#475569] truncate">
               {role === 'mentor'
                 ? activeStudent?.rollNo || 'Awaiting student assignment'
                 : `Section · ${activeStudent?.section || 'B.Tech Sem I'}`}
@@ -218,11 +227,11 @@ export function DashboardShell({ children }: DashboardShellProps) {
             type="button"
             onClick={() => setIsCollapsed((prev) => !prev)}
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden lg:flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-[#24466F]/70 dark:hover:bg-[#1A3152] hover:text-white font-label text-label-md transition-colors duration-150"
+            className="hidden lg:flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-[#DCE5F2] dark:text-[#475569] hover:bg-[#24466F]/70 dark:hover:bg-[#EEF4FB] hover:text-white dark:hover:text-[#172D50] font-label text-label-md transition-colors duration-150"
           >
             <MaterialIcon
               name={isCollapsed ? 'left_panel_open' : 'left_panel_close'}
-              className="text-title-lg shrink-0 text-[#7CA9DB] dark:text-[#76A9E0]"
+              className="text-title-lg shrink-0 text-[#7CA9DB] dark:text-[#365F8B]"
             />
             <span className={`whitespace-nowrap ${isCollapsed ? 'lg:hidden' : ''}`}>
               Collapse sidebar
@@ -314,7 +323,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
                     <button
                       type="button"
                       onClick={markAllNotificationsRead}
-                      className="font-label text-label-sm text-[#A9C6E5] dark:text-[#76A9E0] hover:text-white dark:hover:text-[#A6C8EF]"
+                      className="font-label text-label-sm text-[#A9C6E5] dark:text-[#24466F] hover:text-white dark:hover:text-[#172D50]"
                     >
                       Mark all read
                     </button>
@@ -326,21 +335,21 @@ export function DashboardShell({ children }: DashboardShellProps) {
                         type="button"
                         onClick={() => {
                           setNotifOpen(false);
-                          setRoute(n.type === 'error' ? 'subjects' : 'assignments');
+                          setRoute(n.type === 'error' ? 'attendance' : 'assignments');
                         }}
-                        className={`text-left p-gutter-sm rounded glademic-card-nested transition-colors duration-150 ${
+                        className={`text-left p-gutter-sm rounded glademic-card-nested border transition-colors duration-150 ${
                           n.read ? 'opacity-75' : ''
-                        } hover:border-[#7CA9DB] dark:hover:border-[#76A9E0]`}
+                        } hover:border-[#7CA9DB] dark:hover:border-[#24466F]`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-title text-label-lg text-white dark:text-[#F2F5FA]">
+                          <span className="font-title text-label-lg text-white dark:text-[#172D50]">
                             {n.title}
                           </span>
-                          <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#BAC8D9] shrink-0">
+                          <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#475569] shrink-0">
                             {n.time}
                           </span>
                         </div>
-                        <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] mt-0.5">
+                        <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#475569] mt-0.5">
                           {n.detail}
                         </p>
                       </button>
@@ -374,10 +383,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-60 glademic-card glademic-card-primary rounded-md shadow-xl p-gutter-sm z-30 flex flex-col gap-gutter-xs">
+                <div className="absolute right-0 mt-2 w-60 glademic-card glademic-card-primary border rounded-md shadow-xl p-gutter-sm z-30 flex flex-col gap-gutter-xs">
                   <div className="px-gutter-sm py-gutter-xs border-b border-[#A9C6E5]/25 dark:border-[#304563]">
-                    <p className="font-title text-title-md text-white dark:text-[#F2F5FA]">{displayName}</p>
-                    <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] truncate">
+                    <p className="font-title text-title-md text-white dark:text-[#172D50]">{displayName}</p>
+                    <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#475569] truncate">
                       {role === 'mentor'
                         ? mentorProfile?.email || ''
                         : activeStudent?.email || ''}
@@ -389,9 +398,9 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       setProfileMenuOpen(false);
                       setRoute(profileRoute);
                     }}
-                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-white dark:text-[#F2F5FA] hover:bg-[#365F8B] dark:hover:bg-[#25466D] font-label text-label-md text-left transition-colors"
+                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-white dark:text-[#172D50] hover:bg-[#365F8B] dark:hover:bg-[#EEF4FB] font-label text-label-md text-left transition-colors"
                   >
-                    <MaterialIcon name="person" className="text-title-md text-[#A9C6E5] dark:text-[#76A9E0]" />
+                    <MaterialIcon name="person" className="text-title-md text-[#A9C6E5] dark:text-[#24466F]" />
                     <span>My Profile</span>
                   </button>
                   <button
@@ -400,7 +409,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
                       setProfileMenuOpen(false);
                       logout();
                     }}
-                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-[#FFB4B4] hover:bg-[#C65353]/25 font-label text-label-md text-left transition-colors"
+                    className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-[#FFB4B4] dark:text-[#B91C1C] hover:bg-[#C65353]/25 dark:hover:bg-[#FEE2E2] font-label text-label-md text-left transition-colors"
                   >
                     <MaterialIcon name="logout" className="text-title-md" />
                     <span>Switch Role / Sign Out</span>

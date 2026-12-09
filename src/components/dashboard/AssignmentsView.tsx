@@ -162,7 +162,7 @@ export function AssignmentsView() {
                 className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
               >
                 {activeSubjectViews.map((v) => (
-                  <option key={v.subject.id} value={v.subject.id} className="bg-[#193558] dark:bg-[#102038] text-white">
+                  <option key={v.subject.id} value={v.subject.id} className="bg-[#193558] dark:bg-white text-white dark:text-[#172D50]">
                     {v.subject.course_code} · {v.subject.name}
                   </option>
                 ))}
@@ -184,8 +184,8 @@ export function AssignmentsView() {
                 }
                 className="w-full rounded border glademic-card-input px-gutter-sm py-gutter-sm font-body text-body-md"
               >
-                <option value="assignment" className="bg-[#193558] dark:bg-[#102038] text-white">Assignment</option>
-                <option value="quiz" className="bg-[#193558] dark:bg-[#102038] text-white">Quiz</option>
+                <option value="assignment" className="bg-[#193558] dark:bg-white text-white dark:text-[#172D50]">Assignment</option>
+                <option value="quiz" className="bg-[#193558] dark:bg-white text-white dark:text-[#172D50]">Quiz</option>
               </select>
             </div>
 
@@ -209,7 +209,7 @@ export function AssignmentsView() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap disabled:opacity-60"
+                className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-md font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap disabled:opacity-60"
               >
                 {saving ? 'Saving' : 'Save'}
               </button>
@@ -257,15 +257,15 @@ export function AssignmentsView() {
           filteredAssignments.map((item) => {
             const isCompleted = item.status === 'Completed';
             const badgeCls = isCompleted
-              ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+              ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#E6F0FA] dark:text-[#172D50] dark:border-[#7CA9DB]/50'
               : item.status === 'Overdue'
               ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
-              : 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40';
+              : 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40 dark:bg-[#FEF3C7] dark:text-[#92400E] dark:border-[#F59E0B]/40';
 
             return (
               <div
                 key={item.id}
-                className="p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35 transition-colors duration-150"
+                className="p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-[#172D50]/25 dark:hover:bg-[#F1F6FC] transition-colors duration-150"
               >
                 <div className="flex items-start gap-gutter-sm min-w-0">
                   <input
@@ -273,7 +273,7 @@ export function AssignmentsView() {
                     checked={isCompleted}
                     onChange={() => void toggleAssignmentStatus(item.id)}
                     aria-label={`Mark ${item.title} completed`}
-                    className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
+                    className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#172D50] shrink-0"
                   />
                   <div className="min-w-0">
                     <p
@@ -301,7 +301,7 @@ export function AssignmentsView() {
                     type="button"
                     onClick={() => void deleteAssignment(item.id)}
                     aria-label={`Delete ${item.title}`}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded border border-[#A9C6E5]/30 dark:border-[#304563] text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-[#C65353]/85 hover:text-white hover:border-[#FFB4B4]/40 transition-colors duration-150"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded border border-[#A9C6E5]/30 dark:border-[#CBD8E8] text-[#DCE5F2] dark:text-[#475569] hover:bg-[#C65353]/85 hover:text-white dark:hover:bg-[#C65353] dark:hover:text-white hover:border-[#FFB4B4]/40 transition-colors duration-150"
                   >
                     <MaterialIcon name="delete" className="text-title-md" />
                   </button>

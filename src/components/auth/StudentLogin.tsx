@@ -473,7 +473,7 @@ export function StudentLogin() {
                 {/* Header */}
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#172D50]/80 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#76A9E0] border border-[#7CA9DB]/35 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#172D50]/80 dark:bg-[#EEF4FB] text-[#A9C6E5] dark:text-[#172D50] border border-[#7CA9DB]/35 dark:border-[#C5D8EE] flex items-center justify-center shrink-0">
                       <GraduationCap className="w-6 h-6" aria-hidden="true" />
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#DCE5F2] dark:text-[#BAC8D9]">
@@ -501,8 +501,8 @@ export function StudentLogin() {
                     onClick={() => switchMode('login')}
                     className={`py-2 rounded-lg font-label text-xs font-semibold transition-colors ${
                       mode === 'login'
-                        ? 'bg-[#365F8B] dark:bg-[#25466D] text-white shadow-xs'
-                        : 'text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
+                        ? 'bg-[#365F8B] dark:bg-[#172D50] text-white dark:text-white shadow-xs'
+                        : 'text-[#DCE5F2] dark:text-[#475569] hover:text-white dark:hover:text-[#172D50]'
                     }`}
                   >
                     Sign In
@@ -512,8 +512,8 @@ export function StudentLogin() {
                     onClick={() => switchMode('register')}
                     className={`py-2 rounded-lg font-label text-xs font-semibold transition-colors ${
                       mode === 'register'
-                        ? 'bg-[#365F8B] dark:bg-[#25466D] text-white shadow-xs'
-                        : 'text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
+                        ? 'bg-[#365F8B] dark:bg-[#172D50] text-white dark:text-white shadow-xs'
+                        : 'text-[#DCE5F2] dark:text-[#475569] hover:text-white dark:hover:text-[#172D50]'
                     }`}
                   >
                     Create Account
@@ -525,7 +525,7 @@ export function StudentLogin() {
                   {bannerError && (
                     <div
                       role="alert"
-                      className="p-3 rounded-xl bg-[#5C1F26]/90 border border-[#FCA5A5]/45 text-[#FFDADA] flex items-start gap-2.5"
+                      className="p-3 rounded-xl bg-[#5C1F26]/90 border border-[#FCA5A5]/45 text-[#FFDADA] dark:bg-[#FEE2E2] dark:border-[#FCA5A5] dark:text-[#991B1B] flex items-start gap-2.5"
                     >
                       <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                       <p className="font-body text-body-sm">{bannerError}</p>
@@ -535,7 +535,7 @@ export function StudentLogin() {
                   {resetSuccessMsg && (
                     <div
                       role="status"
-                      className="p-3 rounded-xl bg-[#172D50]/85 border border-[#7CA9DB]/45 text-[#DCE5F2] flex items-start gap-2.5"
+                      className="p-3 rounded-xl bg-[#172D50]/85 border border-[#7CA9DB]/45 text-[#DCE5F2] dark:bg-[#EEF4FB] dark:border-[#7CA9DB]/50 dark:text-[#172D50] flex items-start gap-2.5"
                     >
                       <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#A9C6E5]" aria-hidden="true" />
                       <p className="font-body text-body-sm">{resetSuccessMsg}</p>
@@ -703,7 +703,7 @@ export function StudentLogin() {
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#A9C6E5] dark:text-[#BAC8D9] hover:text-white hover:bg-[#365F8B]/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB]"
+                        className="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#A9C6E5] dark:text-[#475569] hover:text-white dark:hover:text-[#172D50] hover:bg-[#365F8B]/60 dark:hover:bg-[#EEF4FB] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CA9DB]"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -729,13 +729,13 @@ export function StudentLogin() {
                           onChange={(e) => setRememberMe(e.target.checked)}
                           className="peer sr-only"
                         />
-                        <span className="w-4 h-4 rounded border border-[#A9C6E5]/55 bg-[#172D50] dark:bg-[#0B1426] peer-checked:bg-[#7CA9DB] dark:peer-checked:bg-[#76A9E0] peer-checked:border-[#7CA9DB] dark:peer-checked:border-[#76A9E0] peer-focus-visible:ring-2 peer-focus-visible:ring-[#7CA9DB]/45 flex items-center justify-center transition-colors duration-150">
+                        <span className="w-4 h-4 rounded border border-[#A9C6E5]/55 dark:border-[#94A3B8] bg-[#172D50] dark:bg-white peer-checked:bg-[#7CA9DB] dark:peer-checked:bg-[#172D50] peer-checked:border-[#7CA9DB] dark:peer-checked:border-[#172D50] peer-focus-visible:ring-2 peer-focus-visible:ring-[#7CA9DB]/45 flex items-center justify-center transition-colors duration-150">
                           {rememberMe && (
-                            <Check className="w-3 h-3 text-[#172D50] dark:text-[#0B1426] stroke-[3]" aria-hidden="true" />
+                            <Check className="w-3 h-3 text-[#172D50] dark:text-white stroke-[3]" aria-hidden="true" />
                           )}
                         </span>
                       </span>
-                      <span className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] group-hover:text-white transition-colors">
+                      <span className="font-body text-body-sm text-[#DCE5F2] dark:text-[#475569] group-hover:text-white dark:group-hover:text-[#172D50] transition-colors">
                         Remember Me
                       </span>
                     </label>
@@ -749,7 +749,7 @@ export function StudentLogin() {
                             setResetEmail(identifier);
                           }
                         }}
-                        className="font-label text-label-md font-medium text-[#A9C6E5] dark:text-[#76A9E0] hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
+                        className="font-label text-label-md font-medium text-[#A9C6E5] dark:text-[#24466F] hover:text-white dark:hover:text-[#172D50] transition-colors duration-150 focus-visible:outline-none focus-visible:underline"
                       >
                         Forgot Password?
                       </button>
@@ -774,7 +774,7 @@ export function StudentLogin() {
                           type="button"
                           onClick={handlePasswordReset}
                           disabled={isSendingReset}
-                          className="px-3 py-1.5 rounded-lg bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] text-xs font-semibold disabled:opacity-60 whitespace-nowrap"
+                          className="px-3 py-1.5 rounded-lg bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white text-xs font-semibold disabled:opacity-60 whitespace-nowrap"
                         >
                           {isSendingReset ? 'Sending...' : 'Send Reset Link'}
                         </button>
@@ -786,7 +786,7 @@ export function StudentLogin() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold shadow-sm hover:shadow transition-all duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C6E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#24466F] dark:focus-visible:ring-offset-[#1A3152] whitespace-nowrap"
+                    className="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-lg font-semibold shadow-sm hover:shadow transition-all duration-200 disabled:opacity-75 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C6E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#24466F] dark:focus-visible:ring-offset-white whitespace-nowrap"
                   >
                     {isSubmitting ? (
                       <>

@@ -166,7 +166,7 @@ export function AIAssistantView() {
           <CardAmbientBackdrop variant={4} />
           <header className="flex items-center justify-between border-b border-[#A9C6E5]/25 dark:border-[#304563] pb-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#76A9E0] text-[#A9C6E5] dark:text-[#0B1426] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#172D50] text-[#A9C6E5] dark:text-white flex items-center justify-center shrink-0">
                 <MaterialIcon name="auto_awesome" className="text-title-lg" />
               </div>
               <div>
@@ -187,9 +187,9 @@ export function AIAssistantView() {
                 key={msg.id}
                 className={`p-gutter-md rounded-md border ${
                   msg.isError
-                    ? 'bg-[#C65353]/25 border-[#FFB4B4]/40 text-white'
+                    ? 'bg-[#C65353]/25 border-[#FFB4B4]/40 text-white dark:bg-[#FEF2F2] dark:border-[#FCA5A5]'
                     : msg.sender === 'user'
-                    ? 'bg-[#365F8B] dark:bg-[#25466D] border-[#A9C6E5]/35 dark:border-[#395980] ml-8'
+                    ? 'bg-[#365F8B] dark:bg-[#172D50] border-[#A9C6E5]/35 dark:border-[#172D50] dark:text-white ml-8'
                     : 'glademic-card-nested'
                 }`}
               >
@@ -197,6 +197,8 @@ export function AIAssistantView() {
                   className={`font-label text-label-sm mb-gutter-xs ${
                     msg.isError
                       ? 'text-[#FFB4B4] dark:text-[#FCA5A5]'
+                      : msg.sender === 'user'
+                      ? 'text-[#A9C6E5] dark:text-[#A9C6E5]'
                       : 'text-[#A9C6E5] dark:text-[#76A9E0]'
                   }`}
                 >
@@ -229,7 +231,7 @@ export function AIAssistantView() {
                 type="button"
                 disabled={isLoading}
                 onClick={() => sendQuestion(prompt)}
-                className="px-gutter-sm py-gutter-xs rounded-full glademic-card-nested border text-[#DCE5F2] hover:bg-[#7CA9DB] hover:text-[#172D50] dark:text-[#A6C8EF] dark:hover:bg-[#76A9E0] dark:hover:text-[#0B1426] font-label text-label-sm transition-colors duration-150 disabled:opacity-50 whitespace-nowrap"
+                className="px-gutter-sm py-gutter-xs rounded-full glademic-card-nested border text-[#DCE5F2] hover:bg-[#7CA9DB] hover:text-[#172D50] dark:text-[#172D50] dark:hover:bg-[#172D50] dark:hover:text-white font-label text-label-sm transition-colors duration-150 disabled:opacity-50 whitespace-nowrap"
               >
                 {prompt}
               </button>
@@ -254,7 +256,7 @@ export function AIAssistantView() {
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150 shrink-0 disabled:opacity-50"
+              className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-md font-semibold transition-colors duration-150 shrink-0 disabled:opacity-50"
             >
               {isLoading ? 'Sending...' : 'Send'}
             </button>
@@ -269,7 +271,7 @@ export function AIAssistantView() {
               Low Attendance Alerts
             </h2>
             {lowAttendanceSubjects.length === 0 ? (
-              <div className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:text-[#A6C8EF] font-body text-body-sm">
+              <div className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:bg-[#EEF4FB] dark:border-[#7CA9DB]/50 dark:text-[#172D50] font-body text-body-sm">
                 All 8 official subjects are at or above the {attendanceTarget}% target.
               </div>
             ) : (
@@ -280,7 +282,7 @@ export function AIAssistantView() {
                   return (
                     <li
                       key={sub.id}
-                      className="p-gutter-sm rounded bg-[#C65353]/25 border border-[#FFB4B4]/40 flex items-center justify-between gap-gutter-sm"
+                      className="p-gutter-sm rounded bg-[#C65353]/25 border border-[#FFB4B4]/40 dark:bg-[#FEF2F2] dark:border-[#FCA5A5] flex items-center justify-between gap-gutter-sm"
                     >
                       <span className="font-title text-title-md text-white dark:text-[#F2F5FA]">
                         {sub.name}

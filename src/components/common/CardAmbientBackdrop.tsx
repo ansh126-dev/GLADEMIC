@@ -6,13 +6,13 @@ interface CardAmbientBackdropProps {
 }
 
 export function CardAmbientBackdrop({ variant = 0 }: CardAmbientBackdropProps) {
-  // Subtle translucent blue, soft steel blue, muted icy blue, and subtle navy glow shapes
-  const orbPrimaryClass = 'bg-[#7CA9DB]/18 dark:bg-[#76A9E0]/18';
-  const orbSecondaryClass = 'bg-[#A9C6E5]/14 dark:bg-[#A6C8EF]/12';
+  // Subtle translucent blue, soft steel blue, and muted navy glow shapes
+  const orbPrimaryClass = 'bg-[#7CA9DB]/18 dark:bg-[#7CA9DB]/20';
+  const orbSecondaryClass = 'bg-[#A9C6E5]/14 dark:bg-[#365F8B]/[0.09]';
   const facetClass =
-    'border-[#A9C6E5]/20 dark:border-[#76A9E0]/20 bg-[#7CA9DB]/[0.08] dark:bg-[#76A9E0]/[0.07]';
-  const ringClass = 'border-[#A9C6E5]/22 dark:border-[#A6C8EF]/18';
-  const dotClass = 'bg-[#A9C6E5]/40 dark:bg-[#A6C8EF]/38';
+    'border-[#A9C6E5]/20 dark:border-[#365F8B]/20 bg-[#7CA9DB]/[0.08] dark:bg-[#7CA9DB]/[0.09]';
+  const ringClass = 'border-[#A9C6E5]/22 dark:border-[#365F8B]/20';
+  const dotClass = 'bg-[#A9C6E5]/40 dark:bg-[#365F8B]/30';
 
   if (variant === 1) {
     return (

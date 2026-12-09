@@ -10,6 +10,7 @@ import { DashboardShell } from './components/layout/DashboardShell';
 import { OverviewView } from './components/dashboard/OverviewView';
 import { SubjectsView } from './components/dashboard/SubjectsView';
 import { SubjectDetailView } from './components/dashboard/SubjectDetailView';
+import { AttendanceView } from './components/dashboard/AttendanceView';
 import { AssignmentsView } from './components/dashboard/AssignmentsView';
 import { ProgressView } from './components/dashboard/ProgressView';
 import { AIAssistantView } from './components/dashboard/AIAssistantView';
@@ -51,6 +52,7 @@ function GlademicRouter() {
       {route === 'overview' && <OverviewView />}
       {route === 'subjects' && <SubjectsView />}
       {route === 'subject-detail' && <SubjectDetailView />}
+      {route === 'attendance' && <AttendanceView />}
       {route === 'assignments' && <AssignmentsView />}
       {route === 'progress' && <ProgressView />}
       {route === 'assistant' && <AIAssistantView />}

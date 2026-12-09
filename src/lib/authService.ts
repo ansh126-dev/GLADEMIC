@@ -39,6 +39,7 @@ import type {
 } from '../types/academic';
 import {
   computeSubjectViews,
+  ensureAssignedStudentsSubjectsForMentor,
   ensureStudentSubjectsEnrolled,
   fetchAcademicRecordsForMentor,
   fetchAcademicRecordsForStudent,
@@ -301,6 +302,8 @@ export async function fetchAuthenticatedUserProfile(
     } catch (err) {
       handleFirestoreError(err, OperationType.LIST, 'students');
     }
+
+    await ensureAssignedStudentsSubjectsForMentor(user.uid, assignedStudents);
 
     const records = await fetchAcademicRecordsForMentor(user.uid);
     const hydratedStudents = assignedStudents.map((stu) => {

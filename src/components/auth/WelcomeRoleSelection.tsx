@@ -152,7 +152,7 @@ export function WelcomeRoleSelection() {
               <CardAmbientBackdrop variant={0} />
               <div className="flex items-start justify-between gap-gutter-md">
                 <div className="flex items-start gap-gutter-md">
-                  <div className="w-12 h-12 rounded-md bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#76A9E0] border border-[#7CA9DB]/35 flex items-center justify-center shrink-0 group-hover:bg-[#7CA9DB] group-hover:text-[#172D50] transition-colors duration-150">
+                  <div className="w-12 h-12 rounded-md bg-[#172D50]/75 dark:bg-[#EEF4FB] text-[#A9C6E5] dark:text-[#172D50] border border-[#7CA9DB]/35 dark:border-[#C5D8EE] flex items-center justify-center shrink-0 group-hover:bg-[#7CA9DB] group-hover:text-[#172D50] dark:group-hover:bg-[#172D50] dark:group-hover:text-white transition-colors duration-150">
                     <MaterialIcon name="school" className="text-headline-md" />
                   </div>
                   <div className="flex flex-col gap-gutter-xs">
@@ -176,7 +176,7 @@ export function WelcomeRoleSelection() {
                     e.stopPropagation();
                     setRoute('student-login');
                   }}
-                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-lg font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap"
                 >
                   <span>Continue as Student</span>
                   <MaterialIcon name="arrow_forward" className="text-title-md" />
@@ -201,7 +201,7 @@ export function WelcomeRoleSelection() {
               <CardAmbientBackdrop variant={2} />
               <div className="flex items-start justify-between gap-gutter-md">
                 <div className="flex items-start gap-gutter-md">
-                  <div className="w-12 h-12 rounded-md bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#A9C6E5]/35 flex items-center justify-center shrink-0 group-hover:bg-[#A9C6E5] group-hover:text-[#172D50] transition-colors duration-150">
+                  <div className="w-12 h-12 rounded-md bg-[#172D50]/75 dark:bg-[#EEF4FB] text-[#A9C6E5] dark:text-[#172D50] border border-[#A9C6E5]/35 dark:border-[#C5D8EE] flex items-center justify-center shrink-0 group-hover:bg-[#A9C6E5] group-hover:text-[#172D50] dark:group-hover:bg-[#172D50] dark:group-hover:text-white transition-colors duration-150">
                     <MaterialIcon name="how_to_reg" className="text-headline-md" />
                   </div>
                   <div className="flex flex-col gap-gutter-xs">
@@ -225,7 +225,7 @@ export function WelcomeRoleSelection() {
                     e.stopPropagation();
                     setRoute('mentor-login');
                   }}
-                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#A6C8EF] dark:hover:bg-[#76A9E0] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-lg font-semibold transition-colors duration-150 shrink-0 whitespace-nowrap"
                 >
                   <span>Continue as Mentor</span>
                   <MaterialIcon name="arrow_forward" className="text-title-md" />
@@ -235,9 +235,9 @@ export function WelcomeRoleSelection() {
           </div>
 
           {/* Security & Role-Based Auth Notice */}
-          <div className="flex items-center gap-gutter-sm p-gutter-sm rounded glademic-card-midnight text-white">
-            <MaterialIcon name="verified_user" className="text-title-lg text-[#7CA9DB] dark:text-[#76A9E0] shrink-0" />
-            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9] text-pretty">
+          <div className="flex items-center gap-gutter-sm p-gutter-sm rounded border glademic-card glademic-card-midnight text-white">
+            <MaterialIcon name="verified_user" className="text-title-lg text-[#7CA9DB] dark:text-[#24466F] shrink-0" />
+            <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#475569] text-pretty">
               Role-based authentication powered by Firebase Authentication and Cloud Firestore.
             </p>
           </div>

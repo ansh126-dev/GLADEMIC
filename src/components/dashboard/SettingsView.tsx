@@ -106,14 +106,14 @@ export function SettingsView() {
                   Reset Academic Progress
                 </h3>
                 <p className="font-body text-body-sm text-[#DCE5F2] dark:text-[#BAC8D9]">
-                  Clears logged attendance, marks, assignments, and weekly study hours in your Firestore profile.
+                  Clears logged marks, assignments, and weekly study hours in your Firestore profile (teacher-controlled attendance records remain preserved).
                 </p>
               </div>
               <button
                 type="button"
                 disabled={resetting}
                 onClick={handleReset}
-                className="px-gutter-md py-gutter-sm rounded glademic-card-nested border text-white dark:text-[#F2F5FA] font-label text-label-md hover:bg-[#365F8B] dark:hover:bg-[#25466D] transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
+                className="px-gutter-md py-gutter-sm rounded glademic-card-nested border text-white dark:text-[#172D50] font-label text-label-md hover:bg-[#365F8B] dark:hover:bg-[#E2ECF7] transition-colors duration-150 whitespace-nowrap disabled:opacity-60"
               >
                 {resetting ? 'Resetting...' : 'Reset Academic Data'}
               </button>
@@ -123,7 +123,7 @@ export function SettingsView() {
           {resetConfirmed && (
             <div
               role="status"
-              className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:text-[#A6C8EF] font-body text-body-sm"
+              className="p-gutter-sm rounded bg-[#7CA9DB]/20 border border-[#A9C6E5]/40 text-white dark:bg-[#EEF4FB] dark:border-[#7CA9DB]/50 dark:text-[#172D50] font-body text-body-sm"
             >
               Academic progress counters have been reset in Firestore.
             </div>
@@ -163,7 +163,7 @@ export function SettingsView() {
           <button
             type="button"
             onClick={() => void logout()}
-            className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-lg font-semibold transition-colors duration-150"
+            className="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-lg font-semibold transition-colors duration-150"
           >
             <MaterialIcon name="logout" className="text-title-md" />
             <span>Switch Role / Sign Out</span>

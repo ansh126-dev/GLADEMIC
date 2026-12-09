@@ -56,7 +56,7 @@ export function StudySessionModal() {
             type="button"
             onClick={closeStudySession}
             aria-label="Close study timer"
-            className="w-8 h-8 rounded inline-flex items-center justify-center text-[#DCE5F2] dark:text-[#BAC8D9] hover:bg-white/10 hover:text-white"
+            className="w-8 h-8 rounded inline-flex items-center justify-center text-[#DCE5F2] dark:text-[#475569] hover:bg-white/10 hover:text-white dark:hover:bg-[#EEF4FB] dark:hover:text-[#172D50]"
           >
             <MaterialIcon name="close" className="text-title-lg" />
           </button>
@@ -91,8 +91,8 @@ export function StudySessionModal() {
               onClick={() => setStudyDuration(preset)}
               className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 ${
                 studySession.durationMinutes === preset
-                  ? 'bg-[#7CA9DB] text-[#172D50] font-semibold dark:bg-[#76A9E0] dark:text-[#0B1426]'
-                  : 'glademic-card-nested border text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-white'
+                  ? 'bg-[#7CA9DB] text-[#172D50] font-semibold dark:bg-[#172D50] dark:text-white'
+                  : 'glademic-card-nested border text-[#DCE5F2] dark:text-[#475569] hover:text-white dark:hover:text-[#172D50]'
               }`}
             >
               {preset} min
@@ -112,7 +112,7 @@ export function StudySessionModal() {
         {loggedToast && (
           <div
             role="status"
-            className="p-gutter-sm rounded bg-[#365F8B] dark:bg-[#25466D] border border-[#A9C6E5]/35 text-white dark:text-[#F2F5FA] font-label text-label-md text-center"
+            className="p-gutter-sm rounded bg-[#365F8B] dark:bg-[#EEF4FB] border border-[#A9C6E5]/35 dark:border-[#7CA9DB]/50 text-white dark:text-[#172D50] font-label text-label-md text-center"
           >
             Added study time to Today&apos;s activity bar!
           </div>
@@ -123,7 +123,7 @@ export function StudySessionModal() {
             <button
               type="button"
               onClick={toggleStudySessionRunning}
-              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#365F8B] dark:bg-[#25466D] dark:hover:bg-[#345C8A] text-white dark:text-[#F2F5FA] border border-[#A9C6E5]/25 dark:border-[#4B6B94] font-label text-label-md transition-colors duration-150"
+              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#172D50] hover:bg-[#365F8B] dark:bg-[#EEF4FB] dark:hover:bg-[#E2ECF7] text-white dark:text-[#172D50] border border-[#A9C6E5]/25 dark:border-[#C5D6EA] font-label text-label-md transition-colors duration-150"
             >
               <MaterialIcon
                 name={studySession.isRunning ? 'pause' : 'play_arrow'}
@@ -134,7 +134,7 @@ export function StudySessionModal() {
             <button
               type="button"
               onClick={resetStudySession}
-              className="px-gutter-sm py-gutter-sm rounded border border-[#A9C6E5]/35 dark:border-[#4B6B94] text-[#DCE5F2] dark:text-[#BAC8D9] font-label text-label-md hover:bg-white/10 hover:text-white transition-colors duration-150"
+              className="px-gutter-sm py-gutter-sm rounded border border-[#A9C6E5]/35 dark:border-[#C5D6EA] text-[#DCE5F2] dark:text-[#475569] font-label text-label-md hover:bg-white/10 hover:text-white dark:hover:bg-[#EEF4FB] dark:hover:text-[#172D50] transition-colors duration-150"
             >
               Reset
             </button>
@@ -143,7 +143,7 @@ export function StudySessionModal() {
           <button
             type="button"
             onClick={handleLogAndClose}
-            className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] text-[#172D50] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
+            className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] text-[#172D50] dark:bg-[#172D50] dark:hover:bg-[#24466F] dark:text-white font-label text-label-md font-semibold transition-colors duration-150"
           >
             Log {elapsedMinutes}m &amp; Finish
           </button>

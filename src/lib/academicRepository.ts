@@ -20,7 +20,9 @@ import type {
   AssignmentEntity,
   AssignmentItem,
   AssignmentStatus,
+  AttendanceEditEntry,
   AttendanceEntity,
+  AttendanceStatus,
   FacultyRecord,
   MarkEntity,
   SubjectComputedView,
@@ -36,6 +38,54 @@ function sanitizeIdPart(raw: string): string {
 
 export function buildSubjectDocumentId(ownerUid: string, codeSlug: string): string {
   return `${sanitizeIdPart(ownerUid)}_${sanitizeIdPart(codeSlug)}`.slice(0, 128);
+}
+
+export function buildAttendanceDocumentId(
+  studentId: string,
+  courseCodeOrSlug: string,
+  date: string,
+  session: string
+): string {
+  const sPart = sanitizeIdPart(studentId).slice(0, 36);
+  const cPart = sanitizeIdPart(courseCodeOrSlug).slice(0, 20);
+  const dPart = sanitizeIdPart(date).slice(0, 16);
+  const slotPart = sanitizeIdPart(session || 'Session_1').slice(0, 24);
+  return `att_${sPart}_${cPart}_${dPart}_${slotPart}`.slice(0, 128);
+}
+
+function timestampToIso(val: unknown): string {
+  if (typeof val === 'string') return val;
+  if (
+    typeof val === 'object' &&
+    val !== null &&
+    'toDate' in val &&
+    typeof (val as { toDate: () => Date }).toDate === 'function'
+  ) {
+    try {
+      return (val as { toDate: () => Date }).toDate().toISOString();
+    } catch {
+      return '';
+    }
+  }
+  return '';
+}
+
+function normalizeEditHistory(raw: unknown): AttendanceEditEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
+    .map((item) => {
+      const prev: AttendanceStatus = item.previousStatus === 'Present' ? 'Present' : 'Absent';
+      const next: AttendanceStatus = item.newStatus === 'Present' ? 'Present' : 'Absent';
+      return {
+        previousStatus: prev,
+        newStatus: next,
+        editedBy: typeof item.editedBy === 'string' ? item.editedBy : '',
+        editedByName: typeof item.editedByName === 'string' ? item.editedByName : 'Class Mentor',
+        editedAtIso: timestampToIso(item.editedAtIso ?? item.editedAt),
+        reason: typeof item.reason === 'string' ? item.reason : '',
+      };
+    });
 }
 
 function normalizeSubjectDoc(id: string, raw: Record<string, unknown>): SubjectEntity {
@@ -72,16 +122,74 @@ function normalizeSubjectDoc(id: string, raw: Record<string, unknown>): SubjectE
   };
 }
 
-function normalizeAttendanceDoc(id: string, raw: Record<string, unknown>): AttendanceEntity {
+export function normalizeAttendanceDoc(
+  id: string,
+  raw: Record<string, unknown>
+): AttendanceEntity {
+  const subjectId =
+    typeof raw.subjectId === 'string' && raw.subjectId
+      ? raw.subjectId
+      : typeof raw.subject_id === 'string'
+      ? raw.subject_id
+      : '';
+  const studentId =
+    typeof raw.studentId === 'string' && raw.studentId
+      ? raw.studentId
+      : typeof raw.owner_id === 'string'
+      ? raw.owner_id
+      : '';
+  const status: AttendanceStatus =
+    raw.status === 'Present' || raw.status === 'Absent'
+      ? raw.status
+      : Boolean(raw.present)
+      ? 'Present'
+      : 'Absent';
+  const present = status === 'Present';
+
+  let courseCode = typeof raw.courseCode === 'string' ? raw.courseCode : '';
+  if (!courseCode && subjectId) {
+    const matched = OFFICIAL_COURSE_CATALOG.find(
+      (c) =>
+        subjectId.endsWith(`_${c.codeSlug}`) ||
+        subjectId.includes(c.codeSlug)
+    );
+    if (matched) courseCode = matched.courseCode;
+  }
+
   return {
     id,
-    subject_id: typeof raw.subject_id === 'string' ? raw.subject_id : '',
-    owner_id: typeof raw.owner_id === 'string' ? raw.owner_id : '',
+    studentId,
+    subjectId,
+    subject_id: subjectId,
+    owner_id: studentId,
+    courseCode,
     assigned_mentor_id:
       typeof raw.assigned_mentor_id === 'string' ? raw.assigned_mentor_id : '',
     date: typeof raw.date === 'string' ? raw.date : '',
-    present: Boolean(raw.present),
+    session:
+      typeof raw.session === 'string' && raw.session.trim()
+        ? raw.session.trim()
+        : 'Session 1',
+    status,
+    present,
+    markedBy:
+      typeof raw.markedBy === 'string' && raw.markedBy
+        ? raw.markedBy
+        : typeof raw.assigned_mentor_id === 'string'
+        ? raw.assigned_mentor_id
+        : '',
+    markedByName:
+      typeof raw.markedByName === 'string' && raw.markedByName
+        ? raw.markedByName
+        : 'Class Mentor',
+    markedAtIso: timestampToIso(raw.markedAt) || timestampToIso(raw.createdAt),
     note: typeof raw.note === 'string' ? raw.note : '',
+    editHistory: normalizeEditHistory(raw.editHistory),
+    lastEditedBy: typeof raw.lastEditedBy === 'string' ? raw.lastEditedBy : '',
+    lastEditedByName:
+      typeof raw.lastEditedByName === 'string' ? raw.lastEditedByName : '',
+    lastEditedAtIso:
+      timestampToIso(raw.lastEditedAt) || timestampToIso(raw.updatedAt),
   };
 }
 
@@ -236,7 +344,6 @@ export async function ensureStudentSubjectsEnrolled(
     }
   }
 
-  // Sort deterministically in official curriculum order
   const orderMap = new Map(
     OFFICIAL_COURSE_CATALOG.map((c, idx) => [c.courseCode, idx])
   );
@@ -244,6 +351,96 @@ export async function ensureStudentSubjectsEnrolled(
     (a, b) =>
       (orderMap.get(a.course_code) ?? 99) - (orderMap.get(b.course_code) ?? 99)
   );
+}
+
+/**
+ * Ensures every student linked to this mentor has their 8 official /subjects documents
+ * backfilled with assigned_mentor_id = mentorUid so batch attendance can immediately save.
+ */
+export async function ensureAssignedStudentsSubjectsForMentor(
+  mentorUid: string,
+  assignedStudents: Array<{ id: string; attendanceTarget?: number }>
+): Promise<void> {
+  if (!mentorUid || assignedStudents.length === 0) return;
+
+  let mentorSubjects: SubjectEntity[] = [];
+  try {
+    const snap = await getDocs(
+      query(
+        collection(db, 'subjects'),
+        where('assigned_mentor_id', '==', mentorUid),
+        limit(500)
+      )
+    );
+    mentorSubjects = snap.docs.map((d) =>
+      normalizeSubjectDoc(d.id, d.data() as Record<string, unknown>)
+    );
+  } catch {
+    return;
+  }
+
+  for (const stu of assignedStudents) {
+    const currentForStudent = mentorSubjects.filter((s) => s.owner_id === stu.id);
+    if (currentForStudent.length >= OFFICIAL_COURSE_CATALOG.length) continue;
+
+    // Fetch any subjects owned by this student that still had assigned_mentor_id == ''
+    let stuOwnedDocs: SubjectEntity[] = currentForStudent;
+    try {
+      const stuSnap = await getDocs(
+        query(collection(db, 'subjects'), where('owner_id', '==', stu.id), limit(20))
+      );
+      stuOwnedDocs = stuSnap.docs.map((d) =>
+        normalizeSubjectDoc(d.id, d.data() as Record<string, unknown>)
+      );
+    } catch {
+      // Proceed with what we know if owner_id list query cannot run
+    }
+
+    const existingByCode = new Map(stuOwnedDocs.map((s) => [s.course_code, s]));
+    const existingById = new Map(stuOwnedDocs.map((s) => [s.id, s]));
+    const clampedTarget = Math.max(50, Math.min(95, stu.attendanceTarget ?? 75));
+
+    const batch = writeBatch(db);
+    let hasWrites = false;
+
+    for (const course of OFFICIAL_COURSE_CATALOG) {
+      const deterministicId = buildSubjectDocumentId(stu.id, course.codeSlug);
+      const existing =
+        existingByCode.get(course.courseCode) || existingById.get(deterministicId);
+      if (!existing) {
+        hasWrites = true;
+        batch.set(doc(db, 'subjects', deterministicId), {
+          id: deterministicId,
+          owner_id: stu.id,
+          assigned_mentor_id: mentorUid,
+          course_code: course.courseCode,
+          name: course.name,
+          subject_type: course.subjectType,
+          target_attendance: clampedTarget,
+          faculty_id: course.facultyId,
+          faculty_name: course.facultyName,
+          faculty_profile_photo: '',
+          quiz_status: '',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      } else if (existing.assigned_mentor_id !== mentorUid) {
+        hasWrites = true;
+        batch.update(doc(db, 'subjects', existing.id), {
+          assigned_mentor_id: mentorUid,
+          updatedAt: serverTimestamp(),
+        });
+      }
+    }
+
+    if (hasWrites) {
+      try {
+        await batch.commit();
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, 'subjects');
+      }
+    }
+  }
 }
 
 export async function fetchAcademicRecordsForStudent(ownerUid: string): Promise<{
@@ -282,7 +479,10 @@ export async function fetchAcademicRecordsForStudent(ownerUid: string): Promise<
 
   const attendance = attSnap.docs
     .map((d) => normalizeAttendanceDoc(d.id, d.data() as Record<string, unknown>))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => {
+      const dateCmp = b.date.localeCompare(a.date);
+      return dateCmp !== 0 ? dateCmp : b.markedAtIso.localeCompare(a.markedAtIso);
+    });
 
   const marks = markSnap.docs.map((d) =>
     normalizeMarkDoc(d.id, d.data() as Record<string, unknown>)
@@ -347,7 +547,10 @@ export async function fetchAcademicRecordsForMentor(mentorUid: string): Promise<
 
   const attendance = attSnap.docs
     .map((d) => normalizeAttendanceDoc(d.id, d.data() as Record<string, unknown>))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => {
+      const dateCmp = b.date.localeCompare(a.date);
+      return dateCmp !== 0 ? dateCmp : b.markedAtIso.localeCompare(a.markedAtIso);
+    });
 
   const marks = markSnap.docs.map((d) =>
     normalizeMarkDoc(d.id, d.data() as Record<string, unknown>)
@@ -472,9 +675,16 @@ export function computeSubjectViews(
 ): SubjectComputedView[] {
   return subjects.map((subject) => {
     const faculty = resolveFacultyForSubject(subject, facultyMap);
-    const attendanceRecords = attendance.filter((a) => a.subject_id === subject.id);
-    const presentCount = attendanceRecords.filter((a) => a.present).length;
+    const attendanceRecords = attendance.filter(
+      (a) =>
+        a.subject_id === subject.id ||
+        (a.owner_id === subject.owner_id &&
+          Boolean(a.courseCode) &&
+          a.courseCode === subject.course_code)
+    );
+    const presentCount = attendanceRecords.filter((a) => a.status === 'Present').length;
     const totalAttendance = attendanceRecords.length;
+    const missedCount = totalAttendance - presentCount;
     const attendancePercentage =
       totalAttendance > 0 ? Math.round((presentCount / totalAttendance) * 100) : null;
     const targetMet =
@@ -504,6 +714,7 @@ export function computeSubjectViews(
       faculty,
       attendanceRecords,
       presentCount,
+      missedCount,
       totalAttendance,
       attendancePercentage,
       targetMet,
@@ -542,10 +753,7 @@ export function toLegacySubjectItems(views: SubjectComputedView[]): SubjectItem[
     total: v.totalAttendance,
     marks: v.totalObtainedMarks,
     maxMarks: v.totalMaximumMarks,
-    note:
-      v.totalAttendance > 0
-        ? `${v.subject.course_code} · ${v.subject.subject_type} · ${v.faculty.name}`
-        : `${v.subject.course_code} · ${v.subject.subject_type} · ${v.faculty.name}`,
+    note: `${v.subject.course_code} · ${v.subject.subject_type} · ${v.faculty.name}`,
   }));
 }
 
@@ -573,65 +781,268 @@ export function toLegacyAssignmentItems(
   });
 }
 
-export async function createAttendanceEntry(input: {
+export interface ClassAttendanceBatchEntry {
+  studentId: string;
   subject: SubjectEntity;
-  date: string;
-  present: boolean;
+  status: AttendanceStatus;
   note?: string;
-}): Promise<AttendanceEntity> {
-  const id = `att_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-  const cleanDate = input.date.trim().slice(0, 24) || new Date().toISOString().slice(0, 10);
-  const cleanNote = (input.note || '').trim().slice(0, 160);
-  const path = `attendance/${id}`;
-
-  try {
-    await setDoc(doc(db, 'attendance', id), {
-      id,
-      subject_id: input.subject.id,
-      owner_id: input.subject.owner_id,
-      assigned_mentor_id: input.subject.assigned_mentor_id || '',
-      date: cleanDate,
-      present: input.present,
-      note: cleanNote,
-      createdAt: serverTimestamp(),
-    });
-  } catch (err) {
-    handleFirestoreError(err, OperationType.CREATE, path);
-  }
-
-  return {
-    id,
-    subject_id: input.subject.id,
-    owner_id: input.subject.owner_id,
-    assigned_mentor_id: input.subject.assigned_mentor_id || '',
-    date: cleanDate,
-    present: input.present,
-    note: cleanNote,
-  };
 }
 
-export async function toggleAttendanceEntry(
-  record: AttendanceEntity
-): Promise<AttendanceEntity> {
-  const nextPresent = !record.present;
-  const path = `attendance/${record.id}`;
+export interface SubmitAttendanceBatchResult {
+  createdRecords: AttendanceEntity[];
+  skippedDuplicates: Array<{
+    studentId: string;
+    courseCode: string;
+    date: string;
+    session: string;
+  }>;
+}
+
+/**
+ * Teacher/Mentor-only batch attendance submission with duplicate prevention per
+ * (studentId, courseCode/subject, date, session).
+ */
+export async function submitClassAttendanceBatch(input: {
+  mentorUid: string;
+  mentorName: string;
+  date: string;
+  session: string;
+  defaultNote?: string;
+  entries: ClassAttendanceBatchEntry[];
+}): Promise<SubmitAttendanceBatchResult> {
+  if (!input.mentorUid) {
+    throw new Error('Only signed-in faculty mentors can submit class attendance.');
+  }
+  if (input.entries.length === 0) {
+    return { createdRecords: [], skippedDuplicates: [] };
+  }
+
+  const cleanDate = input.date.trim().slice(0, 24) || new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+    throw new Error('Please select a valid YYYY-MM-DD attendance date.');
+  }
+  const cleanSession = (input.session || 'Session 1').trim().slice(0, 32) || 'Session 1';
+  const cleanMentorName = (input.mentorName || 'Class Mentor').trim().slice(0, 100);
+
+  // Single-field query against mentor's existing attendance logs to reliably catch duplicates
+  let existingKeys = new Set<string>();
+  let existingDocIds = new Set<string>();
   try {
-    await updateDoc(doc(db, 'attendance', record.id), {
-      present: nextPresent,
+    const snap = await getDocs(
+      query(
+        collection(db, 'attendance'),
+        where('assigned_mentor_id', '==', input.mentorUid),
+        limit(1000)
+      )
+    );
+    for (const d of snap.docs) {
+      existingDocIds.add(d.id);
+      const norm = normalizeAttendanceDoc(d.id, d.data() as Record<string, unknown>);
+      existingKeys.add(
+        `${norm.studentId}__${norm.courseCode || norm.subjectId}__${norm.date}__${norm.session}`
+      );
+      existingKeys.add(
+        `${norm.studentId}__${norm.subjectId}__${norm.date}__${norm.session}`
+      );
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'attendance');
+  }
+
+  const batch = writeBatch(db);
+  const createdRecords: AttendanceEntity[] = [];
+  const skippedDuplicates: SubmitAttendanceBatchResult['skippedDuplicates'] = [];
+  const nowIso = new Date().toISOString();
+
+  for (const entry of input.entries) {
+    const courseSlug =
+      OFFICIAL_COURSE_CATALOG.find((c) => c.courseCode === entry.subject.course_code)?.codeSlug ||
+      entry.subject.course_code;
+    const docId = buildAttendanceDocumentId(
+      entry.studentId,
+      courseSlug,
+      cleanDate,
+      cleanSession
+    );
+    const keyByCode = `${entry.studentId}__${entry.subject.course_code}__${cleanDate}__${cleanSession}`;
+    const keyBySubId = `${entry.studentId}__${entry.subject.id}__${cleanDate}__${cleanSession}`;
+
+    if (
+      existingDocIds.has(docId) ||
+      existingKeys.has(keyByCode) ||
+      existingKeys.has(keyBySubId)
+    ) {
+      skippedDuplicates.push({
+        studentId: entry.studentId,
+        courseCode: entry.subject.course_code,
+        date: cleanDate,
+        session: cleanSession,
+      });
+      continue;
+    }
+
+    const cleanNote = (entry.note ?? input.defaultNote ?? '').trim().slice(0, 160);
+    const present = entry.status === 'Present';
+
+    batch.set(doc(db, 'attendance', docId), {
+      id: docId,
+      studentId: entry.studentId,
+      subjectId: entry.subject.id,
+      subject_id: entry.subject.id,
+      owner_id: entry.studentId,
+      courseCode: entry.subject.course_code,
+      assigned_mentor_id: input.mentorUid,
+      date: cleanDate,
+      session: cleanSession,
+      status: entry.status,
+      present,
+      markedBy: input.mentorUid,
+      markedByName: cleanMentorName,
+      markedAt: serverTimestamp(),
+      note: cleanNote,
+      editHistory: [],
+      lastEditedBy: '',
+      lastEditedByName: '',
+      lastEditedAt: serverTimestamp(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
     });
+
+    existingDocIds.add(docId);
+    existingKeys.add(keyByCode);
+    existingKeys.add(keyBySubId);
+
+    createdRecords.push({
+      id: docId,
+      studentId: entry.studentId,
+      subjectId: entry.subject.id,
+      subject_id: entry.subject.id,
+      owner_id: entry.studentId,
+      courseCode: entry.subject.course_code,
+      assigned_mentor_id: input.mentorUid,
+      date: cleanDate,
+      session: cleanSession,
+      status: entry.status,
+      present,
+      markedBy: input.mentorUid,
+      markedByName: cleanMentorName,
+      markedAtIso: nowIso,
+      note: cleanNote,
+      editHistory: [],
+      lastEditedBy: '',
+      lastEditedByName: '',
+      lastEditedAtIso: nowIso,
+    });
+  }
+
+  if (createdRecords.length > 0) {
+    try {
+      await batch.commit();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, 'attendance');
+    }
+  }
+
+  return { createdRecords, skippedDuplicates };
+}
+
+/**
+ * Authorized mentor-only attendance correction with append-only audit trail.
+ */
+export async function correctAttendanceEntry(input: {
+  record: AttendanceEntity;
+  nextStatus: AttendanceStatus;
+  mentorUid: string;
+  mentorName: string;
+  reason: string;
+  note?: string;
+}): Promise<AttendanceEntity> {
+  if (!input.mentorUid) {
+    throw new Error('Only authorized faculty mentors can correct attendance records.');
+  }
+  if (input.record.editHistory.length >= 25) {
+    throw new Error('Maximum edit history limit (25) reached for this record.');
+  }
+
+  const cleanReason =
+    input.reason.trim().slice(0, 140) || 'Authorized mentor attendance correction';
+  const cleanMentorName = (input.mentorName || 'Class Mentor').trim().slice(0, 100);
+  const cleanNote =
+    input.note !== undefined ? input.note.trim().slice(0, 160) : input.record.note;
+  const editedAtIso = new Date().toISOString();
+
+  const auditEntry: AttendanceEditEntry = {
+    previousStatus: input.record.status,
+    newStatus: input.nextStatus,
+    editedBy: input.mentorUid,
+    editedByName: cleanMentorName,
+    editedAtIso,
+    reason: cleanReason,
+  };
+
+  const nextHistory = [...input.record.editHistory, auditEntry];
+  const nextPresent = input.nextStatus === 'Present';
+  const path = `attendance/${input.record.id}`;
+
+  let snapData: Record<string, unknown> | null = null;
+  try {
+    const snap = await getDoc(doc(db, 'attendance', input.record.id));
+    if (!snap.exists()) {
+      throw new Error('Attendance record no longer exists.');
+    }
+    snapData = snap.data() as Record<string, unknown>;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, path);
+  }
+
+  const isLegacyDoc = snapData !== null && !('markedBy' in snapData);
+
+  try {
+    if (isLegacyDoc) {
+      await updateDoc(doc(db, 'attendance', input.record.id), {
+        studentId: input.record.owner_id,
+        subjectId: input.record.subject_id,
+        courseCode: input.record.courseCode || 'COURSE',
+        assigned_mentor_id: input.mentorUid,
+        session: input.record.session || 'Session 1',
+        status: input.nextStatus,
+        present: nextPresent,
+        markedBy: input.mentorUid,
+        markedByName: cleanMentorName,
+        markedAt: snapData?.createdAt || serverTimestamp(),
+        note: cleanNote,
+        editHistory: nextHistory,
+        lastEditedBy: input.mentorUid,
+        lastEditedByName: cleanMentorName,
+        lastEditedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await updateDoc(doc(db, 'attendance', input.record.id), {
+        status: input.nextStatus,
+        present: nextPresent,
+        note: cleanNote,
+        editHistory: nextHistory,
+        lastEditedBy: input.mentorUid,
+        lastEditedByName: cleanMentorName,
+        lastEditedAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, path);
   }
-  return { ...record, present: nextPresent };
-}
 
-export async function deleteAttendanceEntry(id: string): Promise<void> {
-  const path = `attendance/${id}`;
-  try {
-    await deleteDoc(doc(db, 'attendance', id));
-  } catch (err) {
-    handleFirestoreError(err, OperationType.DELETE, path);
-  }
+  return {
+    ...input.record,
+    status: input.nextStatus,
+    present: nextPresent,
+    note: cleanNote,
+    editHistory: nextHistory,
+    lastEditedBy: input.mentorUid,
+    lastEditedByName: cleanMentorName,
+    lastEditedAtIso: editedAtIso,
+  };
 }
 
 export async function createMarkEntry(input: {

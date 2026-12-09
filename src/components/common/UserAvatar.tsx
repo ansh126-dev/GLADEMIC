@@ -20,7 +20,7 @@ export function UserAvatar({ src, name, sizeClass = 'w-9 h-9' }: UserAvatarProps
     return (
       <div
         aria-label={name}
-        className={`${sizeClass} rounded-full bg-[#365F8B] dark:bg-[#25466D] text-white dark:text-[#F2F5FA] border border-[#7CA9DB]/45 dark:border-[#76A9E0]/35 flex items-center justify-center font-label text-label-sm font-semibold shrink-0`}
+        className={`${sizeClass} rounded-full bg-[#365F8B] dark:bg-[#172D50] text-white dark:text-white border border-[#7CA9DB]/45 dark:border-[#76A9E0]/35 flex items-center justify-center font-label text-label-sm font-semibold shrink-0`}
       >
         {initials || 'GL'}
       </div>

@@ -8,6 +8,7 @@ export type ScreenRoute =
   | 'overview'
   | 'subjects'
   | 'subject-detail'
+  | 'attendance'
   | 'assignments'
   | 'progress'
   | 'assistant'
@@ -16,6 +17,17 @@ export type ScreenRoute =
   | 'settings';
 
 export type SubjectType = 'Theory' | 'Practical';
+
+export type AttendanceStatus = 'Present' | 'Absent';
+
+export interface AttendanceEditEntry {
+  previousStatus: AttendanceStatus;
+  newStatus: AttendanceStatus;
+  editedBy: string;
+  editedByName: string;
+  editedAtIso: string;
+  reason: string;
+}
 
 export interface FacultyRecord {
   id: string;
@@ -41,12 +53,24 @@ export interface SubjectEntity {
 
 export interface AttendanceEntity {
   id: string;
+  studentId: string;
+  subjectId: string;
   subject_id: string;
   owner_id: string;
+  courseCode: string;
   assigned_mentor_id: string;
   date: string;
+  session: string;
+  status: AttendanceStatus;
   present: boolean;
+  markedBy: string;
+  markedByName: string;
+  markedAtIso: string;
   note: string;
+  editHistory: AttendanceEditEntry[];
+  lastEditedBy: string;
+  lastEditedByName: string;
+  lastEditedAtIso: string;
 }
 
 export interface MarkEntity {
@@ -76,6 +100,7 @@ export interface SubjectComputedView {
   faculty: FacultyRecord;
   attendanceRecords: AttendanceEntity[];
   presentCount: number;
+  missedCount: number;
   totalAttendance: number;
   attendancePercentage: number | null;
   targetMet: boolean | null;

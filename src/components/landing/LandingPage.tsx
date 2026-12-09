@@ -86,7 +86,7 @@ export function LandingPage() {
             >
               <CardAmbientBackdrop variant={0} />
               <div className="flex flex-col gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#76A9E0] border border-[#7CA9DB]/35 dark:border-[#76A9E0]/30 flex items-center justify-center group-hover:bg-[#7CA9DB] group-hover:text-[#172D50] dark:group-hover:bg-[#76A9E0] dark:group-hover:text-[#0B1426] transition-colors duration-200 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#EEF4FB] text-[#A9C6E5] dark:text-[#172D50] border border-[#7CA9DB]/35 dark:border-[#C5D8EE] flex items-center justify-center group-hover:bg-[#7CA9DB] group-hover:text-[#172D50] dark:group-hover:bg-[#172D50] dark:group-hover:text-white transition-colors duration-200 shrink-0">
                   <GraduationCap className="w-6 h-6" aria-hidden="true" />
                 </div>
 
@@ -101,10 +101,10 @@ export function LandingPage() {
               </div>
 
               <div className="pt-4 border-t border-[#A9C6E5]/25 dark:border-[#304563] flex items-center justify-between gap-3">
-                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#A6C8EF] group-hover:text-white transition-colors duration-200">
+                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#24466F] group-hover:text-white dark:group-hover:text-[#172D50] transition-colors duration-200">
                   Continue as Student
                 </span>
-                <span className="w-8 h-8 rounded-full bg-[#7CA9DB] dark:bg-[#76A9E0] text-[#172D50] dark:text-[#0B1426] group-hover:bg-white flex items-center justify-center transition-all duration-200 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#7CA9DB] dark:bg-[#172D50] text-[#172D50] dark:text-white group-hover:bg-white dark:group-hover:bg-[#24466F] flex items-center justify-center transition-all duration-200 shrink-0">
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
@@ -118,7 +118,7 @@ export function LandingPage() {
             >
               <CardAmbientBackdrop variant={2} />
               <div className="flex flex-col gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#0B1426]/65 text-[#A9C6E5] dark:text-[#A6C8EF] border border-[#A9C6E5]/35 dark:border-[#A6C8EF]/30 flex items-center justify-center group-hover:bg-[#A9C6E5] group-hover:text-[#172D50] dark:group-hover:bg-[#A6C8EF] dark:group-hover:text-[#0B1426] transition-colors duration-200 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#172D50]/75 dark:bg-[#EEF4FB] text-[#A9C6E5] dark:text-[#172D50] border border-[#A9C6E5]/35 dark:border-[#C5D8EE] flex items-center justify-center group-hover:bg-[#A9C6E5] group-hover:text-[#172D50] dark:group-hover:bg-[#172D50] dark:group-hover:text-white transition-colors duration-200 shrink-0">
                   <UserCheck className="w-6 h-6" aria-hidden="true" />
                 </div>
 
@@ -133,10 +133,10 @@ export function LandingPage() {
               </div>
 
               <div className="pt-4 border-t border-[#A9C6E5]/25 dark:border-[#304563] flex items-center justify-between gap-3">
-                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#A6C8EF] group-hover:text-white transition-colors duration-200">
+                <span className="font-label text-label-lg font-semibold text-[#A9C6E5] dark:text-[#24466F] group-hover:text-white dark:group-hover:text-[#172D50] transition-colors duration-200">
                   Continue as Mentor
                 </span>
-                <span className="w-8 h-8 rounded-full bg-[#A9C6E5] dark:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] group-hover:bg-white flex items-center justify-center transition-all duration-200 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#A9C6E5] dark:bg-[#172D50] text-[#172D50] dark:text-white group-hover:bg-white dark:group-hover:bg-[#24466F] flex items-center justify-center transition-all duration-200 shrink-0">
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>

@@ -8,8 +8,11 @@ import {
   CalendarCheck,
   CheckCircle2,
   ClipboardList,
+  Edit3,
   FlaskConical,
+  History,
   Loader2,
+  Lock,
   Plus,
   Save,
   Trash2,
@@ -34,9 +37,8 @@ export function SubjectDetailView() {
     activeSubjectViews,
     selectedSubjectId,
     setRoute,
-    addAttendanceRecord,
-    toggleAttendanceRecord,
-    removeAttendanceRecord,
+    submitMentorAttendanceBatch,
+    correctMentorAttendanceRecord,
     addMarkRecord,
     removeMarkRecord,
     addAssignment,
@@ -70,9 +72,13 @@ export function SubjectDetailView() {
 
   // Forms state
   const [attDate, setAttDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [attSession, setAttSession] = useState('Session 1');
   const [attPresent, setAttPresent] = useState(true);
   const [attNote, setAttNote] = useState('');
   const [savingAtt, setSavingAtt] = useState(false);
+  const [correctingRec, setCorrectingRec] = useState<AttendanceEntity | null>(null);
+  const [correctReason, setCorrectReason] = useState('');
+  const [savingCorrection, setSavingCorrection] = useState(false);
 
   const [markTitle, setMarkTitle] = useState('');
   const [markScore, setMarkScore] = useState('');
@@ -227,7 +233,7 @@ export function SubjectDetailView() {
             <button
               type="button"
               onClick={() => setRoute('subjects')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-md font-semibold transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Academic Details</span>
@@ -240,25 +246,72 @@ export function SubjectDetailView() {
 
   const { subject, faculty, attendanceRecords, marksRecords } = activeData;
   const canEditRecords = !isMentorCatalogPreview && Boolean(subject.owner_id);
+  const canEditAttendance =
+    role === 'mentor' && !isMentorCatalogPreview && Boolean(subject.owner_id);
 
   const handleAddAttendance = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canEditRecords) return;
+    if (!canEditAttendance) return;
     setActionError('');
     setActionFeedback('');
     setSavingAtt(true);
     try {
-      await addAttendanceRecord(subject.id, {
+      const result = await submitMentorAttendanceBatch({
+        courseCode: subject.course_code,
         date: attDate,
-        present: attPresent,
-        note: attNote,
+        session: attSession,
+        defaultNote: attNote,
+        entries: [
+          {
+            studentId: subject.owner_id,
+            status: attPresent ? 'Present' : 'Absent',
+            note: attNote,
+          },
+        ],
       });
-      setAttNote('');
-      setActionFeedback('Attendance record saved to Cloud Firestore.');
+      if (result.skippedDuplicates.length > 0) {
+        setActionError(
+          `Attendance for ${attDate} (${attSession}) already exists. Use Correct below to record an authorized edit.`
+        );
+      } else {
+        setAttNote('');
+        setActionFeedback('Attendance record saved to Cloud Firestore.');
+      }
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to log attendance.');
     } finally {
       setSavingAtt(false);
+    }
+  };
+
+  const handleConfirmCorrection = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!canEditAttendance || !correctingRec) return;
+    if (!correctReason.trim()) {
+      setActionError('Please enter a reason for correcting this attendance entry.');
+      return;
+    }
+    setSavingCorrection(true);
+    setActionError('');
+    setActionFeedback('');
+    try {
+      const nextStatus = correctingRec.status === 'Present' ? 'Absent' : 'Present';
+      await correctMentorAttendanceRecord({
+        record: correctingRec,
+        nextStatus,
+        reason: correctReason.trim(),
+      });
+      setCorrectingRec(null);
+      setCorrectReason('');
+      setActionFeedback(
+        `Attendance updated to ${nextStatus} with edit history recorded.`
+      );
+    } catch (err) {
+      setActionError(
+        err instanceof Error ? err.message : 'Failed to update attendance record.'
+      );
+    } finally {
+      setSavingCorrection(false);
     }
   };
 
@@ -466,13 +519,13 @@ export function SubjectDetailView() {
                 ? `${metrics.attendancePercentage}%`
                 : 'No attendance data'}
             </p>
-            <div className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden my-2">
+            <div className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden my-2">
               <div
                 className={`h-full rounded-full ${
                   metrics.attendancePercentage === null
-                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                     : metrics.targetMet
-                    ? 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
+                    ? 'bg-[#7CA9DB] dark:bg-[#24466F]'
                     : 'bg-[#C65353]'
                 }`}
                 style={{ width: `${metrics.attendancePercentage ?? 0}%` }}
@@ -552,13 +605,21 @@ export function SubjectDetailView() {
         <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
           <section className="glademic-card glademic-card-primary border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <CardAmbientBackdrop variant={3} />
-            <header className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
+            <header className="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-[#A9C6E5]/25 dark:border-[#304563]">
               <div>
-                <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
-                  Attendance History
-                </h2>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-headline text-headline-sm text-white dark:text-[#F2F5FA]">
+                    Attendance History
+                  </h2>
+                  {!canEditAttendance && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#172D50]/70 text-[#A9C6E5] border border-[#A9C6E5]/30 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE] font-label text-[11px]">
+                      <Lock className="w-3 h-3" aria-hidden="true" />
+                      Teacher-Controlled · Read-Only
+                    </span>
+                  )}
+                </div>
                 <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
-                  Calculated dynamically from recorded class sessions
+                  Calculated dynamically from teacher-verified class sessions
                 </p>
               </div>
               <span className="font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF] tabular-nums">
@@ -566,12 +627,12 @@ export function SubjectDetailView() {
               </span>
             </header>
 
-            {canEditRecords && (
+            {canEditAttendance && (
               <form
                 onSubmit={handleAddAttendance}
                 className="p-gutter-sm rounded glademic-card-nested border grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
               >
-                <div className="sm:col-span-4">
+                <div className="sm:col-span-3">
                   <label
                     htmlFor="att-date"
                     className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
@@ -584,10 +645,29 @@ export function SubjectDetailView() {
                     required
                     value={attDate}
                     onChange={(e) => setAttDate(e.target.value)}
-                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
+                    className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
                   />
                 </div>
                 <div className="sm:col-span-3">
+                  <label
+                    htmlFor="att-session"
+                    className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
+                  >
+                    Slot
+                  </label>
+                  <select
+                    id="att-session"
+                    value={attSession}
+                    onChange={(e) => setAttSession(e.target.value)}
+                    className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
+                  >
+                    <option value="Session 1" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Session 1</option>
+                    <option value="Session 2" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Session 2</option>
+                    <option value="Lab Session" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Lab Session</option>
+                    <option value="Extra Class" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Extra Class</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
                   <label
                     htmlFor="att-status"
                     className="block font-label text-label-sm text-[#DCE5F2] dark:text-[#BAC8D9] mb-1"
@@ -598,13 +678,13 @@ export function SubjectDetailView() {
                     id="att-status"
                     value={attPresent ? 'present' : 'absent'}
                     onChange={(e) => setAttPresent(e.target.value === 'present')}
-                    className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
+                    className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
                   >
-                    <option value="present" className="bg-[#193558] dark:bg-[#102038] text-white">Present</option>
-                    <option value="absent" className="bg-[#193558] dark:bg-[#102038] text-white">Absent</option>
+                    <option value="present" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Present</option>
+                    <option value="absent" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Absent</option>
                   </select>
                 </div>
-                <div className="sm:col-span-5 flex items-end gap-2">
+                <div className="sm:col-span-4 flex items-end gap-2">
                   <div className="flex-1">
                     <label
                       htmlFor="att-note"
@@ -618,17 +698,59 @@ export function SubjectDetailView() {
                       value={attNote}
                       onChange={(e) => setAttNote(e.target.value)}
                       placeholder="Optional"
-                      className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
+                      className="w-full rounded border glademic-card-input px-2 py-1.5 font-body text-xs"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={savingAtt}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingAtt ? 'Saving' : 'Log'}</span>
                   </button>
+                </div>
+              </form>
+            )}
+
+            {canEditAttendance && correctingRec && (
+              <form
+                onSubmit={handleConfirmCorrection}
+                className="p-gutter-sm rounded glademic-card-nested border border-[#F2C97D]/45 flex flex-col gap-2"
+              >
+                <p className="font-label text-label-sm text-[#F2C97D]">
+                  Correct {correctingRec.date} ({correctingRec.session}) from {correctingRec.status} →{' '}
+                  {correctingRec.status === 'Present' ? 'Absent' : 'Present'}
+                </p>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    required
+                    maxLength={140}
+                    value={correctReason}
+                    onChange={(e) => setCorrectReason(e.target.value)}
+                    placeholder="Reason for correction (audit log)"
+                    className="flex-1 rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
+                  />
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCorrectingRec(null);
+                        setCorrectReason('');
+                      }}
+                      className="px-3 py-1.5 rounded glademic-card-nested border text-white dark:text-[#172D50] dark:hover:bg-[#E2ECF7] font-label text-label-sm"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingCorrection}
+                      className="px-3 py-1.5 rounded bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold disabled:opacity-60"
+                    >
+                      {savingCorrection ? 'Saving' : 'Save Correction'}
+                    </button>
+                  </div>
                 </div>
               </form>
             )}
@@ -639,7 +761,9 @@ export function SubjectDetailView() {
                   No attendance data
                 </p>
                 <p className="font-body text-xs text-[#DCE5F2] dark:text-[#BAC8D9] mt-1">
-                  Log class attendance sessions above to compute attendance percentage against the {subject.target_attendance}% target.
+                  {canEditAttendance
+                    ? `Log class attendance sessions above to compute attendance percentage against the ${subject.target_attendance}% target.`
+                    : `Attendance recorded by your course mentor will appear here automatically against the ${subject.target_attendance}% target.`}
                 </p>
               </div>
             ) : (
@@ -647,51 +771,59 @@ export function SubjectDetailView() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#A9C6E5]/25 dark:border-[#304563] font-label text-label-sm text-[#A9C6E5] dark:text-[#9CB3CF]">
-                      <th className="py-2 pr-3">Date</th>
+                      <th className="py-2 pr-3">Date &amp; Slot</th>
                       <th className="py-2 px-3">Status</th>
-                      <th className="py-2 px-3">Note</th>
-                      {canEditRecords && <th className="py-2 pl-3 text-right">Actions</th>}
+                      <th className="py-2 px-3">Marked By / Note</th>
+                      {canEditAttendance && <th className="py-2 pl-3 text-right">Correction</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563] font-body text-body-sm">
                     {attendanceRecords.map((rec) => (
-                      <tr key={rec.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35">
-                        <td className="py-2.5 pr-3 font-mono text-xs text-white dark:text-[#F2F5FA] tabular-nums whitespace-nowrap">
-                          {rec.date}
+                      <tr key={rec.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#F1F6FC]">
+                        <td className="py-2.5 pr-3 whitespace-nowrap">
+                          <p className="font-mono text-xs text-white dark:text-[#F2F5FA] tabular-nums">
+                            {rec.date}
+                          </p>
+                          <p className="font-label text-[11px] text-[#A9C6E5]">
+                            {rec.session}
+                          </p>
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <span
                             className={`font-label text-label-sm font-semibold ${
-                              rec.present
+                              rec.status === 'Present'
                                 ? 'text-[#A9C6E5] dark:text-[#A6C8EF]'
                                 : 'text-[#FFB4B4] dark:text-[#FCA5A5]'
                             }`}
                           >
-                            {rec.present ? 'Present' : 'Absent'}
+                            {rec.status}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-[#DCE5F2] dark:text-[#BAC8D9] truncate max-w-[180px]">
-                          {rec.note || '—'}
+                        <td className="py-2.5 px-3 text-xs text-[#DCE5F2] dark:text-[#BAC8D9]">
+                          <p className="truncate max-w-[190px]">
+                            {rec.markedByName}
+                            {rec.note ? ` · ${rec.note}` : ''}
+                          </p>
+                          {rec.editHistory.length > 0 && (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-[#F2C97D]">
+                              <History className="w-3 h-3" aria-hidden="true" />
+                              Edited ({rec.editHistory.length})
+                            </span>
+                          )}
                         </td>
-                        {canEditRecords && (
+                        {canEditAttendance && (
                           <td className="py-2.5 pl-3 text-right whitespace-nowrap">
-                            <div className="inline-flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => void toggleAttendanceRecord(rec)}
-                                className="font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline"
-                              >
-                                Flip
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => void removeAttendanceRecord(rec.id)}
-                                aria-label={`Delete attendance on ${rec.date}`}
-                                className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                              </button>
-                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCorrectingRec(rec);
+                                setCorrectReason('');
+                              }}
+                              className="inline-flex items-center gap-1 font-label text-label-sm text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] hover:underline"
+                            >
+                              <Edit3 className="w-3 h-3" aria-hidden="true" />
+                              <span>Correct</span>
+                            </button>
                           </td>
                         )}
                       </tr>
@@ -752,7 +884,7 @@ export function SubjectDetailView() {
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingSettings ? 'Saving' : 'Update'}</span>
@@ -862,7 +994,7 @@ export function SubjectDetailView() {
                   <button
                     type="submit"
                     disabled={savingMark}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingMark ? 'Saving' : 'Add'}</span>
@@ -895,7 +1027,7 @@ export function SubjectDetailView() {
                     {marksRecords.map((mrk) => {
                       const pct = Math.round((mrk.score / mrk.maximum) * 100);
                       return (
-                        <tr key={mrk.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35">
+                        <tr key={mrk.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#F1F6FC]">
                           <td className="py-2.5 pr-3">
                             <p className="font-medium text-white dark:text-[#F2F5FA]">{mrk.title}</p>
                             {mrk.recorded_at && (
@@ -916,7 +1048,7 @@ export function SubjectDetailView() {
                                 type="button"
                                 onClick={() => void removeMarkRecord(mrk.id)}
                                 aria-label={`Delete ${mrk.title}`}
-                                className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
+                                className="text-[#DCE5F2] dark:text-[#475569] hover:text-[#FFB4B4] dark:hover:text-[#B91C1C]"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
@@ -951,8 +1083,8 @@ export function SubjectDetailView() {
                     onClick={() => setTaskFilter(key)}
                     className={`px-2.5 py-1 rounded font-label text-label-sm capitalize transition-colors ${
                       taskFilter === key
-                        ? 'bg-[#7CA9DB] dark:bg-[#76A9E0] text-[#172D50] dark:text-[#0B1426] font-semibold'
-                        : 'glademic-card-nested border text-[#DCE5F2] hover:text-white'
+                        ? 'bg-[#7CA9DB] dark:bg-[#172D50] text-[#172D50] dark:text-white font-semibold'
+                        : 'glademic-card-nested border text-[#DCE5F2] dark:text-[#475569] hover:text-white dark:hover:text-[#172D50]'
                     }`}
                   >
                     {key}
@@ -998,8 +1130,8 @@ export function SubjectDetailView() {
                     }
                     className="w-full rounded border glademic-card-input px-2.5 py-1.5 font-body text-body-sm"
                   >
-                    <option value="assignment" className="bg-[#193558] dark:bg-[#102038] text-white">Assignment</option>
-                    <option value="quiz" className="bg-[#193558] dark:bg-[#102038] text-white">Quiz</option>
+                    <option value="assignment" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Assignment</option>
+                    <option value="quiz" className="bg-[#193558] dark:bg-white dark:text-[#172D50]">Quiz</option>
                   </select>
                 </div>
                 <div className="sm:col-span-4 flex items-end gap-2">
@@ -1022,7 +1154,7 @@ export function SubjectDetailView() {
                   <button
                     type="submit"
                     disabled={savingTask}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold transition-colors disabled:opacity-60 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{savingTask ? 'Saving' : 'Add'}</span>
@@ -1053,7 +1185,7 @@ export function SubjectDetailView() {
                         checked={task.completed}
                         disabled={!canEditRecords}
                         onChange={() => void toggleAssignmentStatus(task.id)}
-                        className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
+                        className="mt-1 rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#172D50] shrink-0"
                       />
                       <div className="min-w-0">
                         <p
@@ -1086,7 +1218,7 @@ export function SubjectDetailView() {
                           type="button"
                           onClick={() => void deleteAssignment(task.id)}
                           aria-label={`Delete ${task.title}`}
-                          className="text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4]"
+                          className="text-[#DCE5F2] dark:text-[#475569] hover:text-[#FFB4B4] dark:hover:text-[#B91C1C]"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>

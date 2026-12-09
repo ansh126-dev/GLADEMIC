@@ -438,11 +438,25 @@
     },
     "AttendanceRecord": {
       "title": "AttendanceRecord",
-      "description": "Individual class attendance log linked to a subject via subject_id.",
+      "description": "Teacher-controlled per-session class attendance record with audit edit history, linked to student and subject.",
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the enrolled student.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Enrolled subject document ID.",
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
@@ -459,6 +473,12 @@
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
+        "courseCode": {
+          "type": "string",
+          "description": "Official university course code (e.g. BECG 0011).",
+          "minLength": 2,
+          "maxLength": 24
+        },
         "assigned_mentor_id": {
           "type": "string",
           "maxLength": 128
@@ -466,29 +486,95 @@
         "date": {
           "type": "string",
           "minLength": 8,
-          "maxLength": 24
+          "maxLength": 24,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "session": {
+          "type": "string",
+          "description": "Class session identifier preventing duplicate marks for the same session.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "description": "Attendance status marked by authorized mentor.",
+          "enum": ["Present", "Absent"]
         },
         "present": {
           "type": "boolean"
+        },
+        "markedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the mentor who submitted attendance.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "markedByName": {
+          "type": "string",
+          "description": "Display name of the mentor who submitted attendance.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "markedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when attendance was originally submitted."
         },
         "note": {
           "type": "string",
           "maxLength": 160
         },
+        "editHistory": {
+          "type": "array",
+          "description": "Append-only audit trail of authorized mentor corrections (max 25 entries)."
+        },
+        "lastEditedBy": {
+          "type": "string",
+          "description": "UID of mentor who last corrected this record (empty on initial create).",
+          "maxLength": 128
+        },
+        "lastEditedByName": {
+          "type": "string",
+          "description": "Display name of mentor who last corrected this record.",
+          "maxLength": 100
+        },
+        "lastEditedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation or most recent correction."
+        },
         "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
           "type": "string",
           "format": "date-time"
         }
       },
       "required": [
         "id",
+        "studentId",
+        "subjectId",
         "subject_id",
         "owner_id",
+        "courseCode",
         "assigned_mentor_id",
         "date",
+        "session",
+        "status",
         "present",
+        "markedBy",
+        "markedByName",
+        "markedAt",
         "note",
-        "createdAt"
+        "editHistory",
+        "lastEditedBy",
+        "lastEditedByName",
+        "lastEditedAt",
+        "createdAt",
+        "updatedAt"
       ]
     },
     "MarkRecord": {

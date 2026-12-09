@@ -94,7 +94,7 @@ export function ProgressView() {
             <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.avgAtt !== null ? `${stats.avgAtt}%` : '—'}
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm tabular-nums whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE] font-label text-label-sm tabular-nums whitespace-nowrap">
               {stats.avgAtt !== null ? `Target ${attendanceTarget}%` : 'No data'}
             </span>
           </div>
@@ -109,7 +109,7 @@ export function ProgressView() {
             <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.avgMarks !== null ? `${stats.avgMarks}%` : '—'}
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE] font-label text-label-sm whitespace-nowrap">
               {stats.avgMarks !== null
                 ? `${activeSubjectViews.length} Subjects`
                 : 'No marks'}
@@ -130,7 +130,7 @@ export function ProgressView() {
               className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ${
                 stats.belowCount > 0
                   ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
-                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#E6F0FA] dark:text-[#172D50] dark:border-[#7CA9DB]/50'
               }`}
             >
               {stats.belowCount > 0 ? 'Needs Focus' : 'All Clear'}
@@ -147,7 +147,7 @@ export function ProgressView() {
             <p className="font-headline text-display-lg text-white dark:text-[#F2F5FA] tabular-nums">
               {stats.weeklyHoursTotal}h
             </p>
-            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm whitespace-nowrap">
+            <span className="px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE] font-label text-label-sm whitespace-nowrap">
               7-Day Window
             </span>
           </div>
@@ -204,14 +204,14 @@ export function ProgressView() {
                         : 'No attendance data'}
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         !hasAtt
-                          ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                          ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                           : isBelow
                           ? 'bg-[#C65353]'
-                          : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
+                          : 'bg-[#7CA9DB] dark:bg-[#24466F]'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -248,7 +248,7 @@ export function ProgressView() {
                   className="text-left group"
                 >
                   <div className="flex justify-between gap-gutter-sm mb-gutter-xs">
-                    <span className="font-label text-label-sm text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#A6C8EF] truncate">
+                    <span className="font-label text-label-sm text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#24466F] truncate">
                       <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0] mr-1.5">
                         {v.subject.course_code}
                       </span>
@@ -260,14 +260,14 @@ export function ProgressView() {
                         : 'No marks available'}
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
                         !hasMarks
-                          ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                          ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                           : marksPct >= 88
-                          ? 'bg-[#F2C97D]'
-                          : 'bg-[#A9C6E5] dark:bg-[#A6C8EF]'
+                          ? 'bg-[#F2C97D] dark:bg-[#D69A38]'
+                          : 'bg-[#A9C6E5] dark:bg-[#365F8B]'
                       }`}
                       style={{ width: `${marksPct}%` }}
                     />
@@ -332,7 +332,7 @@ export function ProgressView() {
             </p>
           </div>
 
-          <div className="p-gutter-md rounded bg-[#365F8B]/85 dark:bg-[#25466D] border border-[#F2C97D]/45">
+          <div className="p-gutter-md rounded bg-[#365F8B]/85 dark:bg-[#FEF7E6] border border-[#F2C97D]/45 dark:border-[#D69A38]/40">
             <p className="font-label text-label-sm text-[#F2C97D]">
               Study Focus Logged
             </p>

@@ -176,7 +176,7 @@ export function OverviewView() {
                 B.Tech Sem I
               </p>
             </div>
-            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#76A9E0] border border-[#A9C6E5]/25 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#EBF2FA] text-[#A9C6E5] dark:text-[#24466F] border border-[#A9C6E5]/25 dark:border-[#C5D8EE] flex items-center justify-center shrink-0">
               <MaterialIcon name="library_books" className="text-title-lg" />
             </div>
           </header>
@@ -206,9 +206,9 @@ export function OverviewView() {
               role="status"
               className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${
                 metrics.avgAtt === null
-                  ? 'bg-[#172D50]/55 text-[#DCE5F2] border border-[#A9C6E5]/25'
+                  ? 'bg-[#172D50]/55 text-[#DCE5F2] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#475569] dark:border-[#CBD8E8]'
                   : metrics.avgAtt >= attendanceTarget
-                  ? 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+                  ? 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#E6F0FA] dark:text-[#172D50] dark:border-[#7CA9DB]/50'
                   : 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
               }`}
             >
@@ -241,7 +241,7 @@ export function OverviewView() {
               )}
             </div>
             <div
-              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
+              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden"
               role="progressbar"
               aria-valuenow={metrics.avgAtt ?? 0}
               aria-valuemin={0}
@@ -251,9 +251,9 @@ export function OverviewView() {
               <div
                 className={`h-full rounded-full ${
                   metrics.avgAtt === null
-                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                     : metrics.avgAtt >= attendanceTarget
-                    ? 'bg-[#A9C6E5] dark:bg-[#76A9E0]'
+                    ? 'bg-[#A9C6E5] dark:bg-[#24466F]'
                     : 'bg-[#C65353]'
                 }`}
                 style={{ width: `${metrics.avgAtt ?? 0}%` }}
@@ -274,7 +274,7 @@ export function OverviewView() {
                 8 Subjects Avg
               </p>
             </div>
-            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#25466D] text-[#A9C6E5] dark:text-[#76A9E0] border border-[#A9C6E5]/25 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#EBF2FA] text-[#A9C6E5] dark:text-[#24466F] border border-[#A9C6E5]/25 dark:border-[#C5D8EE] flex items-center justify-center shrink-0">
               <MaterialIcon name="grade" className="text-title-lg" />
             </div>
           </header>
@@ -288,7 +288,7 @@ export function OverviewView() {
               </span>
             </div>
             <div
-              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
+              className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden"
               role="progressbar"
               aria-valuenow={metrics.avgMarks ?? 0}
               aria-valuemin={0}
@@ -298,8 +298,8 @@ export function OverviewView() {
               <div
                 className={`h-full rounded-full ${
                   metrics.avgMarks === null
-                    ? 'bg-[#172D50]/45 dark:bg-[#304563]'
-                    : 'bg-[#7CA9DB] dark:bg-[#A6C8EF]'
+                    ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
+                    : 'bg-[#7CA9DB] dark:bg-[#24466F]'
                 }`}
                 style={{ width: `${metrics.avgMarks ?? 0}%` }}
               />
@@ -324,7 +324,7 @@ export function OverviewView() {
               className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 ${
                 metrics.overdueCount > 0
                   ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
-                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+                  : 'bg-[#7CA9DB]/25 text-white border border-[#A9C6E5]/40 dark:bg-[#E6F0FA] dark:text-[#172D50] dark:border-[#7CA9DB]/50'
               }`}
             >
               {metrics.overdueCount > 0
@@ -339,7 +339,7 @@ export function OverviewView() {
             <button
               type="button"
               onClick={() => setRoute('assignments')}
-              className="font-label text-label-md text-[#A9C6E5] hover:text-white dark:text-[#76A9E0] dark:hover:text-[#A6C8EF] transition-colors duration-150"
+              className="font-label text-label-md text-[#A9C6E5] hover:text-white dark:text-[#24466F] dark:hover:text-[#172D50] transition-colors duration-150"
             >
               Review queue →
             </button>
@@ -394,12 +394,12 @@ export function OverviewView() {
                       <div
                         className={`w-full max-w-[36px] rounded-t transition-colors duration-150 ${
                           hrs === 0
-                            ? 'bg-[#172D50]/50 dark:bg-[#304563]/75'
+                            ? 'bg-[#172D50]/50 dark:bg-[#E2EBF5]'
                             : isToday
-                            ? 'bg-[#F2C97D]'
+                            ? 'bg-[#F2C97D] dark:bg-[#D69A38]'
                             : isPeak
-                            ? 'bg-[#A9C6E5] hover:bg-white dark:bg-[#A6C8EF] dark:hover:bg-white'
-                            : 'bg-[#7CA9DB]/80 hover:bg-[#A9C6E5] dark:bg-[#76A9E0]/75 dark:hover:bg-[#A6C8EF]'
+                            ? 'bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F]'
+                            : 'bg-[#7CA9DB]/80 hover:bg-[#A9C6E5] dark:bg-[#365F8B] dark:hover:bg-[#24466F]'
                         }`}
                         style={{ height: `${Math.max(12, pct)}%` }}
                       />
@@ -437,7 +437,7 @@ export function OverviewView() {
               <button
                 type="button"
                 onClick={() => setRoute('subjects')}
-                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#F2F5FA] hover:bg-[#172D50]/75 dark:hover:bg-[#101F38] font-label text-label-md transition-colors duration-150 whitespace-nowrap"
+                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#172D50] hover:bg-[#172D50]/75 dark:hover:bg-[#E2ECF7] font-label text-label-md transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialIcon name="tune" className="text-title-md" />
                 <span>Academic Details</span>
@@ -460,8 +460,8 @@ export function OverviewView() {
                     key={sub.id}
                     className={`py-gutter-sm px-gutter-sm -mx-gutter-sm rounded flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-150 ${
                       isBelow
-                        ? 'bg-[#C65353]/22'
-                        : 'hover:bg-[#172D50]/28 dark:hover:bg-[#0B1426]/35'
+                        ? 'bg-[#C65353]/22 dark:bg-[#FEF2F2]'
+                        : 'hover:bg-[#172D50]/28 dark:hover:bg-[#F1F6FC]'
                     }`}
                   >
                     <button
@@ -471,11 +471,11 @@ export function OverviewView() {
                     >
                       <div className="flex items-center gap-gutter-sm flex-wrap">
                         {sub.courseCode && (
-                          <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#76A9E0]">
+                          <span className="font-mono text-xs text-[#A9C6E5] dark:text-[#24466F]">
                             {sub.courseCode}
                           </span>
                         )}
-                        <h3 className="font-title text-title-md text-white dark:text-[#F2F5FA] group-hover:text-[#A9C6E5] dark:group-hover:text-[#A6C8EF]">
+                        <h3 className="font-title text-title-md text-white dark:text-[#172D50] group-hover:text-[#A9C6E5] dark:group-hover:text-[#24466F]">
                           {sub.name}
                         </h3>
                         {isBelow && (
@@ -509,16 +509,16 @@ export function OverviewView() {
                             {hasAtt ? `${attPct}% / ${effTarget}%` : 'No data'}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               !hasAtt
-                                ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                                ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                                 : isBelow
                                 ? 'bg-[#C65353]'
                                 : isBorderline
-                                ? 'bg-[#F2C97D]'
-                                : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
+                                ? 'bg-[#F2C97D] dark:bg-[#D69A38]'
+                                : 'bg-[#7CA9DB] dark:bg-[#24466F]'
                             }`}
                             style={{ width: `${attPct}%` }}
                           />
@@ -534,14 +534,14 @@ export function OverviewView() {
                             {hasMarks ? `${marksPct}%` : 'No data'}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               !hasMarks
-                                ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                                ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                                 : marksPct >= 88
-                                ? 'bg-[#A9C6E5] dark:bg-[#A6C8EF]'
-                                : 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
+                                ? 'bg-[#A9C6E5] dark:bg-[#172D50]'
+                                : 'bg-[#7CA9DB] dark:bg-[#365F8B]'
                             }`}
                             style={{ width: `${marksPct}%` }}
                           />
@@ -569,7 +569,7 @@ export function OverviewView() {
                   Subjects requiring immediate attention
                 </p>
               </div>
-              <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#A6C8EF] dark:border-[#304563] font-label text-label-sm tabular-nums shrink-0">
+              <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-[#172D50]/60 text-[#A9C6E5] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE] font-label text-label-sm tabular-nums shrink-0">
                 2h 15m plan
               </span>
             </header>
@@ -605,10 +605,10 @@ export function OverviewView() {
                         }}
                         className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded font-label text-label-sm transition-colors duration-150 shrink-0 whitespace-nowrap ${
                           active
-                            ? 'bg-[#F2C97D] text-[#172D50] font-semibold'
+                            ? 'bg-[#F2C97D] text-[#172D50] dark:bg-[#D69A38] dark:text-white font-semibold'
                             : idx === 0
-                            ? 'bg-[#7CA9DB] text-[#172D50] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:text-[#0B1426] dark:hover:bg-[#A6C8EF] font-semibold'
-                            : 'bg-[#24466F] text-white border border-[#A9C6E5]/35 hover:bg-[#7CA9DB] hover:text-[#172D50] dark:bg-[#1A3152] dark:text-[#F2F5FA] dark:border-[#304563] dark:hover:bg-[#76A9E0] dark:hover:text-[#0B1426]'
+                            ? 'bg-[#7CA9DB] text-[#172D50] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:text-white dark:hover:bg-[#24466F] font-semibold'
+                            : 'bg-[#24466F] text-white border border-[#A9C6E5]/35 hover:bg-[#7CA9DB] hover:text-[#172D50] dark:bg-[#24466F] dark:text-white dark:border-[#24466F] dark:hover:bg-[#172D50]'
                         }`}
                       >
                         <MaterialIcon
@@ -639,7 +639,7 @@ export function OverviewView() {
               <button
                 type="button"
                 onClick={() => setRoute('assignments')}
-                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#F2F5FA] hover:bg-[#365F8B] dark:hover:bg-[#25466D] font-label text-label-md transition-colors duration-150 shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded glademic-card-nested border text-white dark:text-[#172D50] hover:bg-[#365F8B] dark:hover:bg-[#E2ECF7] font-label text-label-md transition-colors duration-150 shrink-0 whitespace-nowrap"
               >
                 <MaterialIcon name="add" className="text-title-md" />
                 <span>Add Assignment</span>
@@ -650,12 +650,12 @@ export function OverviewView() {
               {topDeadlines.map((item) => {
                 const isDone = item.status === 'Completed';
                 const badgeCls = isDone
-                  ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#76A9E0]/20 dark:text-[#A6C8EF] dark:border-[#76A9E0]/35'
+                  ? 'bg-[#7CA9DB]/25 text-[#DCE5F2] border border-[#A9C6E5]/35 dark:bg-[#E6F0FA] dark:text-[#172D50] dark:border-[#7CA9DB]/50'
                   : item.status === 'Overdue'
                   ? 'bg-[#C65353]/85 text-white border border-[#FFB4B4]/40'
                   : item.due === 'Tomorrow'
-                  ? 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40'
-                  : 'bg-[#172D50]/60 text-[#DCE5F2] border border-[#A9C6E5]/25 dark:bg-[#0B1426]/60 dark:text-[#BAC8D9] dark:border-[#304563]';
+                  ? 'bg-[#D69A38]/25 text-[#F7D794] border border-[#F2C97D]/40 dark:bg-[#FEF3C7] dark:text-[#92400E] dark:border-[#F59E0B]/40'
+                  : 'bg-[#172D50]/60 text-[#DCE5F2] border border-[#A9C6E5]/25 dark:bg-[#EEF4FB] dark:text-[#172D50] dark:border-[#C5D8EE]';
 
                 return (
                   <li
@@ -667,7 +667,7 @@ export function OverviewView() {
                         type="checkbox"
                         checked={isDone}
                         onChange={() => toggleAssignmentStatus(item.id)}
-                        className="rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#76A9E0] shrink-0"
+                        className="rounded border-[#A9C6E5]/50 accent-[#7CA9DB] dark:accent-[#172D50] shrink-0"
                         aria-label={`Mark ${item.title} completed`}
                       />
                       <div className="min-w-0">
@@ -705,7 +705,7 @@ export function OverviewView() {
             <CardAmbientBackdrop variant={2} tone="navy" />
             <header className="flex items-start justify-between gap-gutter-sm">
               <div className="flex items-center gap-gutter-sm">
-                <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#76A9E0] text-[#A9C6E5] dark:text-[#0B1426] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded bg-[#365F8B] dark:bg-[#172D50] text-[#A9C6E5] dark:text-white flex items-center justify-center shrink-0">
                   <MaterialIcon name="auto_awesome" className="text-title-lg" />
                 </div>
                 <div>
@@ -721,7 +721,7 @@ export function OverviewView() {
 
             <ul className="flex flex-col gap-gutter-sm">
               {metrics.belowTargetSubjects.length > 0 ? (
-                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#F1F6FC] border border-[#A9C6E5]/25 dark:border-[#D3E0F0] flex items-start gap-gutter-sm">
                   <MaterialIcon name="warning" className="text-[#F2C97D] text-title-lg shrink-0" />
                   <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                     {metrics.belowTargetSubjects[0].name} is at{' '}
@@ -736,7 +736,7 @@ export function OverviewView() {
                   </p>
                 </li>
               ) : (
-                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+                <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#F1F6FC] border border-[#A9C6E5]/25 dark:border-[#D3E0F0] flex items-start gap-gutter-sm">
                   <MaterialIcon name="check_circle" className="text-[#A9C6E5] dark:text-[#76A9E0] text-title-lg shrink-0" />
                   <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                     All 8 official subjects are meeting the {attendanceTarget}% attendance threshold.
@@ -744,7 +744,7 @@ export function OverviewView() {
                 </li>
               )}
 
-              <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#0B1426]/65 border border-[#A9C6E5]/25 dark:border-[#304563] flex items-start gap-gutter-sm">
+              <li className="p-gutter-sm rounded bg-[#24466F]/80 dark:bg-[#F1F6FC] border border-[#A9C6E5]/25 dark:border-[#D3E0F0] flex items-start gap-gutter-sm">
                 <MaterialIcon name="schedule" className="text-[#A9C6E5] dark:text-[#76A9E0] text-title-lg shrink-0" />
                 <p className="font-body text-body-sm text-white dark:text-[#F2F5FA]">
                   {overdueAssignment
@@ -758,7 +758,7 @@ export function OverviewView() {
               <button
                 type="button"
                 onClick={() => setRoute('assistant')}
-                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] text-[#172D50] font-label text-label-md font-semibold hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:text-[#0B1426] dark:hover:bg-[#A6C8EF] transition-colors duration-150 w-full sm:w-auto whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] text-[#172D50] font-label text-label-md font-semibold hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:text-white dark:hover:bg-[#24466F] transition-colors duration-150 w-full sm:w-auto whitespace-nowrap"
               >
                 <MaterialIcon name="chat" className="text-title-md" />
                 <span>Open AI Study Assistant</span>

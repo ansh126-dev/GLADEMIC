@@ -159,7 +159,7 @@ export function MentorProfileView() {
         <button
           type="button"
           onClick={() => setRoute(role === 'student' ? 'student-profile' : 'overview')}
-          className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
+          className="px-gutter-md py-gutter-sm rounded bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-md font-semibold transition-colors duration-150"
         >
           {role === 'student' ? 'Go to My Student Profile' : 'Return to Dashboard'}
         </button>
@@ -404,7 +404,7 @@ export function MentorProfileView() {
               onClick={() => fileInputRef.current?.click()}
               aria-label="Change Profile Picture"
               title="Change Profile Picture"
-              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] border-2 border-[#24466F] dark:border-[#1A3152] flex items-center justify-center shadow-sm transition-colors duration-150"
+              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#7CA9DB] hover:bg-[#A9C6E5] dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white border-2 border-[#24466F] dark:border-white flex items-center justify-center shadow-sm transition-colors duration-150"
             >
               <Camera className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -445,7 +445,7 @@ export function MentorProfileView() {
                 <button
                   type="button"
                   onClick={handleRemovePhoto}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#DCE5F2] dark:text-[#BAC8D9] hover:text-[#FFB4B4] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#DCE5F2] dark:text-[#475569] hover:text-[#FFB4B4] dark:hover:text-[#B91C1C] transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Remove</span>
@@ -698,7 +698,7 @@ export function MentorProfileView() {
                     type="button"
                     disabled={isUpdatingPassword}
                     onClick={handlePasswordUpdate}
-                    className="px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
+                    className="px-3 py-1.5 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-sm font-semibold transition-colors disabled:opacity-60"
                   >
                     {isUpdatingPassword ? 'Updating...' : 'Update Password'}
                   </button>
@@ -930,7 +930,7 @@ export function MentorProfileView() {
               </thead>
               <tbody className="divide-y divide-[#A9C6E5]/20 dark:divide-[#304563] font-body text-body-sm">
                 {cohortStats.perStudent.map((stu) => (
-                  <tr key={stu.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#0B1426]/35 transition-colors">
+                  <tr key={stu.id} className="hover:bg-[#172D50]/25 dark:hover:bg-[#F1F6FC] transition-colors">
                     <td className="py-3 pr-4 font-medium text-white dark:text-[#F2F5FA]">{stu.name}</td>
                     <td className="py-3 px-4 font-mono text-[#DCE5F2] dark:text-[#BAC8D9] tabular-nums whitespace-nowrap">
                       {stu.rollNo}

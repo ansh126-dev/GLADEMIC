@@ -8,21 +8,23 @@ import React, {
   useState,
 } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
+import { collection, limit, onSnapshot, query, where } from 'firebase/firestore';
 import { OFFICIAL_COURSE_CATALOG, OFFICIAL_FACULTY_MAP } from '../data/initialAcademicData';
 import {
   buildSubjectDocumentId,
   computeSubjectViews,
+  correctAttendanceEntry,
   createAssignmentEntry,
-  createAttendanceEntry,
   createMarkEntry,
   deleteAssignmentEntry,
-  deleteAttendanceEntry,
   deleteMarkEntry,
+  normalizeAttendanceDoc,
+  submitClassAttendanceBatch,
   toLegacyAssignmentItems,
   toLegacySubjectItems,
   toggleAssignmentEntry,
-  toggleAttendanceEntry,
   updateSubjectSettings,
+  type SubmitAttendanceBatchResult,
 } from '../lib/academicRepository';
 import {
   buildDefaultSubjects,
@@ -36,10 +38,17 @@ import {
   type MentorRegistrationInput,
   type StudentRegistrationInput,
 } from '../lib/authService';
-import { auth, FIREBASE_CONSTRAINTS } from '../lib/firebase';
+import {
+  auth,
+  db,
+  FIREBASE_CONSTRAINTS,
+  handleFirestoreError,
+  OperationType,
+} from '../lib/firebase';
 import type {
   AssignmentEntity,
   AttendanceEntity,
+  AttendanceStatus,
   ChatMessage,
   FacultyRecord,
   MarkEntity,
@@ -96,6 +105,7 @@ const VALID_ROUTES: ScreenRoute[] = [
   'overview',
   'subjects',
   'subject-detail',
+  'attendance',
   'assignments',
   'progress',
   'assistant',
@@ -179,13 +189,21 @@ interface GlademicContextValue {
   activeSubjectViews: SubjectComputedView[];
   selectedSubjectId: string;
   openSubjectDetails: (subjectId: string) => void;
-  // Granular Academic CRUD Mutations
-  addAttendanceRecord: (
-    subjectId: string,
-    input: { date: string; present: boolean; note?: string }
-  ) => Promise<void>;
-  toggleAttendanceRecord: (record: AttendanceEntity) => Promise<void>;
-  removeAttendanceRecord: (id: string) => Promise<void>;
+  // Teacher-Controlled Attendance Mutations (Mentor Role Only)
+  submitMentorAttendanceBatch: (input: {
+    courseCode: string;
+    date: string;
+    session: string;
+    defaultNote?: string;
+    entries: Array<{ studentId: string; status: AttendanceStatus; note?: string }>;
+  }) => Promise<SubmitAttendanceBatchResult>;
+  correctMentorAttendanceRecord: (input: {
+    record: AttendanceEntity;
+    nextStatus: AttendanceStatus;
+    reason: string;
+    note?: string;
+  }) => Promise<AttendanceEntity>;
+  // Granular Academic CRUD Mutations (Marks / Assignments / Subject Target)
   addMarkRecord: (
     subjectId: string,
     input: { title: string; score: number; maximum: number; recorded_at?: string }
@@ -196,9 +214,6 @@ interface GlademicContextValue {
     targetAttendance: number,
     quizStatus?: string
   ) => Promise<void>;
-  // Assignment & Quick Actions
-  markPresent: (subjectId: string) => Promise<void>;
-  markAbsent: (subjectId: string) => Promise<void>;
   adjustMarks: (subjectId: string, delta: number) => Promise<void>;
   addAssignment: (
     title: string,
@@ -422,6 +437,73 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, [syncUserProfileState]);
 
+  // Real-time Firestore listener so student attendance dashboards & mentor logs stay auto-updated
+  useEffect(() => {
+    if (!authReady || !firebaseUser?.uid || !role) return;
+
+    const scopeField = role === 'mentor' ? 'assigned_mentor_id' : 'owner_id';
+    const q = query(
+      collection(db, 'attendance'),
+      where(scopeField, '==', firebaseUser.uid),
+      limit(role === 'mentor' ? 1000 : 500)
+    );
+
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const nextAttendance = snapshot.docs
+          .map((d) => normalizeAttendanceDoc(d.id, d.data() as Record<string, unknown>))
+          .sort((a, b) => {
+            const dateCmp = b.date.localeCompare(a.date);
+            return dateCmp !== 0 ? dateCmp : b.markedAtIso.localeCompare(a.markedAtIso);
+          });
+        setAttendanceEntities(nextAttendance);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, 'attendance');
+      }
+    );
+
+    return () => unsubscribe();
+  }, [authReady, firebaseUser?.uid, role]);
+
+  // Keep student summary arrays synchronized reactively whenever normalized collections change
+  useEffect(() => {
+    if (!role || subjectEntities.length === 0) return;
+    setStudents((prev) => {
+      if (prev.length === 0) return prev;
+      let anyUpdated = false;
+      const next = prev.map((stu) => {
+        const stuSubs = subjectEntities.filter((s) => s.owner_id === stu.id);
+        if (stuSubs.length === 0) return stu;
+        const stuAtt = attendanceEntities.filter((a) => a.owner_id === stu.id);
+        const stuMrk = markEntities.filter((m) => m.owner_id === stu.id);
+        const stuAsg = assignmentEntities.filter((a) => a.owner_id === stu.id);
+        const views = computeSubjectViews(
+          stuSubs,
+          stuAtt,
+          stuMrk,
+          stuAsg,
+          facultyDirectory
+        );
+        anyUpdated = true;
+        return {
+          ...stu,
+          subjects: toLegacySubjectItems(views),
+          assignments: toLegacyAssignmentItems(stuAsg, stuSubs),
+        };
+      });
+      return anyUpdated ? next : prev;
+    });
+  }, [
+    role,
+    subjectEntities,
+    attendanceEntities,
+    markEntities,
+    assignmentEntities,
+    facultyDirectory,
+  ]);
+
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -482,6 +564,15 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
     return students.find((s) => s.id === activeStudentId) || students[0];
   }, [students, activeStudentId]);
 
+  useEffect(() => {
+    if (!role) {
+      setNotifications([]);
+      return;
+    }
+    const target = activeStudent?.attendanceTarget ?? attendanceTarget;
+    setNotifications(buildNotificationsFromStudent(activeStudent, target));
+  }, [role, activeStudent, attendanceTarget, buildNotificationsFromStudent]);
+
   // Dynamically derive the 8 SubjectComputedView cards for the active student (or mentor curriculum view when 0 assigned students)
   const activeSubjectViews = useMemo<SubjectComputedView[]>(() => {
     if (activeStudent) {
@@ -498,7 +589,6 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
           facultyDirectory
         );
       }
-      // Fallback only if Firestore /subjects wasn't populated yet
       const fallbackSubjects: SubjectEntity[] = activeStudent.subjects.map((sub, idx) => {
         const cat = OFFICIAL_COURSE_CATALOG[idx];
         return {
@@ -547,7 +637,6 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
     facultyDirectory,
   ]);
 
-  // Synchronizes activeStudent's legacy summary arrays whenever normalized Firestore collections mutate
   const syncLegacyStudentFromCollections = useCallback(
     (
       studentId: string,
@@ -573,22 +662,15 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
       setStudents((prev) =>
         prev.map((s) => {
           if (s.id !== studentId) return s;
-          const updatedStudent: StudentRecord = {
+          return {
             ...s,
             subjects: legacySubs.length > 0 ? legacySubs : s.subjects,
             assignments: legacyAsg,
           };
-          setNotifications(
-            buildNotificationsFromStudent(
-              updatedStudent,
-              updatedStudent.attendanceTarget ?? attendanceTarget
-            )
-          );
-          return updatedStudent;
         })
       );
     },
-    [attendanceTarget, buildNotificationsFromStudent, facultyDirectory]
+    [facultyDirectory]
   );
 
   const setRoute = (nextRoute: ScreenRoute) => {
@@ -770,60 +852,86 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
     [activeStudent?.id, subjectEntities]
   );
 
-  const addAttendanceRecord = async (
-    subjectId: string,
-    input: { date: string; present: boolean; note?: string }
-  ) => {
-    const subject = findSubjectEntity(subjectId);
-    if (!subject || !subject.owner_id) return;
-    const created = await createAttendanceEntry({
-      subject,
-      date: input.date,
-      present: input.present,
-      note: input.note,
-    });
-    const nextAttendance = [created, ...attendanceEntities].sort((a, b) =>
-      b.date.localeCompare(a.date)
-    );
-    setAttendanceEntities(nextAttendance);
-    syncLegacyStudentFromCollections(
-      subject.owner_id,
-      subjectEntities,
-      nextAttendance,
-      markEntities,
-      assignmentEntities
-    );
-  };
+  // Teacher-Controlled Batch Attendance Submission (Mentor Role Strictly Required)
+  const submitMentorAttendanceBatch = async (input: {
+    courseCode: string;
+    date: string;
+    session: string;
+    defaultNote?: string;
+    entries: Array<{ studentId: string; status: AttendanceStatus; note?: string }>;
+  }): Promise<SubmitAttendanceBatchResult> => {
+    if (role !== 'mentor' || !mentorProfile || !firebaseUser?.uid) {
+      throw new Error('Only authorized faculty mentors can record class attendance.');
+    }
 
-  const toggleAttendanceRecord = async (record: AttendanceEntity) => {
-    const updated = await toggleAttendanceEntry(record);
-    const nextAttendance = attendanceEntities.map((a) =>
-      a.id === updated.id ? updated : a
-    );
-    setAttendanceEntities(nextAttendance);
-    syncLegacyStudentFromCollections(
-      record.owner_id,
-      subjectEntities,
-      nextAttendance,
-      markEntities,
-      assignmentEntities
-    );
-  };
+    const batchEntries = input.entries
+      .map((entry) => {
+        const subject = subjectEntities.find(
+          (s) => s.owner_id === entry.studentId && s.course_code === input.courseCode
+        );
+        if (!subject) return null;
+        return {
+          studentId: entry.studentId,
+          subject,
+          status: entry.status,
+          note: entry.note,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
 
-  const removeAttendanceRecord = async (id: string) => {
-    const target = attendanceEntities.find((a) => a.id === id);
-    await deleteAttendanceEntry(id);
-    const nextAttendance = attendanceEntities.filter((a) => a.id !== id);
-    setAttendanceEntities(nextAttendance);
-    if (target) {
-      syncLegacyStudentFromCollections(
-        target.owner_id,
-        subjectEntities,
-        nextAttendance,
-        markEntities,
-        assignmentEntities
+    if (batchEntries.length === 0) {
+      throw new Error(
+        'No enrolled subject records found for the selected students. Please ensure students have linked your Mentor UID.'
       );
     }
+
+    const result = await submitClassAttendanceBatch({
+      mentorUid: firebaseUser.uid,
+      mentorName: mentorProfile.name,
+      date: input.date,
+      session: input.session,
+      defaultNote: input.defaultNote,
+      entries: batchEntries,
+    });
+
+    if (result.createdRecords.length > 0) {
+      setAttendanceEntities((prev) => {
+        const merged = [...result.createdRecords, ...prev];
+        return merged.sort((a, b) => {
+          const dateCmp = b.date.localeCompare(a.date);
+          return dateCmp !== 0 ? dateCmp : b.markedAtIso.localeCompare(a.markedAtIso);
+        });
+      });
+    }
+
+    return result;
+  };
+
+  // Authorized Mentor Attendance Correction with Audit History
+  const correctMentorAttendanceRecord = async (input: {
+    record: AttendanceEntity;
+    nextStatus: AttendanceStatus;
+    reason: string;
+    note?: string;
+  }): Promise<AttendanceEntity> => {
+    if (role !== 'mentor' || !mentorProfile || !firebaseUser?.uid) {
+      throw new Error('Only authorized faculty mentors can modify submitted attendance records.');
+    }
+
+    const updated = await correctAttendanceEntry({
+      record: input.record,
+      nextStatus: input.nextStatus,
+      mentorUid: firebaseUser.uid,
+      mentorName: mentorProfile.name,
+      reason: input.reason,
+      note: input.note,
+    });
+
+    setAttendanceEntities((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item))
+    );
+
+    return updated;
   };
 
   const addMarkRecord = async (
@@ -895,22 +1003,6 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
       markEntities,
       assignmentEntities
     );
-  };
-
-  const markPresent = async (subjectId: string) => {
-    await addAttendanceRecord(subjectId, {
-      date: new Date().toISOString().slice(0, 10),
-      present: true,
-      note: 'Class attended',
-    });
-  };
-
-  const markAbsent = async (subjectId: string) => {
-    await addAttendanceRecord(subjectId, {
-      date: new Date().toISOString().slice(0, 10),
-      present: false,
-      note: 'Class missed',
-    });
   };
 
   const adjustMarks = async (subjectId: string, delta: number) => {
@@ -1072,8 +1164,8 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
     const stuAsg = assignmentEntities.filter((a) => a.owner_id === stuId);
     const stuSubs = subjectEntities.filter((s) => s.owner_id === stuId);
 
+    // Teacher-controlled attendance is intentionally NEVER deleted by student reset
     await Promise.all([
-      ...stuAtt.map((a) => deleteAttendanceEntry(a.id)),
       ...stuMrk.map((m) => deleteMarkEntry(m.id)),
       ...stuAsg.map((a) => deleteAssignmentEntry(a.id)),
       ...stuSubs.map((s) =>
@@ -1081,7 +1173,15 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
       ),
     ]);
 
-    const freshSubjects = buildDefaultSubjects();
+    const viewsAfterReset = computeSubjectViews(
+      stuSubs.map((s) => ({ ...s, target_attendance: 75, quiz_status: '' })),
+      stuAtt,
+      [],
+      [],
+      facultyDirectory
+    );
+    const freshSubjects =
+      viewsAfterReset.length > 0 ? toLegacySubjectItems(viewsAfterReset) : buildDefaultSubjects();
     const freshHours = [0, 0, 0, 0, 0, 0, 0];
     await persistStudentDocPatch(stuId, {
       subjects: freshSubjects,
@@ -1096,11 +1196,10 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
         : s
     );
     setSubjectEntities(nextSubs);
-    setAttendanceEntities((prev) => prev.filter((a) => a.owner_id !== stuId));
     setMarkEntities((prev) => prev.filter((m) => m.owner_id !== stuId));
     setAssignmentEntities((prev) => prev.filter((a) => a.owner_id !== stuId));
     setAttendanceTargetState(75);
-    syncLegacyStudentFromCollections(stuId, nextSubs, [], [], []);
+    syncLegacyStudentFromCollections(stuId, nextSubs, stuAtt, [], []);
     setStudents((prev) =>
       prev.map((s) =>
         s.id === stuId
@@ -1149,14 +1248,11 @@ export function GlademicProvider({ children }: { children: React.ReactNode }) {
         activeSubjectViews,
         selectedSubjectId,
         openSubjectDetails,
-        addAttendanceRecord,
-        toggleAttendanceRecord,
-        removeAttendanceRecord,
+        submitMentorAttendanceBatch,
+        correctMentorAttendanceRecord,
         addMarkRecord,
         removeMarkRecord,
         updateSubjectTarget,
-        markPresent,
-        markAbsent,
         adjustMarks,
         addAssignment,
         toggleAssignmentStatus,

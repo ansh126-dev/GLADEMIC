@@ -229,32 +229,73 @@ service cloud.firestore {
     function isValidAttendance(data) {
       return data.keys().hasAll([
           'id',
+          'studentId',
+          'subjectId',
           'subject_id',
           'owner_id',
+          'courseCode',
           'assigned_mentor_id',
           'date',
+          'session',
+          'status',
           'present',
+          'markedBy',
+          'markedByName',
+          'markedAt',
           'note',
-          'createdAt'
+          'editHistory',
+          'lastEditedBy',
+          'lastEditedByName',
+          'lastEditedAt',
+          'createdAt',
+          'updatedAt'
         ]) &&
         data.keys().hasOnly([
           'id',
+          'studentId',
+          'subjectId',
           'subject_id',
           'owner_id',
+          'courseCode',
           'assigned_mentor_id',
           'date',
+          'session',
+          'status',
           'present',
+          'markedBy',
+          'markedByName',
+          'markedAt',
           'note',
-          'createdAt'
+          'editHistory',
+          'lastEditedBy',
+          'lastEditedByName',
+          'lastEditedAt',
+          'createdAt',
+          'updatedAt'
         ]) &&
         isValidId(data.id) &&
-        isValidId(data.subject_id) &&
-        isValidId(data.owner_id) &&
-        data.assigned_mentor_id is string && data.assigned_mentor_id.size() <= 128 &&
-        data.date is string && data.date.size() >= 8 && data.date.size() <= 24 &&
+        isValidId(data.studentId) &&
+        data.studentId == data.owner_id &&
+        isValidId(data.subjectId) &&
+        data.subjectId == data.subject_id &&
+        data.courseCode is string && data.courseCode.size() >= 2 && data.courseCode.size() <= 24 &&
+        isValidId(data.assigned_mentor_id) &&
+        data.date is string && data.date.size() >= 8 && data.date.size() <= 24 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.session is string && data.session.size() >= 1 && data.session.size() <= 32 &&
+        data.status in ['Present', 'Absent'] &&
         data.present is bool &&
+        data.present == (data.status == 'Present') &&
+        isValidId(data.markedBy) &&
+        data.markedByName is string && data.markedByName.size() >= 1 && data.markedByName.size() <= 100 &&
+        data.markedAt is timestamp &&
         data.note is string && data.note.size() <= 160 &&
-        data.createdAt is timestamp;
+        data.editHistory is list && data.editHistory.size() <= 25 &&
+        (data.editHistory.size() == 0 || (data.editHistory[0] is map && data.editHistory[data.editHistory.size() - 1] is map)) &&
+        data.lastEditedBy is string && data.lastEditedBy.size() <= 128 &&
+        data.lastEditedByName is string && data.lastEditedByName.size() <= 100 &&
+        data.lastEditedAt is timestamp &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
     }
 
     function isValidMark(data) {
@@ -337,7 +378,8 @@ service cloud.firestore {
         ownerUid == request.auth.uid ||
         (isVerifiedMentor() && (
           assignedMentorUid == request.auth.uid ||
-          get(/databases/$(database)/documents/students/$(ownerUid)).data.assignedMentorId == request.auth.uid
+          (exists(/databases/$(database)/documents/students/$(ownerUid)) &&
+            get(/databases/$(database)/documents/students/$(ownerUid)).data.assignedMentorId == request.auth.uid)
         ))
       );
     }
@@ -347,7 +389,8 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/subjects/$(subjectId)) &&
         get(/databases/$(database)/documents/subjects/$(subjectId)).data.owner_id == ownerUid && (
           get(/databases/$(database)/documents/subjects/$(subjectId)).data.assigned_mentor_id == request.auth.uid ||
-          get(/databases/$(database)/documents/students/$(ownerUid)).data.assignedMentorId == request.auth.uid
+          (exists(/databases/$(database)/documents/students/$(ownerUid)) &&
+            get(/databases/$(database)/documents/students/$(ownerUid)).data.assignedMentorId == request.auth.uid)
         );
     }
 
@@ -462,17 +505,25 @@ service cloud.firestore {
 
       allow list: if isSignedIn() && (
         resource.data.owner_id == request.auth.uid ||
-        (isVerifiedMentor() && resource.data.assigned_mentor_id == request.auth.uid)
+        (isVerifiedMentor() && (
+          resource.data.assigned_mentor_id == request.auth.uid ||
+          (exists(/databases/$(database)/documents/students/$(resource.data.owner_id)) &&
+            get(/databases/$(database)/documents/students/$(resource.data.owner_id)).data.assignedMentorId == request.auth.uid)
+        ))
       );
 
       allow create: if isSignedIn() &&
         isValidId(subjectId) &&
         isValidSubject(incoming()) &&
         incoming().id == subjectId &&
-        incoming().owner_id == request.auth.uid &&
         incoming().createdAt == request.time &&
-        incoming().updatedAt == request.time &&
-        isVerifiedStudent();
+        incoming().updatedAt == request.time && (
+          (incoming().owner_id == request.auth.uid && isVerifiedStudent()) ||
+          (isVerifiedMentor() &&
+            incoming().assigned_mentor_id == request.auth.uid &&
+            exists(/databases/$(database)/documents/students/$(incoming().owner_id)) &&
+            get(/databases/$(database)/documents/students/$(incoming().owner_id)).data.assignedMentorId == request.auth.uid)
+        );
 
       allow update: if isSignedIn() &&
         isValidId(subjectId) &&
@@ -491,10 +542,12 @@ service cloud.firestore {
           ])) ||
           (isVerifiedMentor() && (
             existing().assigned_mentor_id == request.auth.uid ||
-            get(/databases/$(database)/documents/students/$(existing().owner_id)).data.assignedMentorId == request.auth.uid
+            (exists(/databases/$(database)/documents/students/$(existing().owner_id)) &&
+              get(/databases/$(database)/documents/students/$(existing().owner_id)).data.assignedMentorId == request.auth.uid)
           ) && incoming().diff(existing()).affectedKeys().hasOnly([
             'target_attendance',
             'quiz_status',
+            'assigned_mentor_id',
             'faculty_profile_photo',
             'updatedAt'
           ]))
@@ -503,7 +556,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // --- Attendance Collection ---
+    // --- Teacher-Controlled Attendance Collection (Students are strictly READ-ONLY) ---
     match /attendance/{attendanceId} {
       allow get: if isValidId(attendanceId) && canReadAcademicRecord(existing().owner_id, existing().assigned_mentor_id);
 
@@ -516,38 +569,61 @@ service cloud.firestore {
         isValidId(attendanceId) &&
         isValidAttendance(incoming()) &&
         incoming().id == attendanceId &&
-        incoming().createdAt == request.time && (
-          (incoming().owner_id == request.auth.uid &&
-            exists(/databases/$(database)/documents/subjects/$(incoming().subject_id)) &&
-            get(/databases/$(database)/documents/subjects/$(incoming().subject_id)).data.owner_id == request.auth.uid) ||
-          canMentorAccessSubject(incoming().subject_id, incoming().owner_id)
-        );
+        incoming().markedBy == request.auth.uid &&
+        incoming().assigned_mentor_id == request.auth.uid &&
+        incoming().markedAt == request.time &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().lastEditedAt == request.time &&
+        incoming().lastEditedBy == '' &&
+        incoming().lastEditedByName == '' &&
+        incoming().editHistory.size() == 0 &&
+        canMentorAccessSubject(incoming().subjectId, incoming().studentId);
 
       allow update: if isSignedIn() &&
         isValidId(attendanceId) &&
         isValidAttendance(incoming()) &&
         incoming().id == existing().id &&
-        incoming().subject_id == existing().subject_id &&
         incoming().owner_id == existing().owner_id &&
-        incoming().createdAt == existing().createdAt && (
-          (existing().owner_id == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
-            'present',
-            'date',
-            'note',
-            'assigned_mentor_id'
-          ])) ||
-          (canMentorAccessSubject(existing().subject_id, existing().owner_id) && incoming().diff(existing()).affectedKeys().hasOnly([
-            'present',
-            'date',
-            'note'
-          ]))
+        incoming().subject_id == existing().subject_id &&
+        incoming().date == existing().date &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().lastEditedBy == request.auth.uid &&
+        incoming().lastEditedAt == request.time &&
+        incoming().updatedAt == request.time &&
+        canMentorAccessSubject(existing().subject_id, existing().owner_id) && (
+          (
+            'markedBy' in existing() &&
+            incoming().studentId == existing().studentId &&
+            incoming().subjectId == existing().subjectId &&
+            incoming().courseCode == existing().courseCode &&
+            incoming().assigned_mentor_id == existing().assigned_mentor_id &&
+            incoming().session == existing().session &&
+            incoming().markedBy == existing().markedBy &&
+            incoming().markedByName == existing().markedByName &&
+            incoming().markedAt == existing().markedAt &&
+            incoming().editHistory.size() == existing().editHistory.size() + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'present',
+              'note',
+              'editHistory',
+              'lastEditedBy',
+              'lastEditedByName',
+              'lastEditedAt',
+              'updatedAt'
+            ])
+          ) || (
+            !('markedBy' in existing()) &&
+            incoming().studentId == existing().owner_id &&
+            incoming().subjectId == existing().subject_id &&
+            incoming().assigned_mentor_id == request.auth.uid &&
+            incoming().markedBy == request.auth.uid &&
+            incoming().editHistory.size() == 1
+          )
         );
 
-      allow delete: if isSignedIn() &&
-        isValidId(attendanceId) && (
-          existing().owner_id == request.auth.uid ||
-          canMentorAccessSubject(existing().subject_id, existing().owner_id)
-        );
+      allow delete: if false;
     }
 
     // --- Marks Collection ---

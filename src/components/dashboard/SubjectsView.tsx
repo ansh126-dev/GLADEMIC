@@ -236,7 +236,7 @@ export function SubjectsView() {
                     </div>
 
                     <div
-                      className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#0B1426]/65 overflow-hidden"
+                      className="w-full h-2 rounded-full bg-[#172D50]/65 dark:bg-[#E2EBF5] overflow-hidden"
                       role="progressbar"
                       aria-valuenow={hasAttendance ? attendancePercentage : 0}
                       aria-valuemin={0}
@@ -246,9 +246,9 @@ export function SubjectsView() {
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           !hasAttendance
-                            ? 'bg-[#172D50]/45 dark:bg-[#304563]'
+                            ? 'bg-[#172D50]/45 dark:bg-[#CBD8E8]'
                             : targetMet
-                            ? 'bg-[#7CA9DB] dark:bg-[#76A9E0]'
+                            ? 'bg-[#7CA9DB] dark:bg-[#24466F]'
                             : 'bg-[#C65353]'
                         }`}
                         style={{
@@ -337,7 +337,7 @@ export function SubjectsView() {
                 <button
                   type="button"
                   onClick={() => openSubjectDetails(subject.id)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#76A9E0] dark:hover:bg-[#A6C8EF] text-[#172D50] dark:text-[#0B1426] font-label text-label-md font-semibold transition-colors duration-150"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-[#A9C6E5] hover:bg-white dark:bg-[#172D50] dark:hover:bg-[#24466F] text-[#172D50] dark:text-white font-label text-label-md font-semibold transition-colors duration-150"
                 >
                   <span>More Details</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
