@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #153B35;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E9F1EC;
+  --color-on-primary-container: #153B35;
+  --color-secondary: #247A64;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E9F1EC;
+  --color-on-secondary-container: #153B35;
+  --color-accent: #247A64;
+  --color-on-accent: #FFFFFF;
+  --color-accent-container: #E9F1EC;
+  --color-on-accent-container: #153B35;
+  --color-surface: #FAF9F6;
+  --color-on-surface: #343B39;
+  --color-on-surface-variant: #737D78;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F5F2;
+  --color-surface-container: #E9F1EC;
+  --color-outline: #D2DBD5;
+  --color-outline-variant: #E4E9E5;
+  --color-warning: #D69A38;
+  --color-on-warning: #2A1E08;
+  --color-warning-container: #FBF1DF;
+  --color-on-warning-container: #7C5310;
+  --color-error: #C65353;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FBEAEA;
+  --color-on-error-container: #8A2C2C;
+  --color-success: #23865B;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E9F1EC;
+  --color-on-success-container: #153B35;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-display-lg: 2.25rem;
+  --text-display-lg--line-height: 2.75rem;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.25rem;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.25rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.5rem;
+  --text-title-lg: 1rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-md: 0.875rem;
+  --text-title-md--line-height: 1.25rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.125rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-primary-container: #20362F;
+  --color-on-primary-container: #F1F5F2;
+  --color-secondary-container: #213B33;
+  --color-on-secondary-container: #86CDB2;
+  --color-accent-container: #213B33;
+  --color-on-accent-container: #86CDB2;
+  --color-surface: #101B18;
+  --color-on-surface: #F1F5F2;
+  --color-on-surface-variant: #A6B4AC;
+  --color-surface-container-lowest: #1A2924;
+  --color-surface-container-low: #14221D;
+  --color-surface-container: #22352E;
+  --color-outline: #3C5248;
+  --color-outline-variant: #30443B;
+  --color-warning-container: #382A14;
+  --color-on-warning-container: #F2C97D;
+  --color-error-container: #3B1D1D;
+  --color-on-error-container: #F2A5A5;
+  --color-success-container: #1B3B2E;
+  --color-on-success-container: #86CDB2;
+}
+
+body {
+  background-color: #FAF9F6;
+  color: #343B39;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+html.dark body {
+  background-color: #101B18;
+  color: #F1F5F2;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ============================================================================
+   GLADEMIC Ambient Motion, Floating Card Backdrops & Cursor Spotlight
+   ============================================================================ */
+
+@keyframes glademicFloatSlow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate3d(10px, -14px, 0) rotate(6deg) scale(1.03);
+  }
+  66% {
+    transform: translate3d(-8px, 8px, 0) rotate(-4deg) scale(0.98);
+  }
+}
+
+@keyframes glademicFloatReverse {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+  40% {
+    transform: translate3d(-12px, 10px, 0) rotate(-8deg) scale(1.04);
+  }
+  75% {
+    transform: translate3d(9px, -10px, 0) rotate(5deg) scale(0.97);
+  }
+}
+
+@keyframes glademicOrbitGentle {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(14px, -8px, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(4px, 12px, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(-12px, 4px, 0) rotate(270deg);
+  }
+}
+
+@keyframes glademicParticleDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(0.92);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) scale(1.12);
+    opacity: 0.72;
+  }
+}
+
+@keyframes glademicPulseSoft {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.animate-glademic-float-slow {
+  animation: glademicFloatSlow 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glademic-float-reverse {
+  animation: glademicFloatReverse 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glademic-orbit {
+  animation: glademicOrbitGentle 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-glademic-particle {
+  animation: glademicParticleDrift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-glademic-pulse-soft {
+  animation: glademicPulseSoft 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Card shell: isolates ambient backdrop behind card content cleanly */
+.glademic-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glademic-card > :not(.glademic-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.glademic-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .glademic-card:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 12px 28px -12px rgba(21, 59, 53, 0.14),
+      0 2px 8px -2px rgba(36, 122, 100, 0.08);
+  }
+
+  html.dark .glademic-card:hover {
+    box-shadow:
+      0 16px 32px -14px rgba(0, 0, 0, 0.55),
+      0 0 22px -8px rgba(85, 184, 154, 0.18);
+  }
+}
+
+/* Interactive Cursor Spotlight & Trailing Halo */
+.glademic-cursor-halo {
+  background: radial-gradient(
+    circle at center,
+    rgba(36, 122, 100, 0.14) 0%,
+    rgba(134, 205, 178, 0.08) 42%,
+    rgba(36, 122, 100, 0) 72%
+  );
+  transition:
+    opacity 220ms ease,
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .glademic-cursor-halo {
+  background: radial-gradient(
+    circle at center,
+    rgba(85, 184, 154, 0.19) 0%,
+    rgba(134, 205, 178, 0.09) 44%,
+    rgba(85, 184, 154, 0) 72%
+  );
+}
+
+.glademic-cursor-core {
+  background: radial-gradient(
+    circle at center,
+    rgba(36, 122, 100, 0.24) 0%,
+    rgba(36, 122, 100, 0.09) 50%,
+    rgba(36, 122, 100, 0) 75%
+  );
+  transition: opacity 180ms ease;
+}
+
+html.dark .glademic-cursor-core {
+  background: radial-gradient(
+    circle at center,
+    rgba(134, 205, 178, 0.32) 0%,
+    rgba(85, 184, 154, 0.13) 50%,
+    rgba(85, 184, 154, 0) 75%
+  );
+}
+
+/* Lighter intensity on small viewports */
+@media (max-width: 767px) {
+  .glademic-backdrop {
+    opacity: 0.7;
+  }
+
+  .glademic-scene-particle {
+    display: none;
+  }
+}
+
+/* Accessibility: full reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-glademic-float-slow,
+  .animate-glademic-float-reverse,
+  .animate-glademic-orbit,
+  .animate-glademic-particle,
+  .animate-glademic-pulse-soft {
+    animation: none !important;
+  }
+
+  .glademic-card,
+  .glademic-card:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

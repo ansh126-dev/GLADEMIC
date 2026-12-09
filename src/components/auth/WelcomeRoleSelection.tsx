@@ -1,0 +1,248 @@
+import React from 'react';
+import { useGlademic } from '../../context/GlademicContext';
+import { MaterialIcon } from '../common/MaterialIcon';
+import { ThemeToggle } from '../common/ThemeToggle';
+import { CardAmbientBackdrop } from '../common/CardAmbientBackdrop';
+
+export function WelcomeRoleSelection() {
+  const { setRoute } = useGlademic();
+
+  return (
+    <main className="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+      {/* Left Section: GLADEMIC Brand & Academic Overview */}
+      <section
+        aria-label="GLADEMIC Welcome"
+        className="lg:col-span-5 bg-[#153B35] dark:bg-[#0C1714] dark:border-r dark:border-[#30443B] text-white p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-xl"
+      >
+        {/* Top Brand Bar */}
+        <header className="flex items-center justify-between gap-gutter-md">
+          <div className="flex items-center gap-gutter-sm">
+            <div className="w-10 h-10 rounded bg-[#247A64] dark:bg-[#55B89A] text-white dark:text-[#0C1714] flex items-center justify-center shrink-0">
+              <MaterialIcon name="school" className="text-headline-md" />
+            </div>
+            <div>
+              <p className="font-headline text-title-lg text-white">GLADEMIC</p>
+              <p className="font-label text-label-sm text-[#B8D5C7]">GLA University</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-[#247A64]/35 text-[#E9F1EC] font-label text-label-sm whitespace-nowrap shrink-0">
+            Academic ERP
+          </span>
+        </header>
+
+        {/* Middle Welcome Content + Abstract Academic Graphic */}
+        <div className="flex flex-col gap-gutter-lg">
+          <div className="flex flex-col gap-gutter-sm">
+            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-white text-balance">
+              Welcome to GLADEMIC
+            </h1>
+            <p className="font-title text-title-lg text-[#E9F1EC] text-pretty">
+              Your centralized academic management platform.
+            </p>
+            <p className="font-body text-body-md text-[#C7DDD3] max-w-prose text-pretty">
+              GLADEMIC connects B.Tech students and class mentors through one unified academic system—bringing attendance tracking, marks, assignments, and study priorities together.
+            </p>
+          </div>
+
+          {/* Clean Abstract Educational Vector Graphic */}
+          <div
+            className="rounded-md bg-[#1D4B43]/60 dark:bg-[#1A2924] border border-[#86CDB2]/20 p-gutter-md"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 420 156"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-full h-auto"
+            >
+              <line x1="16" y1="32" x2="404" y2="32" stroke="#E9F1EC" strokeOpacity="0.14" strokeDasharray="4 4" />
+              <line x1="16" y1="78" x2="404" y2="78" stroke="#E9F1EC" strokeOpacity="0.14" strokeDasharray="4 4" />
+              <line x1="16" y1="124" x2="404" y2="124" stroke="#E9F1EC" strokeOpacity="0.14" strokeDasharray="4 4" />
+
+              {/* Left Card Node: Student Hub */}
+              <rect x="16" y="20" width="128" height="116" rx="10" fill="#102C27" fillOpacity="0.85" stroke="#55B89A" strokeOpacity="0.4" />
+              <rect x="28" y="34" width="44" height="8" rx="4" fill="#55B89A" />
+              <rect x="28" y="50" width="96" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.55" />
+              <rect x="28" y="64" width="76" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.35" />
+              <rect x="28" y="88" width="104" height="6" rx="3" fill="#0C1714" fillOpacity="0.55" />
+              <rect x="28" y="88" width="84" height="6" rx="3" fill="#55B89A" />
+              <rect x="28" y="104" width="104" height="6" rx="3" fill="#0C1714" fillOpacity="0.55" />
+              <rect x="28" y="104" width="72" height="6" rx="3" fill="#86CDB2" />
+
+              {/* Connecting Bridge */}
+              <path d="M144 78 H178" stroke="#55B89A" strokeWidth="2" strokeDasharray="4 3" />
+              <circle cx="161" cy="78" r="5" fill="#55B89A" />
+              <path d="M242 78 H276" stroke="#86CDB2" strokeWidth="2" strokeDasharray="4 3" />
+              <circle cx="259" cy="78" r="5" fill="#86CDB2" />
+
+              {/* Center Node: Unified GLA Academic Core */}
+              <rect x="178" y="42" width="64" height="72" rx="12" fill="#247A64" stroke="#E9F1EC" strokeOpacity="0.55" />
+              <circle cx="210" cy="70" r="14" fill="#153B35" />
+              <path d="M204 70 L209 75 L217 65" stroke="#86CDB2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <rect x="192" y="94" width="36" height="6" rx="3" fill="#E9F1EC" fillOpacity="0.85" />
+
+              {/* Right Card Node: Mentor Analytics */}
+              <rect x="276" y="20" width="128" height="116" rx="10" fill="#102C27" fillOpacity="0.85" stroke="#86CDB2" strokeOpacity="0.4" />
+              <rect x="288" y="34" width="52" height="8" rx="4" fill="#86CDB2" />
+              <rect x="292" y="92" width="14" height="28" rx="3" fill="#247A64" />
+              <rect x="314" y="76" width="14" height="44" rx="3" fill="#55B89A" />
+              <rect x="336" y="84" width="14" height="36" rx="3" fill="#86CDB2" />
+              <rect x="358" y="64" width="14" height="56" rx="3" fill="#55B89A" />
+              <rect x="380" y="72" width="14" height="48" rx="3" fill="#247A64" />
+            </svg>
+          </div>
+        </div>
+
+        {/* Bottom Tagline */}
+        <footer className="pt-gutter-md border-t border-[#86CDB2]/20 flex flex-col gap-gutter-xs">
+          <p className="font-title text-title-md text-white text-pretty">
+            Empowering Students. Connecting Mentors. Transforming Academics.
+          </p>
+          <p className="font-body text-body-sm text-[#B8D5C7]">
+            Your Academics. Your Growth. Your GLA Journey.
+          </p>
+        </footer>
+      </section>
+
+      {/* Right Section: Role Selection */}
+      <section
+        aria-label="Role Selection"
+        className="lg:col-span-7 bg-surface p-gutter-lg lg:p-gutter-xl flex flex-col justify-center items-center"
+      >
+        <div className="w-full max-w-xl flex flex-col gap-gutter-lg">
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => setRoute('landing')}
+              className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-150"
+            >
+              <MaterialIcon name="arrow_back" className="text-title-md" />
+              <span>Back to Home</span>
+            </button>
+            <ThemeToggle size="sm" />
+          </div>
+          <header className="flex flex-col gap-gutter-xs">
+            <span className="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              GLA University Portal
+            </span>
+            <h2 className="font-headline text-headline-lg text-on-surface text-balance">
+              How would you like to continue?
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+              Choose your academic role to sign in with role-specific access.
+            </p>
+          </header>
+
+          {/* Role Selection Cards */}
+          <div className="grid grid-cols-1 gap-gutter-md">
+            {/* Card 1: Student Portal */}
+            <article
+              onClick={() => setRoute('student-login')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setRoute('student-login');
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="Continue as Student"
+              className="glademic-card group bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-secondary flex flex-col gap-gutter-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <CardAmbientBackdrop variant={0} />
+              <div className="flex items-start justify-between gap-gutter-md">
+                <div className="flex items-start gap-gutter-md">
+                  <div className="w-12 h-12 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-150">
+                    <MaterialIcon name="school" className="text-headline-md" />
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <h3 className="font-headline text-headline-sm text-on-surface">
+                      Student Portal
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      Access your academic dashboard, attendance, marks, assignments and personalized AI study recommendations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <span className="font-label text-label-md text-on-surface-variant">
+                  B.Tech Semester I · Student Access
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setRoute('student-login');
+                  }}
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#247A64] hover:bg-[#153B35] dark:bg-[#55B89A] dark:hover:bg-[#86CDB2] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150 shrink-0 whitespace-nowrap"
+                >
+                  <span>Continue as Student</span>
+                  <MaterialIcon name="arrow_forward" className="text-title-md" />
+                </button>
+              </div>
+            </article>
+
+            {/* Card 2: Class Mentor Portal */}
+            <article
+              onClick={() => setRoute('mentor-login')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setRoute('mentor-login');
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="Continue as Mentor"
+              className="glademic-card group bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm hover:border-[#153B35] dark:hover:border-[#86CDB2] flex flex-col gap-gutter-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <CardAmbientBackdrop variant={2} />
+              <div className="flex items-start justify-between gap-gutter-md">
+                <div className="flex items-start gap-gutter-md">
+                  <div className="w-12 h-12 rounded-md bg-[#E9F1EC] dark:bg-[#213B33] text-[#153B35] dark:text-[#86CDB2] flex items-center justify-center shrink-0 group-hover:bg-[#153B35] dark:group-hover:bg-[#86CDB2] group-hover:text-white dark:group-hover:text-[#0C1714] transition-colors duration-150">
+                    <MaterialIcon name="how_to_reg" className="text-headline-md" />
+                  </div>
+                  <div className="flex flex-col gap-gutter-xs">
+                    <h3 className="font-headline text-headline-sm text-on-surface">
+                      Class Mentor Portal
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      Monitor student attendance, academic performance, assignments and overall class progress.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <span className="font-label text-label-md text-on-surface-variant">
+                  Faculty &amp; Mentor Access
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setRoute('mentor-login');
+                  }}
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-[#153B35] hover:bg-[#247A64] dark:bg-[#86CDB2] dark:hover:bg-[#55B89A] text-white dark:text-[#0C1714] font-label text-label-lg transition-colors duration-150 shrink-0 whitespace-nowrap"
+                >
+                  <span>Continue as Mentor</span>
+                  <MaterialIcon name="arrow_forward" className="text-title-md" />
+                </button>
+              </div>
+            </article>
+          </div>
+
+          {/* Security & Role-Based Auth Notice */}
+          <div className="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+            <MaterialIcon name="verified_user" className="text-title-lg text-secondary shrink-0" />
+            <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+              Role-based authentication powered by Firebase Authentication and Cloud Firestore.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
